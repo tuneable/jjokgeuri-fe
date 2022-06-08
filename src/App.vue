@@ -58,6 +58,7 @@
     <MobilePostStatusButton />
     <UserReportingModal />
     <PostStatusModal />
+    <EditStatusModal />
     <SettingsModal />
     <UpdateNotification />
     <GlobalNoticeList />

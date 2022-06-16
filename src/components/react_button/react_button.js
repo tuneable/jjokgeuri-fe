@@ -1,5 +1,4 @@
 import Popover from '../popover/popover.vue'
-import EmojiReactionPicker from '../emoji_reaction_picker/emoji_reaction_picker.vue'
 import EmojiPicker from '../emoji_picker/emoji_picker.vue'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { faSmileBeam } from '@fortawesome/free-regular-svg-icons'
@@ -15,8 +14,7 @@ const ReactButton = {
   },
   components: {
     Popover,
-    EmojiPicker,
-    EmojiReactionPicker
+    EmojiPicker
   },
   methods: {
     addReaction (event, close) {

@@ -9,7 +9,8 @@
     @show="focusInput"
   >
     <template v-slot:content="{close}">
-      <EmojiReactionPicker
+      <EmojiPicker
+        :enableStickerPicker="false"
         @emoji="addReaction($event, close)"
       />
     </template>

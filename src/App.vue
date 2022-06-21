@@ -59,6 +59,7 @@
     <UserReportingModal />
     <PostStatusModal />
     <EditStatusModal />
+    <StatusHistoryModal />
     <SettingsModal />
     <UpdateNotification />
     <GlobalNoticeList />

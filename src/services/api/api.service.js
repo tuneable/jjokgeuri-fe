@@ -483,7 +483,7 @@ const fetchConversation = ({ id, credentials }) => {
       if (data.ok) {
         return data
       }
-      throw new Error(['Error fetching timeline', errorStatusMapper(data)])
+      throw new Error('Error fetching timeline', errorStatusMapper(data))
     })
     .then((data) => data.json())
     .then(({ ancestors, descendants }) => ({
@@ -499,7 +499,7 @@ const fetchStatus = ({ id, credentials }) => {
       if (data.ok) {
         return data
       }
-      throw new Error(['Error fetching timeline', errorStatusMapper(data)])
+      throw new Error('Error fetching timeline', errorStatusMapper(data))
     })
     .then((data) => data.json())
     .then((data) => parseStatus(data))

@@ -119,7 +119,9 @@ const PostStatusForm = {
       statusText = buildMentionsString({ user: this.repliedUser, attentions: this.attentions }, currentUser)
     }
 
-    const scope = ((this.copyMessageScope && scopeCopy) || this.copyMessageScope === 'direct')
+    const scope = (this.copyMessageScope && (
+      (this.copyMessageScope !== 'public' && this.$store.state.users.currentUser.default_scope !== 'private' && scopeCopy) ||
+       this.copyMessageScope === 'direct'))
       ? this.copyMessageScope
       : this.$store.state.users.currentUser.default_scope
 

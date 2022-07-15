@@ -71,7 +71,9 @@ export default {
   // NEVER EVER TOUCH DATA INSIDE RENDER
   render () {
     // Don't greentext MFM
-    const greentext = this.mfm ? false : this.greentext
+    if (this.mfm) {
+      this.greentext = false
+    }
 
     // Pre-process HTML
     const { newHtml: html } = preProcessPerLine(this.html, greentext)

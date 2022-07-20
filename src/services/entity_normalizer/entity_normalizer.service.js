@@ -401,6 +401,7 @@ export const parseNotification = (data) => {
       ? parseStatus(data.notice.favorited_status)
       : parsedNotice
     output.action = parsedNotice
+    output.from_profile = parseUser(data.from_profile)
   }
 
   output.created_at = new Date(data.created_at)

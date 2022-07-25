@@ -110,7 +110,7 @@
     "administration": "Administration",
     "chats": "Chats",
     "lists": "Listes",
-    "announcements": "Annonces"
+    "announcements": "Annonces",
     "bookmarks": "Marques-Pages",
     "timelines": "Flux",
     "home_timeline": "Flux personnel",
@@ -197,6 +197,7 @@
       "password_confirmation_required": "ne peut pas être laissé vide",
       "password_confirmation_match": "doit être identique au mot de passe"
     },
+    "email_language": "Dans quelle langue souhaitez-vous recevoir des courriels ?"
     "reason_placeholder": "Cette instance modère les inscriptions manuellement.\nExpliquer ce qui motive votre inscription à l'administration.",
     "reason": "Motivation d'inscription",
     "register": "Enregistrer"
@@ -757,6 +758,9 @@
       },
       "simple": {
         "simple_policies": "Politiques par instances",
+        "instance": "Instance",
+        "reason": "Motif",
+	"not_applicable": "n.c.",
         "accept": "Acceptées",
         "accept_desc": "Cette instance accepte les messages seulement depuis ces instances :",
         "reject": "Rejetées",

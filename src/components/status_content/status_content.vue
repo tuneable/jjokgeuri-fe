@@ -41,7 +41,7 @@
         @pause="$emit('mediapause', attachment.id)"
       />
       <div
-        v-if="status.quote"
+        v-if="status.quote && !compact"
         class="quote"
       >
         <QuoteCard

@@ -4,7 +4,7 @@
     class="QuoteButton"
   >
     <button
-      v-if="visibility === 'public' || visibility === 'unlisted'"
+      v-if="(visibility !== 'private' || isOwn) && visibility !== 'direct'"
       class="button-unstyled interactive"
       :class="{'-active': quoting}"
       :title="$t('tool_tip.quote')"

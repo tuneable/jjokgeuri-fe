@@ -58,7 +58,6 @@
           :nsfw="nsfwClickthrough"
         />
       </div>
-
     </StatusBody>
     <slot name="footer" />
   </div>

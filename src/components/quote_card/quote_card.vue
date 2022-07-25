@@ -2,7 +2,7 @@
   <div>
     <a
       class="quote-card"
-      :href="status.url"
+      :href="$router.resolve(statusLink).href"
       target="_blank"
       rel="noopener"
     >

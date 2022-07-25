@@ -7,6 +7,7 @@
     "processing": "En cours de traitement, vous pourrez bientôt télécharger votre fichier"
   },
   "features_panel": {
+    "shout": "Shoutbox",
     "chat": "Chat",
     "gopher": "Gopher",
     "media_proxy": "Proxy pièce-jointes",
@@ -46,7 +47,13 @@
     },
     "flash_content": "Clique pour afficher le contenu Flash avec Ruffle (Expérimental, peut ne pas fonctionner).",
     "flash_security": "Cela reste potentiellement dangereux, Flash restant du code arbitraire.",
-    "flash_fail": "Échec de chargement du contenu Flash, voir la console pour les détails."
+    "flash_fail": "Échec de chargement du contenu Flash, voir la console pour les détails.",
+    "scope_in_timeline": {
+      "direct": "Direct",
+      "private": "Abonné·e·s uniquement",
+      "public": "Public",
+      "unlisted": "Non-listé"
+    }
   },
   "image_cropper": {
     "crop_picture": "Rogner l'image",
@@ -153,7 +160,7 @@
       "direct": "Direct - N'envoyer qu'aux personnes mentionnées",
       "private": "Abonné·e·s uniquement - Seul·e·s vos abonné·e·s verront vos status",
       "public": "Publique - Afficher dans les flux publics",
-      "unlisted": "Non-Listé - Ne pas afficher dans les flux publics"
+      "unlisted": "Non-listé - Ne pas afficher dans les flux publics"
     },
     "media_description_error": "Échec de téléversement du media, essayez encore",
     "empty_status_error": "Impossible de poster un statut vide sans pièces-jointes",

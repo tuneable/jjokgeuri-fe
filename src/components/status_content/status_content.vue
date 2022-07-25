@@ -51,6 +51,14 @@
           :nsfw="nsfwClickthrough"
         />
       </div>
+      <div
+        v-if="status.quote"
+        class="quote"
+      >
+        <QuoteCard
+          :status="status.quote"
+        />
+      </div>
     </StatusBody>
     <slot name="footer" />
   </div>

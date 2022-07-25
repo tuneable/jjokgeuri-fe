@@ -5,7 +5,7 @@ library.add(faQuoteLeft)
 
 const QuoteButton = {
   name: 'QuoteButton',
-  props: ['status', 'quoting'],
+  props: ['status', 'quoting', 'visibility'],
   computed: {
     loggedIn () {
       return !!this.$store.state.users.currentUser

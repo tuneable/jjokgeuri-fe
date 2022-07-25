@@ -431,6 +431,7 @@
               @toggle="toggleReplying"
             />
             <quote-button
+              :visibility="status.visibility"
               :quoting="quoting"
               :status="status"
               @toggle="toggleQuoting"

@@ -1,7 +1,10 @@
 <template>
-  <div class="QuoteButton">
+  <div
+    v-if="loggedIn"
+    class="QuoteButton"
+  >
     <button
-      v-if="loggedIn"
+      v-if="visibility === 'public' || visibility === 'unlisted'"
       class="button-unstyled interactive"
       :class="{'-active': quoting}"
       :title="$t('tool_tip.quote')"
@@ -12,11 +15,11 @@
         icon="quote-left"
       />
     </button>
-    <span v-else>
+    <span v-else-if="loggedIn">
       <FAIcon
-        icon="quot-left"
         class="fa-scale-110 fa-old-padding"
-        :title="$t('tool_tip.quote')"
+        icon="lock"
+        :title="$t('timeline.no_quote_hint')"
       />
     </span>
   </div>

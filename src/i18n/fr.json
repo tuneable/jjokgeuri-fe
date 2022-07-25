@@ -86,7 +86,9 @@
   },
   "media_modal": {
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "counter": "{current} / {total}",
+    "hide": "Fermer la visionneuse"
   },
   "nav": {
     "about": "À propos",

@@ -54,12 +54,15 @@
         "processing": "Prozesatzen, zure fitxategia deskargatzeko eskatuko zaizu laster"
     },
     "features_panel": {
+        "chat": "Txata",
+        "gopher": "Ghoper",
         "media_proxy": "Media proxy",
         "scope_options": "Ikusgaitasun aukerak",
         "text_limit": "Testu limitea",
         "title": "Ezaugarriak",
-        "upload_limit": "Kargatzeko muga",
-        "who_to_follow": "Nori jarraitu"
+        "who_to_follow": "Nori jarraitu",
+        "pleroma_chat_messages": "Pleroma Txata",
+        "upload_limit": "Kargatzeko muga"
     },
     "finder": {
         "error_fetching_user": "Errorea erabiltzailea eskuratzen",

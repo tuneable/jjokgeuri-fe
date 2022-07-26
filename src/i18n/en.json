@@ -35,8 +35,13 @@
         "staff": "Staff"
     },
     "announcements": {
-        "all_day_prompt": "This is an all-day event",
-        "cancel_edit_action": "Cancel",
+        "page_header": "Announcements",
+        "title": "Announcement",
+        "mark_as_read_action": "Mark as read",
+        "post_form_header": "Post announcement",
+        "post_placeholder": "Type your announcement content here...",
+        "post_action": "Post",
+        "post_error": "Error: {error}",
         "close_error": "Close",
         "delete_action": "Delete",
         "edit_action": "Edit",
@@ -96,6 +101,9 @@
         "processing": "Processing, you'll soon be asked to download your file"
     },
     "features_panel": {
+        "shout": "Shoutbox",
+        "pleroma_chat_messages": "Pleroma Chat",
+        "gopher": "Gopher",
         "media_proxy": "Media proxy",
         "scope_options": "Scope options",
         "text_limit": "Text limit",
@@ -156,7 +164,104 @@
     "importer": {
         "error": "An error occured while importing this file.",
         "submit": "Submit",
-        "success": "Imported successfully."
+        "success": "Imported successfully.",
+        "error": "An error occured while importing this file."
+    },
+    "login": {
+        "login": "Log in",
+        "description": "Log in with OAuth",
+        "logout": "Log out",
+        "password": "Password",
+        "placeholder": "e.g. lain",
+        "register": "Register",
+        "username": "Username",
+        "hint": "Log in to join the discussion",
+        "authentication_code": "Authentication code",
+        "enter_recovery_code": "Enter a recovery code",
+        "enter_two_factor_code": "Enter a two-factor code",
+        "recovery_code": "Recovery code",
+        "heading": {
+            "totp": "Two-factor authentication",
+            "recovery": "Two-factor recovery"
+        }
+    },
+    "media_modal": {
+        "previous": "Previous",
+        "next": "Next",
+        "counter": "{current} / {total}",
+        "hide": "Close media viewer"
+    },
+    "nav": {
+        "about": "About",
+        "administration": "Administration",
+        "back": "Back",
+        "friend_requests": "Follow requests",
+        "mentions": "Mentions",
+        "interactions": "Interactions",
+        "dms": "Direct messages",
+        "public_tl": "Public timeline",
+        "public_timeline_description": "Public posts from this instance",
+        "timeline": "Timeline",
+        "home_timeline": "Home timeline",
+        "home_timeline_description": "Posts from people you follow",
+        "bubble_timeline": "Bubble timeline",
+        "bubble_timeline_description": "Posts from instances close to yours, as recommended by the admin(s)",
+        "twkn": "Known Network",
+        "twkn_timeline_description": "Posts from the entire network",
+        "bookmarks": "Bookmarks",
+        "user_search": "User Search",
+        "search": "Search",
+        "who_to_follow": "Who to follow",
+        "preferences": "Preferences",
+        "timelines": "Timelines",
+        "chats": "Chats",
+        "lists": "Lists",
+        "announcements": "Announcements"
+    },
+    "notifications": {
+        "broken_favorite": "Unknown status, searching for it…",
+        "error": "Error fetching notifications: {0}",
+        "favorited_you": "favorited your status",
+        "followed_you": "followed you",
+        "follow_request": "wants to follow you",
+        "load_older": "Load older notifications",
+        "notifications": "Notifications",
+        "read": "Read!",
+        "repeated_you": "repeated your status",
+        "no_more_notifications": "No more notifications",
+        "migrated_to": "migrated to",
+        "reacted_with": "reacted with {0}",
+        "poll_ended": "poll has ended"
+    },
+    "polls": {
+        "add_poll": "Add poll",
+        "add_option": "Add option",
+        "option": "Option",
+        "votes": "votes",
+        "people_voted_count": "{count} person voted | {count} people voted",
+        "votes_count": "{count} vote | {count} votes",
+        "vote": "Vote",
+        "type": "Poll type",
+        "single_choice": "Single choice",
+        "multiple_choices": "Multiple choices",
+        "expiry": "Poll age",
+        "expires_in": "Poll ends in {0}",
+        "expired": "Poll ended {0} ago",
+        "not_enough_options": "Too few unique options in poll"
+    },
+    "emoji": {
+        "stickers": "Stickers",
+        "emoji": "Emoji",
+        "keep_open": "Keep picker open",
+        "search_emoji": "Search for an emoji",
+        "add_emoji": "Insert emoji",
+        "custom": "Custom emoji",
+        "unicode": "Unicode emoji",
+        "load_all_hint": "Loaded first {saneAmount} emoji, loading all emoji may cause performance issues.",
+        "load_all": "Loading all {emojiAmount} emoji"
+    },
+    "errors": {
+        "storage_unavailable": "Pleroma could not access browser storage. Your login or your local settings won't be saved and you might encounter unexpected issues. Try enabling cookies."
     },
     "interactions": {
         "favs_repeats": "Repeats and favorites",
@@ -347,8 +452,8 @@
             "text/plain": "Plain text",
             "text/x.misskeymarkdown": "MFM"
         },
-        "content_warning": "Content Warning (optional)",
-        "default": "Just arrived at Luna Nova Academy",
+        "content_warning": "Subject (optional)",
+        "default": "Just landed in L.A.",
         "direct_warning_to_all": "This post will be visible to all the mentioned users.",
         "direct_warning_to_first_only": "This post will only be visible to the mentioned users at the beginning of the message.",
         "edit_remote_warning": "Changes made to the post may not be visible on some instances!",

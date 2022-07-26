@@ -70,18 +70,15 @@
         "processing": "Traktante; baldaŭ vi ricevos peton elŝuti vian dosieron"
     },
     "features_panel": {
+        "chat": "Babilejo",
+        "gopher": "Gopher",
         "media_proxy": "Vidaŭdaĵa retperilo",
         "scope_options": "Agordoj de amplekso",
         "text_limit": "Limo de teksto",
         "title": "Funkcioj",
-        "upload_limit": "Limo de alŝutoj",
-        "who_to_follow": "Kiun aboni"
-    },
-    "file_type": {
-        "audio": "Sono",
-        "file": "Dosiero",
-        "image": "Bildo",
-        "video": "Filmo"
+        "who_to_follow": "Kiun aboni",
+        "pleroma_chat_messages": "Babilejo de Pleroma",
+        "upload_limit": "Limo de alŝutoj"
     },
     "finder": {
         "error_fetching_user": "Eraris alporto de uzanto",

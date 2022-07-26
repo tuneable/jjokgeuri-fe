@@ -73,6 +73,9 @@
         "processing": "Spracováva sa, čoskoro sa ti ponúknu na stiahnutie súbory s dátami exportu"
     },
     "features_panel": {
+        "shout": "Verejné fórum",
+        "pleroma_chat_messages": "Pleroma Chat",
+        "gopher": "Gopher",
         "media_proxy": "Proxy pre médiá",
         "scope_options": "Nastavenia rámca",
         "text_limit": "Limit počtu znakov",

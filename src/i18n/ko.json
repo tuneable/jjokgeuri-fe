@@ -48,12 +48,15 @@
         "processing": "처리중입니다, 처리가 끝나면 파일을 다운로드하라는 지시가 있겠습니다"
     },
     "features_panel": {
+        "chat": "챗",
+        "gopher": "고퍼",
         "media_proxy": "미디어 프록시",
         "scope_options": "범위 옵션",
         "text_limit": "텍스트 제한",
         "title": "기능",
+        "who_to_follow": "팔로우 추천",
         "upload_limit": "최대 파일용량",
-        "who_to_follow": "팔로우 추천"
+        "pleroma_chat_messages": "Pleroma 채트"
     },
     "finder": {
         "error_fetching_user": "사용자 정보 불러오기 실패",

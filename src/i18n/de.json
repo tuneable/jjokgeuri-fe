@@ -70,18 +70,15 @@
         "processing": "Verarbeitung läuft, bald wird Du dazu aufgefordert, deine Datei herunterzuladen"
     },
     "features_panel": {
+        "chat": "Chat",
+        "gopher": "Gopher",
         "media_proxy": "Medienproxy",
         "scope_options": "Reichweitenoptionen",
         "text_limit": "Zeichenlimit",
         "title": "Funktionen",
+        "who_to_follow": "Vorschläge",
         "upload_limit": "Maximale Upload Größe",
-        "who_to_follow": "Vorschläge"
-    },
-    "file_type": {
-        "audio": "Audio",
-        "file": "Datei",
-        "image": "Bild",
-        "video": "Video"
+        "pleroma_chat_messages": "Pleroma Chat"
     },
     "finder": {
         "error_fetching_user": "Fehler beim Suchen des Benutzers",

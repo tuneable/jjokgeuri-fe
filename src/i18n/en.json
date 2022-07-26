@@ -781,7 +781,7 @@
     "conversation": "Conversation",
     "error": "Error fetching timeline: {0}",
     "load_older": "Load older statuses",
-    "no_retweet_hint": "Post is marked as followers-only or direct and cannot be repeated",
+    "no_retweet_hint": "Post is marked as followers-only or direct and cannot be repeated or quoted",
     "repeated": "repeated",
     "show_new": "Show new",
     "reload": "Reload",
@@ -932,6 +932,7 @@
   },
   "tool_tip": {
     "media_upload": "Upload media",
+    "quote": "Quote",
     "repeat": "Repeat",
     "reply": "Reply",
     "favorite": "Favorite",

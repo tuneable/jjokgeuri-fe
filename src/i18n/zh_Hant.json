@@ -243,10 +243,63 @@
             "public": "公共 - 發送到公共時間軸",
             "unlisted": "不公開 - 不會發送到公共時間軸"
         },
-        "scope_notice": {
-            "private": "關注你的人才能看到本條內容",
-            "public": "本條帖子可以被所有人看到",
-            "unlisted": "本條內容既不在公共時間線，也不會在所有已知網絡上可見"
+        "flash_content": "點擊以使用 Ruffle 顯示 Flash 內容（實驗性，可能無效）。",
+        "flash_security": "請注意，這可能有潜在的危險，因為Flash內容仍然是武斷的程式碼。",
+        "flash_fail": "無法加載flash內容，請參閱控制台瞭解詳細資訊。"
+    },
+    "finder": {
+        "find_user": "尋找用戶",
+        "error_fetching_user": "獲取用戶時發生錯誤"
+    },
+    "features_panel": {
+        "who_to_follow": "推薦關注",
+        "title": "特色",
+        "text_limit": "文字數量限制",
+        "scope_options": "可見範圍設置",
+        "media_proxy": "媒體代理",
+        "pleroma_chat_messages": "Pleroma 聊天",
+        "chat": "聊天",
+        "gopher": "Gopher",
+        "upload_limit": "上傳限制"
+    },
+    "exporter": {
+        "processing": "正在處理，稍後會提示您下載文件",
+        "export": "導出"
+    },
+    "domain_mute_card": {
+        "unmute_progress": "取消靜音中…",
+        "unmute": "取消靜音",
+        "mute_progress": "靜音中…",
+        "mute": "靜音"
+    },
+    "about": {
+        "staff": "職員",
+        "mrf": {
+            "simple": {
+                "media_nsfw_desc": "這個實例強迫以下實例的帖子媒體設定為敏感：",
+                "media_nsfw": "媒體強制設定為敏感",
+                "media_removal_desc": "這個實例移除以下實例的帖子媒體：",
+                "media_removal": "移除媒體",
+                "ftl_removal_desc": "這個實例在所有已知網絡中移除下列實例：",
+                "ftl_removal": "從所有已知網路中移除",
+                "quarantine_desc": "本實例只會把公開發文發送到下列實例：",
+                "quarantine": "隔離",
+                "reject_desc": "本實例不會接收來自下列實例的消息：",
+                "reject": "拒絕",
+                "accept_desc": "本實例只接收來自下列實例的消息：",
+                "simple_policies": "站規",
+                "accept": "接受"
+            },
+            "mrf_policies_desc": "MRF 策略會影響本實例的互通行為。以下策略已啟用：",
+            "keyword": {
+                "ftl_removal": "從“全部已知網絡”時間線上移除",
+                "replace": "取代",
+                "reject": "拒絕",
+                "is_replaced_by": "→",
+                "keyword_policies": "關鍵字政策"
+            },
+            "mrf_policies": "已啟用的MRF政策",
+            "federation": "聯邦"
         }
     },
     "registration": {

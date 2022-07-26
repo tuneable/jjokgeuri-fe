@@ -70,18 +70,15 @@
         "processing": "Przetwarzam, za chwilę zostaniesz zapytany(-na) o ściągnięcie pliku"
     },
     "features_panel": {
+        "chat": "Czat",
+        "gopher": "Gopher",
         "media_proxy": "Proxy mediów",
         "scope_options": "Ustawienia zakresu",
         "text_limit": "Limit tekstu",
         "title": "Funkcje",
-        "upload_limit": "Limit wysyłania",
-        "who_to_follow": "Propozycje obserwacji"
-    },
-    "file_type": {
-        "audio": "Audio",
-        "file": "Plik",
-        "image": "Zdjęcie",
-        "video": "Wideo"
+        "who_to_follow": "Propozycje obserwacji",
+        "pleroma_chat_messages": "Czat Pleromy",
+        "upload_limit": "Limit wysyłania"
     },
     "finder": {
         "error_fetching_user": "Błąd przy pobieraniu profilu",

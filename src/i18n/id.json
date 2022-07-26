@@ -608,5 +608,259 @@
     },
     "who_to_follow": {
         "more": "Lebih banyak"
+    },
+    "tool_tip": {
+        "media_upload": "Unggah media",
+        "repeat": "Ulangi",
+        "reply": "Balas",
+        "favorite": "Favorit",
+        "add_reaction": "Tambahkan Reaksi",
+        "user_settings": "Pengaturan Pengguna"
+    },
+    "upload": {
+        "error": {
+            "base": "Pengunggahan gagal.",
+            "message": "Pengunggahan gagal: {0}",
+            "file_too_big": "Berkas terlalu besar [{filesize}{filesizeunit} / {allowedsize}{allowedsizeunit}]",
+            "default": "Coba lagi nanti"
+        },
+        "file_size_units": {
+            "B": "B",
+            "KiB": "KiB",
+            "MiB": "MiB",
+            "GiB": "GiB",
+            "TiB": "TiB"
+        }
+    },
+    "search": {
+        "people": "Orang",
+        "hashtags": "Tagar",
+        "person_talking": "{count} orang berbicara",
+        "people_talking": "{count} orang berbicara",
+        "no_results": "Tidak ada hasil"
+    },
+    "password_reset": {
+        "forgot_password": "Lupa kata sandi?",
+        "placeholder": "Surel atau nama pengguna Anda",
+        "return_home": "Kembali ke halaman beranda",
+        "too_many_requests": "Anda telah mencapai batas percobaan, coba lagi nanti.",
+        "instruction": "Masukkan surel atau nama pengguna Anda. Kami akan mengirimkan Anda tautan untuk mengatur ulang kata sandi.",
+        "password_reset": "Pengatur-ulangan kata sandi",
+        "password_reset_disabled": "Pengatur-ulangan kata sandi dinonaktifkan. Hubungi administrator instansi Anda.",
+        "password_reset_required": "Anda harus mengatur ulang kata sandi Anda untuk masuk.",
+        "password_reset_required_but_mailer_is_disabled": "Anda harus mengatur ulang kata sandi, tetapi pengatur-ulangan kata sandi dinonaktifkan. Silakan hubungi administrator instansi Anda."
+    },
+    "chats": {
+        "you": "Anda:",
+        "message_user": "Kirim Pesan ke {nickname}",
+        "delete": "Hapus",
+        "chats": "Obrolan",
+        "new": "Obrolan Baru",
+        "empty_message_error": "Tidak dapat memposting pesan yang kosong",
+        "more": "Lebih banyak",
+        "delete_confirm": "Apakah Anda benar-benar ingin menghapus pesan ini?",
+        "error_loading_chat": "Sesuatu yang salah terjadi ketika memuat obrolan.",
+        "error_sending_message": "Sesuatu yang salah terjadi ketika mengirim pesan.",
+        "empty_chat_list_placeholder": "Anda belum memiliki obrolan. Buat sbeuah obrolan baru!"
+    },
+    "file_type": {
+        "audio": "Audio",
+        "video": "Video",
+        "image": "Gambar",
+        "file": "Berkas"
+    },
+    "registration": {
+        "bio_placeholder": "contoh.\nHai, aku Lain.\nAku seorang putri anime yang tinggal di pinggiran kota Jepang. Kamu mungkin mengenal aku dari Wired.",
+        "validations": {
+            "password_confirmation_required": "tidak boleh kosong",
+            "password_required": "tidak boleh kosong",
+            "email_required": "tidak boleh kosong",
+            "fullname_required": "tidak boleh kosong",
+            "username_required": "tidak boleh kosong"
+        },
+        "register": "Daftar",
+        "fullname_placeholder": "contoh. Lain Iwakura",
+        "username_placeholder": "contoh. lain",
+        "new_captcha": "Klik gambarnya untuk mendapatkan captcha baru",
+        "captcha": "CAPTCHA",
+        "token": "Token undangan",
+        "password_confirm": "Konfirmasi kata sandi",
+        "email": "Surel",
+        "bio": "Bio",
+        "reason_placeholder": "Instansi ini menerima pendaftaran secara manual.\nBeritahu administrasinya mengapa Anda ingin mendaftar.",
+        "reason": "Alasan mendaftar",
+        "registration": "Pendaftaran"
+    },
+    "post_status": {
+        "preview_empty": "Kosong",
+        "default": "Baru saja mendarat di L.A.",
+        "content_warning": "Subyek (opsional)",
+        "content_type": {
+            "text/bbcode": "BBCode",
+            "text/markdown": "Markdown",
+            "text/html": "HTML",
+            "text/plain": "Teks biasa"
+        },
+        "media_description": "Keterangan media",
+        "attachments_sensitive": "Tandai lampiran sebagai sensitif",
+        "scope": {
+            "public": "Publik - posting ke linimasa publik",
+            "private": "Hanya-pengikut - posting hanya kepada pengikut",
+            "direct": "Langsung - posting hanya kepada pengguna yang disebut"
+        },
+        "preview": "Pratinjau",
+        "post": "Posting",
+        "posting": "Memposting",
+        "direct_warning_to_first_only": "Postingan ini akan terlihat oleh pengguna yang disebutkan di awal pesan.",
+        "direct_warning_to_all": "Postingan ini akan terlihat oleh pengguna yang disebutkan.",
+        "scope_notice": {
+            "private": "Postingan ini akan terlihat hanya oleh pengikut Anda",
+            "public": "Postingan ini akan terlihat oleh siapa saja"
+        },
+        "media_description_error": "Gagal memperbarui media, coba lagi",
+        "empty_status_error": "Tidak dapat memposting status kosong tanpa berkas",
+        "account_not_locked_warning_link": "terkunci",
+        "account_not_locked_warning": "Akun Anda tidak {0}. Siapapun dapat mengikuti Anda untuk melihat postingan hanya-pengikut Anda.",
+        "new_status": "Posting status baru"
+    },
+    "general": {
+        "apply": "Terapkan",
+        "flash_fail": "Gagal memuat konten flash, lihat console untuk keterangan.",
+        "flash_security": "Harap ingat ini dapat menjadi berbahaya karena konten Flash masih termasuk arbitrary code.",
+        "flash_content": "Klik untuk menampilkan konten Flash menggunakan Ruffle (Eksperimental, mungkin tidak bekerja).",
+        "role": {
+            "moderator": "Moderator",
+            "admin": "Admin"
+        },
+        "peek": "Intip",
+        "close": "Tutup",
+        "verify": "Verifikasi",
+        "confirm": "Konfirmasi",
+        "enable": "Aktifkan",
+        "disable": "Nonaktifkan",
+        "cancel": "Batal",
+        "show_less": "Tampilkan lebih sedikit",
+        "show_more": "Tampilkan lebih banyak",
+        "optional": "opsional",
+        "retry": "Coba lagi",
+        "error_retry": "Harap coba lagi",
+        "generic_error": "Terjadi kesalahan",
+        "loading": "Memuat…",
+        "more": "Lebih banyak",
+        "submit": "Kirim"
+    },
+    "remote_user_resolver": {
+        "error": "Tidak ditemukan."
+    },
+    "emoji": {
+        "load_all": "Memuat semua {emojiAmount} emoji",
+        "load_all_hint": "Memuat {saneAmount} emoji pertama, memuat semua emoji dapat menyebabkan masalah performa.",
+        "unicode": "Emoji unicode",
+        "add_emoji": "Sisipkan emoji",
+        "search_emoji": "Cari emoji",
+        "emoji": "Emoji",
+        "stickers": "Stiker",
+        "keep_open": "Tetap buka pemilih",
+        "custom": "Emoji kustom"
+    },
+    "polls": {
+        "expired": "Japat berakhir {0} yang lalu",
+        "expires_in": "Japat berakhir dalam {0}",
+        "expiry": "Usia japat",
+        "type": "Jenis japat",
+        "vote": "Pilih",
+        "votes_count": "{count} suara | {count} suara",
+        "people_voted_count": "{count} orang memilih | {count} orang memilih",
+        "votes": "suara",
+        "option": "Opsi",
+        "add_option": "Tambahkan opsi",
+        "add_poll": "Tambahkan japat",
+        "not_enough_options": "Terlalu sedikit opsi yang unik pada japat"
+    },
+    "nav": {
+        "preferences": "Preferensi",
+        "search": "Cari",
+        "user_search": "Pencarian Pengguna",
+        "home_timeline": "Linimasa beranda",
+        "timeline": "Linimasa",
+        "public_tl": "Linimasa publik",
+        "interactions": "Interaksi",
+        "mentions": "Sebutan",
+        "back": "Kembali",
+        "administration": "Administrasi",
+        "about": "Tentang",
+        "timelines": "Linimasa",
+        "chats": "Obrolan",
+        "dms": "Pesan langsung",
+        "friend_requests": "Ingin mengikuti"
+    },
+    "media_modal": {
+        "next": "Selanjutnya",
+        "previous": "Sebelum"
+    },
+    "login": {
+        "recovery_code": "Kode pemulihan",
+        "enter_recovery_code": "Masukkan kode pemulihan",
+        "authentication_code": "Kode otentikasi",
+        "hint": "Masuk untuk ikut berdiskusi",
+        "username": "Nama pengguna",
+        "register": "Daftar",
+        "placeholder": "contoh: lain",
+        "password": "Kata sandi",
+        "logout": "Keluar",
+        "description": "Masuk dengan OAuth",
+        "login": "Masuk",
+        "heading": {
+            "totp": "Otentikasi dua-faktor"
+        },
+        "enter_two_factor_code": "Masukkan kode dua-faktor"
+    },
+    "importer": {
+        "error": "Terjadi kesalahan ketika mnengimpor berkas ini.",
+        "success": "Berhasil mengimpor.",
+        "submit": "Kirim"
+    },
+    "image_cropper": {
+        "cancel": "Batal",
+        "save_without_cropping": "Simpan tanpa memotong",
+        "save": "Simpan",
+        "crop_picture": "Potong gambar"
+    },
+    "finder": {
+        "find_user": "Cari pengguna",
+        "error_fetching_user": "Terjadi kesalahan ketika memuat pengguna"
+    },
+    "features_panel": {
+        "title": "Fitur-fitur",
+        "text_limit": "Batas teks",
+        "gopher": "Gopher",
+        "pleroma_chat_messages": "Pleroma Obrolan",
+        "chat": "Obrolan",
+        "upload_limit": "Batas unggahan"
+    },
+    "exporter": {
+        "processing": "Memproses, Anda akan segera diminta untuk mengunduh berkas Anda",
+        "export": "Ekspor"
+    },
+    "domain_mute_card": {
+        "unmute": "Berhenti membisukan",
+        "mute_progress": "Membisukan…",
+        "mute": "Bisukan",
+        "unmute_progress": "Memberhentikan pembisuan…"
+    },
+    "display_date": {
+        "today": "Hari Ini"
+    },
+    "selectable_list": {
+        "select_all": "Pilih semua"
+    },
+    "interactions": {
+        "moves": "Pengguna yang bermigrasi",
+        "follows": "Pengikut baru",
+        "favs_repeats": "Ulangan dan favorit",
+        "load_older": "Muat interaksi yang lebih tua"
+    },
+    "errors": {
+        "storage_unavailable": "Pleroma tidak dapat mengakses penyimpanan browser. Login Anda atau pengaturan lokal Anda tidak akan tersimpan dan masalah yang tidak terduga dapat terjadi. Coba mengaktifkan kuki."
     }
 }

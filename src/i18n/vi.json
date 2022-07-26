@@ -70,6 +70,9 @@
         "processing": "Đang chuẩn bị tập tin cho bạn tải về"
     },
     "features_panel": {
+        "chat": "Chat",
+        "pleroma_chat_messages": "Pleroma Chat",
+        "gopher": "Gopher",
         "media_proxy": "Proxy media",
         "scope_options": "Đa dạng kiểu đăng",
         "text_limit": "Giới hạn ký tự",

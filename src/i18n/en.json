@@ -21,7 +21,7 @@
                 "reject": "Reject",
                 "reject_desc": "This instance will not accept messages from the following instances:",
                 "quarantine": "Quarantine",
-                "quarantine_desc": "This instance will send only public posts to the following instances:",
+                "quarantine_desc": "This instance will not send posts to the following instances:",
                 "ftl_removal": "Removal from \"Known Network\" Timeline",
                 "ftl_removal_desc": "This instance removes these instances from \"Known Network\" timeline:",
                 "media_removal": "Media Removal",

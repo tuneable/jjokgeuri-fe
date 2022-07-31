@@ -48,7 +48,7 @@
           <RichContent
             :class="{ '-single-line': singleLine }"
             class="text media-body"
-            :html="status.raw_html"
+            :html="status.text"
             :emoji="status.emojis"
             :handle-links="true"
             :mfm="renderMisskeyMarkdown && (status.media_type === 'text/x.misskeymarkdown')"

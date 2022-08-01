@@ -13,11 +13,12 @@
           active-class="home"
         >
           <img
+            v-if="!hideSiteFavicon"
             class="favicon"
             src="/favicon.png"
           >
           <span
-            v-if="!hideSitename"
+            v-if="!hideSiteName"
             class="site-name"
           >
             {{ sitename }}

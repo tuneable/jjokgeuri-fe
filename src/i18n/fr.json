@@ -91,13 +91,51 @@
     "errors": {
         "storage_unavailable": "Pleroma n'a pas pu accéder au stockage du navigateur. Votre identifiant ou vos mots de passes ne seront sauvegardés et des problèmes pourront être rencontrés. Essayez d'activer les cookies."
     },
+    "chats": {
+        "chats": "Discussions",
+        "delete": "Effacer",
+        "delete_confirm": "Voulez-vous vraiment effacer ce message ?",
+        "empty_chat_list_placeholder": "Vous n'avez pas encore de discussions. Démarrez-en une nouvelle !",
+        "empty_message_error": "Impossible d'envoyer un message vide",
+        "error_loading_chat": "Quelque chose s'est mal passé au chargement de la discussion.",
+        "error_sending_message": "Quelque chose s'est mal passé pendant l'envoi du message.",
+        "message_user": "Message à {nickname}",
+        "more": "Plus",
+        "new": "Nouvelle discussion",
+        "you": "Vous :"
+    },
+    "display_date": {
+        "today": "Aujourd'hui"
+    },
+    "domain_mute_card": {
+        "mute": "Masqué",
+        "mute_progress": "Masquage…",
+        "unmute": "Démasquer",
+        "unmute_progress": "Démasquage…"
+    },
+    "emoji": {
+        "add_emoji": "Insérer un émoji",
+        "custom": "émoji personnalisé",
+        "emoji": "Émoji",
+        "keep_open": "Garder ouvert",
+        "load_all": "Charger tout les {emojiAmount} émojis",
+        "load_all_hint": "{saneAmount} émojis chargé, charger tout les émojis peuvent causer des problèmes de performances.",
+        "search_emoji": "Rechercher un émoji",
+        "stickers": "Stickers",
+        "unicode": "émoji unicode"
+    },
+    "errors": {
+        "storage_unavailable": "Pleroma n'a pas pu accéder au stockage du navigateur. Votre identifiant ou vos mots de passes ne seront sauvegardés et des problèmes pourront être rencontrés. Essayez d'activer les cookies."
+    },
     "exporter": {
         "export": "Exporter",
         "processing": "En cours de traitement, vous pourrez bientôt télécharger votre fichier"
     },
     "features_panel": {
         "media_proxy": "Proxy pièce-jointes",
+        "pleroma_chat_messages": "Chat Pleroma",
         "scope_options": "Options de visibilité",
+        "shout": "Shoutbox",
         "text_limit": "Limite du texte",
         "title": "Fonctionnalités",
         "upload_limit": "Limite de téléversement",

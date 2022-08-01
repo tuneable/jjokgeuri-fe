@@ -95,9 +95,50 @@
         "export": "Exporteren",
         "processing": "Verwerken, er wordt zo gevraagd om je bestand te downloaden"
     },
+    "chats": {
+        "chats": "Chats",
+        "delete": "Verwijderen",
+        "delete_confirm": "Wil je echt dit bericht verwijderen?",
+        "empty_chat_list_placeholder": "Je hebt nog geen chats. Start een nieuwe chat!",
+        "empty_message_error": "Kan niet een leeg bericht plaatsen",
+        "error_loading_chat": "Er is iets fout gegaan tijdens het laden van de chat.",
+        "error_sending_message": "Er is iets fout gegaan tijdens het verzenden van het bericht.",
+        "message_user": "Spreek met {nickname}",
+        "more": "Meer",
+        "new": "Nieuwe Chat",
+        "you": "Jij:"
+    },
+    "display_date": {
+        "today": "Vandaag"
+    },
+    "domain_mute_card": {
+        "mute": "Negeren",
+        "mute_progress": "Negeren…",
+        "unmute": "Negering opheffen",
+        "unmute_progress": "Negering wordt opgeheven…"
+    },
+    "emoji": {
+        "add_emoji": "Emoji invoegen",
+        "custom": "Gepersonaliseerde emoji",
+        "emoji": "Emoji",
+        "keep_open": "Picker openhouden",
+        "load_all": "Alle {emojiAmount} emoji worden geladen",
+        "load_all_hint": "Eerste {saneAmount} emoji geladen, alle emoji tegelijk laden kan problemen veroorzaken met prestaties.",
+        "search_emoji": "Emoji zoeken",
+        "stickers": "Stickers",
+        "unicode": "Unicode-emoji"
+    },
+    "errors": {
+        "storage_unavailable": "Pleroma kon browseropslag niet benaderen. Je login of lokale instellingen worden niet opgeslagen en je kunt onverwachte problemen ondervinden. Probeer cookies te accepteren."
+    },
+    "exporter": {
+        "export": "Exporteren",
+        "processing": "Verwerken, er wordt zo gevraagd om je bestand te downloaden"
+    },
     "features_panel": {
         "media_proxy": "Mediaproxy",
         "scope_options": "Zichtbaarheidsopties",
+        "shout": "Shoutbox",
         "text_limit": "Tekstlimiet",
         "title": "Functies",
         "upload_limit": "Upload limiet",

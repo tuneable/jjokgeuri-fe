@@ -201,7 +201,7 @@ const EmojiPicker = {
           sortedEmojiGroups.get(emoji.tags[0]).push(emoji)
         }
       })
-      return sortedEmojiGroups
+      return new Map([...sortedEmojiGroups.entries()].sort())
     },
     emojisView () {
       if (this.keyword === '') {

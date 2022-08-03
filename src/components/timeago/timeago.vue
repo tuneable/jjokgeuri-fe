@@ -15,7 +15,8 @@
     </template>
     <template v-else>
       {{ $tc(relativeTime.key, relativeTime.num, [relativeTime.num]) }}
-    </template></time>
+    </template>
+  </time>
 </template>
 
 <script>

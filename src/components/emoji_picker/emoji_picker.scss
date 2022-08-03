@@ -35,8 +35,8 @@
   }
 
   .heading {
-    overflow-x: auto;
     margin-top: 10px;
+    height: 4.8em;
   }
 
   .content {
@@ -64,8 +64,12 @@
 
   .additional-tabs,
   .emoji-tabs {
+    position: absolute;
     display: flex;
     flex-wrap: nowrap;
+
+    overflow: auto;
+    width: 100%;
 
     &-item {
       display: flex;

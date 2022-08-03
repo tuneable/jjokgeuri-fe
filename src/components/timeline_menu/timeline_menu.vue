@@ -84,4 +84,10 @@ margin-left: 1em;
   color: var(--selectedMenuText, $fallback--text);
   --lightText: var(--selectedMenuLightText, $fallback--lightText);
 }
+
+@media all and (max-width: 900px) {
+  .timeline-title {
+    display: none;
+  }
+}
 </style>

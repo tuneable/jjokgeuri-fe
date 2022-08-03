@@ -27,17 +27,6 @@
       />
     </router-link>
     <router-link
-      :to="{ name: 'public-external-timeline' }"
-      class="nav-icon"
-    >
-      <FAIcon
-        fixed-width
-        class="fa-scale-110 fa-old-padding"
-        icon="globe"
-        :title="$t('nav.twkn_timeline_description')"
-      />
-    </router-link>
-    <router-link
       v-if="currentUser"
       :to="{ name: 'bubble-timeline' }"
       class="nav-icon"
@@ -47,6 +36,17 @@
         class="fa-scale-110 fa-old-padding"
         :icon="['far', 'circle']"
         :title="$t('nav.bubble_timeline_description')"
+      />
+    </router-link>
+    <router-link
+      :to="{ name: 'public-external-timeline' }"
+      class="nav-icon"
+    >
+      <FAIcon
+        fixed-width
+        class="fa-scale-110 fa-old-padding"
+        icon="globe"
+        :title="$t('nav.twkn_timeline_description')"
       />
     </router-link>
     <span class="timeline-title">{{ timelineName() }}</span>

@@ -65,17 +65,19 @@
   .additional-tabs,
   .emoji-tabs {
     position: absolute;
-    display: flex;
+    display: block;
     flex-wrap: nowrap;
 
     overflow: auto;
     width: 100%;
 
+    white-space: nowrap;
+    
     &-item {
-      display: flex;
+      vertical-align: top;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       width: 32px;
       height: 32px;
       padding: .4em;

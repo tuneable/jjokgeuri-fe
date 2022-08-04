@@ -65,7 +65,10 @@
                 v-for="entry in rejectInstances"
                 :key="entry.instance + '_reject'"
               >
-                <td>{{ entry.instance }}</td>
+                <td
+                  :title="entry.sha256"
+                  :aria-label="entry.sha256"
+                >{{ entry.instance }}</td>
                 <td v-if="entry.reason === ''">
                   {{ $t("about.mrf.simple.not_applicable") }}
                 </td>

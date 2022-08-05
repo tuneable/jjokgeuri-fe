@@ -24,7 +24,7 @@
         <FAIcon
           fixed-width
           class="fa-scale-110 fa-old-padding "
-          icon="circle"
+          :icon="['far', 'circle']"
         />
         <span
           :title="$t('nav.bubble_timeline_description')"

@@ -165,7 +165,7 @@
         "error_retry": "Probeer het opnieuw",
         "flash_content": "Klik om Flash-content te laten zien met Ruffle (Experimenteel, werkt mogelijk niet).",
         "flash_fail": "Laden van Flash-content is mislukt, zie console voor details.",
-        "flash_security": "Let op: Flash-inhoud is niet gescreend en kan malware bevatten.",
+        "flash_security": "Let op dat dit mogelijk gevaarlijk kan zijn gezien Flash content willekeurige code kan bevatten.",
         "generic_error": "Er is een fout opgetreden",
         "loading": "Laden…",
         "more": "Meer",

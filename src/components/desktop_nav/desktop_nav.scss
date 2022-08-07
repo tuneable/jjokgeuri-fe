@@ -101,10 +101,6 @@
       }
     }
 
-    &-logout {
-      margin-left: 2em;
-    }
-
     .svg-inline--fa {
       color: $fallback--link;
       color: var(--topBarLink, $fallback--link);
@@ -112,7 +108,7 @@
   }
 
   .-wide {
-    .nav-icon:not(.nav-icon-logout) {
+    .nav-icon {
       margin-left: 0.7em;
     }
   }

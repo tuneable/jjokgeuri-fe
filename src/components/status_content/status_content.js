@@ -100,8 +100,8 @@ const StatusContent = {
     maxThumbnails () {
       return this.mergedConfig.maxThumbnails
     },
-    mfmOnHover () {
-      return this.mergedConfig.mfmOnHover
+    renderMfmOnHover () {
+      return this.mergedConfig.renderMfmOnHover
     },
     ...mapGetters(['mergedConfig']),
     ...mapState({

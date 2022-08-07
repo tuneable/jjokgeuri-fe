@@ -108,7 +108,7 @@
           >
             <li>
               <BooleanSetting
-                path="mfmOnHover"
+                path="renderMfmOnHover"
                 :disabled="!renderMisskeyMarkdown"
               >
                 {{ $t('settings.render_mfm_on_hover') }}

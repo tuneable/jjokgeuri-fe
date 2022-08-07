@@ -84,7 +84,7 @@
   }
 
   .nav-icon {
-    margin-left: 0.7em;
+    margin-left: 0.2em;
     width: 2em;
     height: 100%;
     text-align: center;
@@ -108,6 +108,12 @@
     .svg-inline--fa {
       color: $fallback--link;
       color: var(--topBarLink, $fallback--link);
+    }
+  }
+
+  .-wide {
+    .nav-icon:not(.nav-icon-logout) {
+      margin-left: 0.7em;
     }
   }
 

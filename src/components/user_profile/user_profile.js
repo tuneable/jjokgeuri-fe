@@ -146,7 +146,6 @@ const UserProfile = {
     },
     onTabSwitch (tab) {
       this.tab = tab
-      console.log(this.$router)
       this.$router.replace({ hash: `#${tab}` })
     },
     linkClicked ({ target }) {

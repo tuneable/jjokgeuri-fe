@@ -43,6 +43,7 @@ export const defaultState = {
   hideSiteName: undefined, // instance default
   hideAttachments: false,
   hideAttachmentsInConv: false,
+  confirmRepeats: undefined, // instance default
   maxThumbnails: 16,
   hideNsfw: true,
   preloadImage: true,

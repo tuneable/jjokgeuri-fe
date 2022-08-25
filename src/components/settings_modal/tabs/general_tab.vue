@@ -172,6 +172,13 @@
             {{ $t('settings.autohide_floating_post_button') }}
           </BooleanSetting>
         </li>
+        <li>
+          <BooleanSetting
+            path="confirmRepeats"
+          >
+            {{ $t('settings.confirm_repeats') }}
+          </BooleanSetting>
+        </li>
       </ul>
     </div>
     <div class="setting-item">

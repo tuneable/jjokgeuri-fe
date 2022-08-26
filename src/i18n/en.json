@@ -1030,7 +1030,7 @@
         "unfollow_confirm_accept_button": "Yes, unfollow",
         "unmute": "Unmute",
         "unmute_progress": "Unmuting…",
-        "unsubscribe": "Unsubscribe",
+        "unsubscribe": "Unsubscribe"
     },
     "user_profile": {
         "profile_does_not_exist": "Sorry, this profile does not exist.",

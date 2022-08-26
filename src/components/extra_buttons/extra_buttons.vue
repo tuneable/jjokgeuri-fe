@@ -124,7 +124,7 @@
           class="fa-scale-110 fa-old-padding"
           icon="ellipsis-h"
         />
-      </span>
+      </button>
       <teleport to="#modal">
         <ConfirmModal
           v-if="showingDeleteDialog"

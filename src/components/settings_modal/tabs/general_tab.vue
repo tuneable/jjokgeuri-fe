@@ -173,11 +173,6 @@
           </BooleanSetting>
         </li>
         <li>
-          <BooleanSetting path="listsNavigation">
-            {{ $t('settings.lists_navigation') }}
-          </BooleanSetting>
-        </li>
-        <li>
           <h3>{{ $t('settings.columns') }}</h3>
         </li>
         <li>
@@ -205,20 +200,6 @@
             {{ $t('settings.third_column_mode') }}
           </ChoiceSetting>
         </li>
-        <li v-if="expertLevel > 0">
-          {{ $t('settings.column_sizes') }}
-          <div class="column-settings">
-            <SizeSetting
-              v-for="column in columns"
-              :key="column"
-              :path="column + 'ColumnWidth'"
-              :units="horizontalUnits"
-              expert="1"
-            >
-              {{ $t('settings.column_sizes_' + column) }}
-            </SizeSetting>
-          </div>
-        </li>
         <li class="select-multiple">
           <span class="label">{{ $t('settings.confirm_dialogs') }}</span>
           <ul class="option-list">
@@ -245,11 +226,6 @@
             <li>
               <BooleanSetting path="modalOnDelete">
                 {{ $t('settings.confirm_dialogs_delete') }}
-              </BooleanSetting>
-            </li>
-            <li>
-              <BooleanSetting path="modalOnLogout">
-                {{ $t('settings.confirm_dialogs_logout') }}
               </BooleanSetting>
             </li>
             <li>

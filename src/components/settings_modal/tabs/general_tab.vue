@@ -200,6 +200,9 @@
             {{ $t('settings.third_column_mode') }}
           </ChoiceSetting>
         </li>
+        <li>
+          <h3>{{ $t('settings.confirmation_dialogs') }}</h3>
+        </li>
         <li class="select-multiple">
           <span class="label">{{ $t('settings.confirm_dialogs') }}</span>
           <ul class="option-list">

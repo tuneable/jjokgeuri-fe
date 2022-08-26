@@ -396,6 +396,7 @@
         "collapse_subject": "Collapse posts with subjects",
         "columns": "Columns",
         "composing": "Composing",
+        "confirmation_dialogs": "Confirmation options",
         "confirm_dialogs": "Require confirmation for:",
         "confirm_dialogs_repeat": "Repeating a post",
         "confirm_dialogs_unfollow": "Unfollowing someone",

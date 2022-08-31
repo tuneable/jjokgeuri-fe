@@ -48,7 +48,8 @@ const UserProfile = {
   },
   created () {
     const routeParams = this.$route.params
-    this.tab = get(this.$route, 'hash', defaultTabKey).replace(/^#/, '')
+    const hash = get(this.$route, 'hash', defaultTabKey).replace(/^#/, '')
+    if (hash !== '') this.tab = hash
     this.load(routeParams.name || routeParams.id)
   },
   unmounted () {

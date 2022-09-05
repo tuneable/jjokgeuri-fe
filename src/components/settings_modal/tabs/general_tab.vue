@@ -158,6 +158,15 @@
         </li>
         <li>
           <ChoiceSetting
+            id="userProfileDefaultTab"
+            path="userProfileDefaultTab"
+            :options="userProfileDefaultTabOptions"
+          >
+            {{ $t('settings.user_profile_default_tab') }}
+          </ChoiceSetting>
+        </li>
+        <li>
+          <ChoiceSetting
             v-if="user && (translationLanguages.length > 0)"
             id="translationLanguage"
             path="translationLanguage"

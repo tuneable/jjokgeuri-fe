@@ -93,7 +93,7 @@
           <FAIcon
             fixed-width
             icon="history"
-          /><span>{{ $t("status.status_history") }}</span>
+          /><span>{{ $t("status.edit_history") }}</span>
         </button>
         <button
           v-if="canDelete"

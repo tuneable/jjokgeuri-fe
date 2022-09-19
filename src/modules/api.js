@@ -265,6 +265,12 @@ const api = {
           store.dispatch('setInstanceOption', { name: 'supportedTranslationLanguages', value: data })
         })
     },
+    listSettingsProfiles (store) {
+      store.state.backendInteractor.listSettingsProfiles({ store })
+        .then((data) => {
+          store.commit('setInstanceOption', { name: 'settingsProfiles', value: data })
+        })
+    },
     // Pleroma websocket
     setWsToken (store, token) {
       store.commit('setWsToken', token)

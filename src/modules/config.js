@@ -232,15 +232,19 @@ const config = {
           break
       }
     },
-    getSettingsProfile (store) {
+    getSettingsProfile (store, forceUpdate = false) {
       console.log('getSettingsProfile')
       const profile = store.state.profile
       store.rootState.api.backendInteractor.getSettingsProfile({ store, profileName: profile })
         .then(({ settings, version }) => {
           console.log('found settings version', version)
-          if (version > store.state.profileVersion) {
+          if (forceUpdate || (version > store.state.profileVersion)) {
             store.commit('setOption', { name: 'profileVersion', value: version })
-            store.dispatch('loadSettings', settings)
+            Object.entries(settings).forEach(([name, value]) => {
+              if (store.state[name] !== value) {
+                store.dispatch('setOption', { name, value })
+              }
+            })
           } else {
             console.log('settings are up to date')
           }

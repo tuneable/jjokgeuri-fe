@@ -103,6 +103,7 @@ const PLEROMA_POST_ANNOUNCEMENT_URL = '/api/v1/pleroma/admin/announcements'
 const PLEROMA_EDIT_ANNOUNCEMENT_URL = id => `/api/v1/pleroma/admin/announcements/${id}`
 const PLEROMA_DELETE_ANNOUNCEMENT_URL = id => `/api/v1/pleroma/admin/announcements/${id}`
 const AKKOMA_SETTING_PROFILE_URL = (name) => `/api/v1/akkoma/frontend_settings/pleroma-fe/${name}`
+const AKKOMA_SETTING_PROFILE_LIST = `/api/v1/akkoma/frontend_settings/pleroma-fe`
 
 const oldfetch = window.fetch
 
@@ -1471,6 +1472,13 @@ const saveSettingsProfile = ({ profileName, credentials, settings, version }) =>
   })
 }
 
+const listSettingsProfiles = ({ credentials }) => {
+  return promisedRequest({
+    url: AKKOMA_SETTING_PROFILE_LIST,
+    credentials
+  })
+}
+
 export const getMastodonSocketURI = ({ credentials, stream, args = {} }) => {
   return Object.entries({
     ...(credentials
@@ -1699,7 +1707,8 @@ const apiService = {
   translateStatus,
   getSupportedTranslationlanguages,
   getSettingsProfile,
-  saveSettingsProfile
+  saveSettingsProfile,
+  listSettingsProfiles
 }
 
 export default apiService

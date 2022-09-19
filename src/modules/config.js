@@ -165,8 +165,9 @@ const config = {
     syncSettings: (store) => {
       store.commit('setOption', { name: 'profileVersion', value: store.state.profileVersion + 1 })
       const notice = {
-        level: 'warning',
-        messageKey: 'settingsProfile.synchronizing',
+        level: 'info',
+        messageKey: 'settings_profile.synchronizing',
+        messageArgs: { profile: store.state.profile },
         timeout: 5000
       }
       store.dispatch('pushGlobalNotice', notice)
@@ -176,14 +177,15 @@ const config = {
         store.dispatch('removeGlobalNotice', notice)
         store.dispatch('pushGlobalNotice', {
           level: 'success',
-          messageKey: 'settingsProfile.synchronized',
+          messageKey: 'settings_profile.synchronized',
+          messageArgs: { profile: store.state.profile },
           timeout: 2000
         })
       }).catch((err) => {
         store.dispatch('removeGlobalNotice', notice)
         store.dispatch('pushGlobalNotice', {
           level: 'error',
-          messageKey: 'settingsProfile.synchronizationError',
+          messageKey: 'settings_profile.synchronization_error',
           messageArgs: { error: err.message },
           timeout: 5000
         })
@@ -231,12 +233,16 @@ const config = {
       }
     },
     getSettingsProfile (store) {
+      console.log('getSettingsProfile')
       const profile = store.state.profile
       store.rootState.api.backendInteractor.getSettingsProfile({ store, profileName: profile })
         .then(({ settings, version }) => {
+          console.log('found settings version', version)
           if (version > store.state.profileVersion) {
             store.commit('setOption', { name: 'profileVersion', value: version })
             store.dispatch('loadSettings', settings)
+          } else {
+            console.log('settings are up to date')
           }
         })
         .catch((err) => {
@@ -245,7 +251,7 @@ const config = {
             // create profile
             store.dispatch('pushGlobalNotice', {
               level: 'warning',
-              messageKey: 'settingsProfile.creating',
+              messageKey: 'settings_profile.creating',
               timeout: 5000
             })
             store.dispatch('syncSettings')

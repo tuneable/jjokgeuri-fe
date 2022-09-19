@@ -581,6 +581,8 @@ const users = {
 
               store.dispatch('setLayoutWidth', windowWidth())
               store.dispatch('setLayoutHeight', windowHeight())
+              store.dispatch('getSupportedTranslationlanguages')
+              store.dispatch('getSettingsProfile')
 
               // Fetch our friends
               store.rootState.api.backendInteractor.fetchFriends({ id: user.id })

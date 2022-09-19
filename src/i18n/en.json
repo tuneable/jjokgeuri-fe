@@ -892,6 +892,11 @@
         "word_filter": "Word filter",
         "wordfilter": "Wordfilter"
     },
+    "settings_profile": {
+      "synchronizing": "Synchronizing setting profile \"{profile}\"...",
+      "synchronized": "Synchronized settings!",
+      "synchronization_error": "Could not synchronize settings: {err}"
+    },
     "status": {
         "ancestor_follow": "See {numReplies} other reply under this post | See {numReplies} other replies under this post",
         "ancestor_follow_with_icon": "{icon} {text}",

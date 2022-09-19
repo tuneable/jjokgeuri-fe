@@ -399,6 +399,7 @@ const afterStoreSetup = async ({ store, i18n }) => {
   getTOS({ store })
   getStickers({ store })
   store.dispatch('getSupportedTranslationlanguages')
+  store.dispatch('getSettingsProfile')
 
   const router = createRouter({
     history: createWebHistory(),

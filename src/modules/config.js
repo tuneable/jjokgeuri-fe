@@ -149,6 +149,7 @@ const config = {
   mutations: {
     setOption (state, { name, value }) {
       state[name] = value
+      console.log('SETOPTION', JSON.stringify(state))
     },
     setHighlight (state, { user, color, type }) {
       const data = this.state.config.highlight[user]
@@ -160,6 +161,9 @@ const config = {
     }
   },
   actions: {
+    syncSettings: ({ dispatch }) => {
+      dispatch('syncSettingsToServer')
+    },
     loadSettings ({ dispatch }, data) {
       const knownKeys = new Set(Object.keys(defaultState))
       const presentKeys = new Set(Object.keys(data))
@@ -177,8 +181,11 @@ const config = {
     setHighlight ({ commit, dispatch }, { user, color, type }) {
       commit('setHighlight', { user, color, type })
     },
-    setOption ({ commit, dispatch }, { name, value }) {
+    setOption ({ commit, dispatch }, { name, value, manual }) {
       commit('setOption', { name, value })
+      if (manual === true) {
+        dispatch('syncSettingsToServer')
+      }
       switch (name) {
         case 'theme':
           setPreset(value)

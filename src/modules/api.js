@@ -262,10 +262,15 @@ const api = {
     getSupportedTranslationlanguages (store) {
       store.state.backendInteractor.getSupportedTranslationlanguages({ store })
         .then((data) => {
-          store.dispatch('setOption', { name: 'supportedTranslationLanguages', value: data })
+          store.dispatch('setInstanceOption', { name: 'supportedTranslationLanguages', value: data })
         })
     },
-
+    getSettingsProfile (store) {
+      store.state.backendInteractor.getSettingsProfile({ store })
+        .then((data) => {
+          console.log('LOADED', data)
+        })
+    },
     // Pleroma websocket
     setWsToken (store, token) {
       store.commit('setWsToken', token)

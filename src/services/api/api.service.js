@@ -1459,6 +1459,18 @@ const getSettingsProfile = ({ profileName, credentials }) => {
   })
 }
 
+const saveSettingsProfile = ({ profileName, credentials, settings, version }) => {
+  return promisedRequest({
+    url: AKKOMA_SETTING_PROFILE_URL(profileName),
+    method: 'PUT',
+    credentials,
+    payload: {
+      settings,
+      version
+    }
+  })
+}
+
 export const getMastodonSocketURI = ({ credentials, stream, args = {} }) => {
   return Object.entries({
     ...(credentials
@@ -1686,7 +1698,8 @@ const apiService = {
   adminFetchAnnouncements,
   translateStatus,
   getSupportedTranslationlanguages,
-  getSettingsProfile
+  getSettingsProfile,
+  saveSettingsProfile
 }
 
 export default apiService

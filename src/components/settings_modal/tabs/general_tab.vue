@@ -13,7 +13,16 @@
           v-if="user && (settingsProfiles.length > 0)"
         >
           <h2>{{ $t('settings.settings_profile') }}</h2>
-          <p>{{ $t('settings.settings_profile_currently', { name: settingsProfile, version: settingsVersion }) }}</p>
+          <p>
+            {{ $t('settings.settings_profile_currently', { name: settingsProfile, version: settingsVersion }) }}
+            <button
+              class="btn button-default"
+              @click="forceSync()"
+            >
+              {{ $t('settings.settings_profile_force_sync') }}
+            </button>
+
+          </p>
           <div
             @click="toggleExpandedSettings"
           >
@@ -36,6 +45,7 @@
           <template
             v-if="profilesExpanded"
           >
+
             <div
               v-for="profile in settingsProfiles"
               :key="profile.id"
@@ -45,21 +55,31 @@
               <template
                 v-if="settingsProfile === profile.name"
               >
-              {{ $t('settings.settings_profile_in_use') }}
+                {{ $t('settings.settings_profile_in_use') }}
               </template>
               <template
                 v-else
-                >
+              >
                 <button
                   class="btn button-default"
                   @click="loadSettingsProfile(profile.name)"
                 >
                   {{ $t('settings.settings_profile_use') }}
                 </button>
+                <button
+                  class="btn button-default"
+                  @click="deleteSettingsProfile(profile.name)"
+                >
+                  {{ $t('settings.settings_profile_delete') }}
+                </button>
               </template>
             </div>
+            <button class="btn button-default" @click="refreshProfiles()">
+              {{ $t('settings.settings_profiles_refresh') }}
+              <FAIcon icon="sync" @click="refreshProfiles()" />
+            </button>
             <h3>{{ $t('settings.settings_profile_creation') }}</h3>
-            <input v-model="newProfileName" />
+            <input v-model="newProfileName">
             <button
               class="btn button-default"
               @click="createSettingsProfile"

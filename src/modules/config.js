@@ -181,6 +181,7 @@ const config = {
           messageArgs: { profile: store.state.profile },
           timeout: 2000
         })
+        store.dispatch('listSettingsProfiles')
       }).catch((err) => {
         store.dispatch('removeGlobalNotice', notice)
         store.dispatch('pushGlobalNotice', {
@@ -190,6 +191,11 @@ const config = {
           timeout: 5000
         })
         console.error(err)
+      })
+    },
+    deleteSettingsProfile (store, name) {
+      store.rootState.api.backendInteractor.deleteSettingsProfile({ profileName: name }).then(() => {
+        store.dispatch('listSettingsProfiles')
       })
     },
     loadSettings ({ dispatch }, data) {
@@ -233,7 +239,6 @@ const config = {
       }
     },
     getSettingsProfile (store, forceUpdate = false) {
-      console.log('getSettingsProfile')
       const profile = store.state.profile
       store.rootState.api.backendInteractor.getSettingsProfile({ store, profileName: profile })
         .then(({ settings, version }) => {
@@ -256,6 +261,7 @@ const config = {
             store.dispatch('pushGlobalNotice', {
               level: 'warning',
               messageKey: 'settings_profile.creating',
+              args: { profile },
               timeout: 5000
             })
             store.dispatch('syncSettings')

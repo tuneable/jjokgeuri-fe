@@ -701,6 +701,10 @@
         "settings_profile_creation": "Create new profile",
         "settings_profile_creation_submit": "Create",
         "settings_profile_use": "Use",
+        "settings_profile_delete": "Delete",
+        "settings_profile_delete_confirm": "Do you really want to delete this profile?",
+        "settings_profile_force_sync": "Synchronize",
+        "settings_profiles_refresh": "Reload settings profiles",
         "show_admin_badge": "Show \"Admin\" badge in my profile",
         "show_moderator_badge": "Show \"Moderator\" badge in my profile",
         "show_nav_shortcuts": "Show extra navigation shortcuts in top panel",
@@ -903,7 +907,8 @@
     "settings_profile": {
       "synchronizing": "Synchronizing setting profile \"{profile}\"...",
       "synchronized": "Synchronized settings!",
-      "synchronization_error": "Could not synchronize settings: {err}"
+      "synchronization_error": "Could not synchronize settings: {err}",
+      "creating": "Creating new setting profile \"{profile}\"..."
     },
     "status": {
         "ancestor_follow": "See {numReplies} other reply under this post | See {numReplies} other replies under this post",

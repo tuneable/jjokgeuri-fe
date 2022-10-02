@@ -1472,6 +1472,14 @@ const saveSettingsProfile = ({ profileName, credentials, settings, version }) =>
   })
 }
 
+const deleteSettingsProfile = ({ profileName, credentials }) => {
+  return promisedRequest({
+    url: AKKOMA_SETTING_PROFILE_URL(profileName),
+    method: 'DELETE',
+    credentials
+  })
+}
+
 const listSettingsProfiles = ({ credentials }) => {
   return promisedRequest({
     url: AKKOMA_SETTING_PROFILE_LIST,
@@ -1708,7 +1716,8 @@ const apiService = {
   getSupportedTranslationlanguages,
   getSettingsProfile,
   saveSettingsProfile,
-  listSettingsProfiles
+  listSettingsProfiles,
+  deleteSettingsProfile
 }
 
 export default apiService

@@ -700,6 +700,7 @@
         "settings_profile_in_use": "In use",
         "settings_profile_creation": "Create new profile",
         "settings_profile_creation_submit": "Create",
+        "settings_profile_creation_new_name_label": "Name",
         "settings_profile_use": "Use",
         "settings_profile_delete": "Delete",
         "settings_profile_delete_confirm": "Do you really want to delete this profile?",

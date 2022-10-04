@@ -261,7 +261,7 @@ const config = {
             store.dispatch('pushGlobalNotice', {
               level: 'warning',
               messageKey: 'settings_profile.creating',
-              args: { profile },
+              messageArgs: { profile },
               timeout: 5000
             })
             store.dispatch('syncSettings')

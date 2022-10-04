@@ -79,7 +79,10 @@
               <FAIcon icon="sync" @click="refreshProfiles()" />
             </button>
             <h3>{{ $t('settings.settings_profile_creation') }}</h3>
-            <input v-model="newProfileName">
+            <label for="settings-profile-new-name">
+              {{ $t('settings.settings_profile_creation_new_name_label') }}
+            </label>
+            <input v-model="newProfileName" id="settings-profile-new-name">
             <button
               class="btn button-default"
               @click="createSettingsProfile"
@@ -547,7 +550,6 @@
           </BooleanSetting>
         </li>
         <li>
-          <!-- <BooleanSetting path="serverSide_defaultNSFW"> -->
           <BooleanSetting path="sensitiveByDefault">
             {{ $t('settings.sensitive_by_default') }}
           </BooleanSetting>
@@ -633,5 +635,10 @@
 <style lang="scss">
 .settings-profile {
   margin-bottom: 1em;
+}
+
+#settings-profile-new-name {
+  margin-left: 1em;
+  margin-right: 1em;
 }
 </style>

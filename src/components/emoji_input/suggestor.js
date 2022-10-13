@@ -1,3 +1,6 @@
+const MFM_TAGS = ['blur', 'bounce', 'flip', 'font', 'jelly', 'jump', 'rainbow', 'rotate', 'shake', 'sparkle', 'spin', 'tada', 'twitch', 'x2', 'x3', 'x4']
+  .map(tag => ({ displayText: tag, detailText: '$[' + tag + ' ]', replacement: '$[' + tag + ' ]', mfm: true }))
+
 /**
  * suggest - generates a suggestor function to be used by emoji-input
  * data: object providing source information for specific types of suggestions:
@@ -12,6 +15,7 @@
 
 export default data => {
   const emojiCurry = suggestEmoji(data.emoji)
+  const mfmCurry = suggestMfm()
   const usersCurry = data.store && suggestUsers(data.store)
   return input => {
     const firstChar = input[0]
@@ -21,8 +25,16 @@ export default data => {
     if (firstChar === '@' && usersCurry) {
       return usersCurry(input)
     }
+    if (firstChar === '$' && mfmCurry) {
+      return mfmCurry(input)
+    }
     return []
   }
+}
+
+export const suggestMfm = () => input => {
+  return MFM_TAGS
+    .filter(({ replacement }) => replacement.toLowerCase().indexOf(input) !== -1)
 }
 
 export const suggestEmoji = emojis => input => {

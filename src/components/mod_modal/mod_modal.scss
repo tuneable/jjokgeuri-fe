@@ -2,18 +2,6 @@
 .mod-modal {
   overflow: hidden;
 
-  .setting-list,
-  .option-list {
-    list-style-type: none;
-    padding-left: 2em;
-    li {
-      margin-bottom: 0.5em;
-    }
-    .suboptions {
-      margin-top: 0.3em
-    }
-  }
-
   &.peek {
     .mod-modal-panel {
       /* Explanation:
@@ -49,15 +37,8 @@
       height: 100%;
     }
 
-    >.panel-body {
-      height: 100%;
-      overflow-y: hidden;
-
-      .btn {
-        min-height: 2em;
-        min-width: 10em;
-        padding: 0 2em;
-      }
+    .panel-body {
+      height: inherit;
     }
   }
 }

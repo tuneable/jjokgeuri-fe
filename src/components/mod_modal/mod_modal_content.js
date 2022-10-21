@@ -1,8 +1,8 @@
 import TabSwitcher from 'src/components/tab_switcher/tab_switcher.jsx'
 
-import ReportsTab from './tabs/reports_tab.vue'
-import StatusesTab from './tabs/statuses_tab.vue'
-import UsersTab from './tabs/users_tab.vue'
+import ReportsTab from './tabs/reports_tab/reports_tab.vue'
+// import StatusesTab from './tabs/statuses_tab.vue'
+// import UsersTab from './tabs/users_tab.vue'
 
 import { library } from '@fortawesome/fontawesome-svg-core'
 import {
@@ -21,9 +21,9 @@ const ModModalContent = {
   components: {
     TabSwitcher,
 
-    ReportsTab,
-    StatusesTab,
-    UsersTab
+    ReportsTab
+    // StatusesTab,
+    // UsersTab
   },
   computed: {
     open () {

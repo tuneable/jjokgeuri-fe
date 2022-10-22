@@ -15,7 +15,6 @@ const MFM_TAGS = ['blur', 'bounce', 'flip', 'font', 'jelly', 'jump', 'rainbow', 
 
 export default data => {
   const emojiCurry = suggestEmoji(data.emoji)
-  const mfmCurry = suggestMfm()
   const usersCurry = data.store && suggestUsers(data.store)
   return input => {
     const firstChar = input[0]
@@ -25,16 +24,12 @@ export default data => {
     if (firstChar === '@' && usersCurry) {
       return usersCurry(input)
     }
-    if (firstChar === '$' && mfmCurry) {
-      return mfmCurry(input)
+    if (firstChar === '$') {
+      return MFM_TAGS
+        .filter(({ replacement }) => replacement.toLowerCase().indexOf(input) !== -1)
     }
     return []
   }
-}
-
-export const suggestMfm = () => input => {
-  return MFM_TAGS
-    .filter(({ replacement }) => replacement.toLowerCase().indexOf(input) !== -1)
 }
 
 export const suggestEmoji = emojis => input => {

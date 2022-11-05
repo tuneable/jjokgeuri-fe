@@ -70,10 +70,6 @@ const reports = {
     closeUserReportingModal ({ commit }) {
       commit('closeUserReportingModal')
     },
-    getReports ({ rootState, commit }, params) {
-      return rootState.api.backendInteractor.getReports(params)
-        .then(reports => forEach(reports, report => commit('setReport', { report })))
-    },
     updateReportStates ({ rootState, commit }, { reports }) {
       commit('updateReportStates', { reports })
       return rootState.api.backendInteractor.updateReportStates({ reports })

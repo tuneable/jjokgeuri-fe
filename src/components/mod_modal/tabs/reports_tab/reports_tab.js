@@ -9,9 +9,6 @@ const ReportsTab = {
       showClosed: false
     }
   },
-  created () {
-    this.$store.dispatch('getReports')
-  },
   components: {
     Checkbox,
     ReportCard

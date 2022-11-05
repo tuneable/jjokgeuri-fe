@@ -13,20 +13,6 @@
     >
       <ReportsTab />
     </div>
-    <!-- <div -->
-    <!--   :label="$t('moderation.users')" -->
-    <!--   icon="users" -->
-    <!--   data-tab-name="users" -->
-    <!-- > -->
-    <!--   <UsersTab /> -->
-    <!-- </div> -->
-    <!-- <div -->
-    <!--   :label="$t('moderation.statuses')" -->
-    <!--   icon="message" -->
-    <!--   data-tab-name="statuses" -->
-    <!-- > -->
-    <!--   <StatusesTab /> -->
-    <!-- </div> -->
   </tab-switcher>
 </template>
 

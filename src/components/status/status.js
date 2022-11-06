@@ -465,7 +465,10 @@ const Status = {
         return ''
       }
       const software = ((status.user.instance) && (status.user.instance.nodeinfo) && (status.user.instance.nodeinfo.software)) || {}
-      return `${status.user.instance.name} (${software.name} ${software.version})`
+      if (software.name) {
+        return `${status.user.instance.name} (${software.name || ''} ${software.version || ''})`
+      }
+      return ''
     },
     showError (error) {
       this.error = error

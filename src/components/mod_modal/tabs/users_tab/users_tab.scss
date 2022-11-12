@@ -1,0 +1,25 @@
+@import '../../../../_variables.scss';
+
+.reports-header .right-side {
+  display: flex;
+  align-items: center;
+
+  .search-input-container {
+    padding: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .search-input {
+      width: 100%;
+      line-height: 1.125rem;
+      font-size: 1rem;
+      padding: 0.5rem;
+      box-sizing: border-box;
+    }
+
+    .search-icon {
+      margin-right: 0.3em;
+    }
+  }
+}

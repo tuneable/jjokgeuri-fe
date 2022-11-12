@@ -294,7 +294,20 @@
             "tags": "Set post restrictions"
         },
         "statuses": "Posts",
-        "users": "Users"
+        "users": {
+            "users": "Users",
+            "filter": {
+                "active": "Active",
+                "all": "All accounts",
+                "application": "Application",
+                "bot": "Bot",
+                "deactivated": "Deactivated",
+                "external": "External",
+                "local": "Local",
+                "pending": "Pending Approval",
+                "person": "Person",
+                "unconfirmed": "Unconfirmed"
+          }
     },
     "nav": {
         "about": "About",

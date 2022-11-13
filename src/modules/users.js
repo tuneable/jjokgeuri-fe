@@ -185,6 +185,9 @@ export const mutations = {
       user['followedTagIds'] = []
     }
   },
+  adminSetUsers (state, users) {
+    state.adminUsers = users
+  },
   addNewUsers (state, users) {
     each(users, (user) => {
       if (user.relationship) {
@@ -294,6 +297,7 @@ export const defaultState = {
   currentUser: false,
   users: [],
   usersObject: {},
+  adminUsers: [],
   signUpPending: false,
   signUpErrors: [],
   relationships: {},
@@ -306,6 +310,14 @@ const users = {
   mutations,
   getters,
   actions: {
+    fetchUsers (store, params = false) {
+      return store.rootState.api.backendInteractor.fetchUsers(params)
+        .then((users) => {
+          store.commit('adminSetUsers', users)
+          users.forEach(user => store.dispatch('fetchUserIfMissing', user.id))
+          return users
+        })
+    },
     fetchUserIfMissing (store, id) {
       if (!store.getters.findUser(id)) {
         store.dispatch('fetchUser', id)

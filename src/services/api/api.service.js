@@ -557,6 +557,29 @@ const fetchStatusHistory = ({ status, credentials }) => {
     })
 }
 
+const fetchUsers = ({ filters, name, page, actorTypes, credentials }) => {
+  const url = ADMIN_USERS_URL
+  const params = []
+
+  if (filters) {
+    params.push(['filters', filters.join(',')])
+  }
+  if (name) {
+    params.push(['name', name])
+  }
+  if (page) {
+    params.push(['page', page])
+  }
+  if (actorTypes) {
+    actorTypes.forEach(type => (params.push(['actor_types[]', type])))
+  }
+
+  const queryString = map(params, (param) => `${param[0]}=${param[1]}`).join('&')
+  return promisedRequest({ url: url + `?${queryString}`, credentials })
+    .then((data) => data.users)
+    .then((data) => data.map(parseUser))
+}
+
 const tagUser = ({ tag, credentials, user }) => {
   const screenName = user.screen_name
   const form = {
@@ -1762,6 +1785,7 @@ const apiService = {
   fetchBlocks,
   fetchOAuthTokens,
   revokeOAuthToken,
+  fetchUsers,
   tagUser,
   untagUser,
   deleteUser,

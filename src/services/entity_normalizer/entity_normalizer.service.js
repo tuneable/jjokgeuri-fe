@@ -43,6 +43,9 @@ export const parseUser = (data) => {
   // case for users in "mentions" property for statuses in MastoAPI
   const mastoShort = masto && !data.hasOwnProperty('avatar')
 
+  // account format from the admin API
+  const admin = data.hasOwnProperty('actor_type')
+
   output.id = String(data.id)
   output._original = data // used for server-side settings
 
@@ -139,6 +142,13 @@ export const parseUser = (data) => {
 
     // TODO: handle is_local
     output.is_local = !output.screen_name.includes('@')
+  } else if (admin) {
+    output.screen_name = data.nickname
+    output.name = data.display_name
+    output.profile_image_url = data.avatar
+    output.profile_image_url_original = data.avatar
+    output.is_local = data.local
+    output.emoji = []
   } else {
     output.screen_name = data.screen_name
 

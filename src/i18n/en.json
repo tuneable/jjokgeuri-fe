@@ -297,7 +297,6 @@
         "next": "Next page",
         "previous": "Previous page",
         "users": {
-            "users": "Users",
             "filter": {
                 "active": "Active",
                 "all": "All accounts",
@@ -309,7 +308,8 @@
                 "pending": "Pending Approval",
                 "person": "Person",
                 "unconfirmed": "Unconfirmed"
-          }
+          },
+          "no_results": "No accounts found"
     },
     "nav": {
         "about": "About",

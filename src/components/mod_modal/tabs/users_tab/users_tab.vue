@@ -161,6 +161,9 @@
         </div>
       </div>
       <div class="users">
+        <div v-if="users.length == 0 && page == 1">
+          <p>{{ $t('moderation.users.no_results') }}</p>
+        </div>
         <div
           v-for="user in users"
           :key="user.id"

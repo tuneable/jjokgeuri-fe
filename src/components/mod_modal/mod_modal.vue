@@ -35,6 +35,9 @@
       <div class="panel-body">
         <ModModalContent v-if="modalOpenedOnce" />
       </div>
+      <div class="panel-footer settings-footer">
+        <span id="navigation" />
+      </div>
     </div>
   </Modal>
 </template>

@@ -15,7 +15,7 @@
               v-model="searchTerm"
               class="search-input"
               :placeholder="$t('nav.search')"
-              @keyup.enter="newQuery(searchTerm)"
+              @keyup.enter="query()"
             />
           </div>
           <Popover
@@ -37,7 +37,7 @@
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !accountType.all && accountType.local }"
+                    :class="{ 'menu-checkbox-checked': accountType.local }"
                   />{{ $t('moderation.users.filter.local') }}
                 </button>
                 <button
@@ -46,16 +46,16 @@
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !accountType.all && accountType.external }"
+                    :class="{ 'menu-checkbox-checked': accountType.external }"
                   />{{ $t('moderation.users.filter.external') }}
                 </button>
                 <button
                   class="button-default dropdown-item"
-                  @click="setAccountType('all')"
+                  @click="setAccountType()"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': accountType.all }"
+                    :class="{ 'menu-checkbox-checked': all(accountType) }"
                   />{{ $t('moderation.users.filter.all') }}
                 </button>
                 <div
@@ -70,7 +70,7 @@
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !status.all && status.active }"
+                    :class="{ 'menu-checkbox-checked': status.active }"
                   />{{ $t('moderation.users.filter.active') }}
                 </button>
                 <button
@@ -79,16 +79,16 @@
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !status.all && status.deactivated }"
+                    :class="{ 'menu-checkbox-checked': status.deactivated }"
                   />{{ $t('moderation.users.filter.deactivated') }}
                 </button>
                 <button
                   class="button-default dropdown-item"
-                  @click="setStatus('pending')"
+                  @click="setStatus('need_approval')"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !status.all && status.pending }"
+                    :class="{ 'menu-checkbox-checked': status.need_approval }"
                   />{{ $t('moderation.users.filter.pending') }}
                 </button>
                 <button
@@ -97,16 +97,16 @@
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !status.all && status.unconfirmed }"
+                    :class="{ 'menu-checkbox-checked': status.unconfirmed }"
                   />{{ $t('moderation.users.filter.unconfirmed') }}
                 </button>
                 <button
                   class="button-default dropdown-item"
-                  @click="setStatus('all')"
+                  @click="setStatus()"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': status.all }"
+                    :class="{ 'menu-checkbox-checked': all(status) }"
                   />{{ $t('moderation.users.filter.all') }}
                 </button>
                 <div
@@ -117,38 +117,38 @@
               <div class="dropdown-menu">
                 <button
                   class="button-default dropdown-item"
-                  @click="setActorType('person')"
+                  @click="setActorType('Person')"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !actorType.all && actorType.person }"
+                    :class="{ 'menu-checkbox-checked': actorType.Person }"
                   />{{ $t('moderation.users.filter.person') }}
                 </button>
                 <button
                   class="button-default dropdown-item"
-                  @click="setActorType('bot')"
+                  @click="setActorType('Service')"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !actorType.all && actorType.bot }"
+                    :class="{ 'menu-checkbox-checked': actorType.Service }"
                   />{{ $t('moderation.users.filter.bot') }}
                 </button>
                 <button
                   class="button-default dropdown-item"
-                  @click="setActorType('application')"
+                  @click="setActorType('Application')"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': !actorType.all && actorType.application }"
+                    :class="{ 'menu-checkbox-checked': actorType.Application }"
                   />{{ $t('moderation.users.filter.application') }}
                 </button>
                 <button
                   class="button-default dropdown-item"
-                  @click="setActorType('all')"
+                  @click="setActorType()"
                 >
                   <span
                     class="menu-checkbox -radio"
-                    :class="{ 'menu-checkbox-checked': actorType.all }"
+                    :class="{ 'menu-checkbox-checked': all(actorType) }"
                   />{{ $t('moderation.users.filter.all') }}
                 </button>
                 <div
@@ -161,8 +161,39 @@
         </div>
       </div>
       <div class="users">
+        <div
+          v-for="user in users"
+          :key="user.id"
+          class="user"
+        >
+          <BasicUserCard :user="user">
+            <ModerationTools :user="user" />
+          </BasicUserCard>
+        </div>
       </div>
     </div>
+
+    <teleport
+      v-if="isActive"
+      to="#navigation"
+    >
+      <div class="apply-container">
+        <button
+          class="btn button-default submit"
+          :disabled="page == 1"
+          @click="prevPage"
+        >
+          {{ $t('moderation.previous') }}
+        </button>
+        <button
+          class="btn button-default"
+          :disabled="users.length < 50"
+          @click="nextPage"
+        >
+          {{ $t('moderation.next') }}
+        </button>
+      </div>
+    </teleport>
   </div>
 </template>
 

@@ -294,6 +294,8 @@
             "tags": "Set post restrictions"
         },
         "statuses": "Posts",
+        "next": "Next page",
+        "previous": "Previous page",
         "users": {
             "users": "Users",
             "filter": {

@@ -61,6 +61,7 @@ const UsersTab = {
         this.accountType[type] = true
       }
 
+      this.page = 1
       this.query()
     },
     setStatus (status = false) {
@@ -69,6 +70,7 @@ const UsersTab = {
         this.status[status] = true
       }
 
+      this.page = 1
       this.query()
     },
     setActorType (type = false) {
@@ -77,6 +79,11 @@ const UsersTab = {
         this.actorType[type] = true
       }
 
+      this.page = 1
+      this.query()
+    },
+    search () {
+      this.page = 1
       this.query()
     },
     prevPage () {

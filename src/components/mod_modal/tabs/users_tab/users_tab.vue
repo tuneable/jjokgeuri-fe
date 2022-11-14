@@ -15,7 +15,7 @@
               v-model="searchTerm"
               class="search-input"
               :placeholder="$t('nav.search')"
-              @keyup.enter="query()"
+              @keyup.enter="search()"
             />
           </div>
           <Popover

@@ -23,6 +23,9 @@ const NOTIFICATION_READ_URL = '/api/v1/pleroma/notifications/read'
 const ADMIN_REPORTS_URL = '/api/v1/pleroma/admin/reports'
 const ADMIN_REPORT_NOTES_URL = id => `/api/v1/pleroma/admin/reports/${id}/notes`
 const ADMIN_REPORT_NOTE_URL = (report, note) => `/api/v1/pleroma/admin/reports/${report}/notes/${note}`
+const ADMIN_PASSWORD_RESET_TOKEN_URL = nickname => `/api/v1/pleroma/admin/users/${nickname}/password_reset`
+const ADMIN_FORCE_PASSWORD_RESET_URL = '/api/v1/pleroma/admin/users/force_password_reset'
+const ADMIN_DISABLE_MFA_URL = '/api/v1/pleroma/admin/users/disable_mfa'
 
 const MFA_SETTINGS_URL = '/api/pleroma/accounts/mfa'
 const MFA_BACKUP_CODES_URL = '/api/pleroma/accounts/mfa/backup_codes'
@@ -713,6 +716,31 @@ const deleteNoteFromReport = ({ report, note, credentials }) => {
   return promisedRequest({
     url: ADMIN_REPORT_NOTE_URL(report, note),
     method: 'DELETE',
+    credentials
+  })
+}
+
+const getPasswordResetToken = ({ nickname, credentials }) => {
+  const url = ADMIN_PASSWORD_RESET_TOKEN_URL(nickname)
+
+  return fetch(url, { headers: authHeaders(credentials) })
+    .then(data => data.json())
+}
+
+const forcePasswordReset = ({ nickname, credentials }) => {
+  return promisedRequest({
+    url: ADMIN_FORCE_PASSWORD_RESET_URL,
+    method: 'PATCH',
+    payload: { nicknames: [nickname] },
+    credentials
+  })
+}
+
+const forceDisableMFA = ({ nickname, credentials }) => {
+  return promisedRequest({
+    url: ADMIN_DISABLE_MFA_URL,
+    method: 'PUT',
+    payload: { nickname },
     credentials
   })
 }
@@ -1793,6 +1821,9 @@ const apiService = {
   deleteRight,
   activateUser,
   deactivateUser,
+  getPasswordResetToken,
+  forcePasswordReset,
+  forceDisableMFA,
   register,
   getCaptcha,
   updateProfileImages,

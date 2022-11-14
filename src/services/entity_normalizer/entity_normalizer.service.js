@@ -143,6 +143,7 @@ export const parseUser = (data) => {
     // TODO: handle is_local
     output.is_local = !output.screen_name.includes('@')
   } else if (admin) {
+    output.bot = data.actor_type === 'Service'
     output.screen_name = data.nickname
     output.name = data.display_name
     output.profile_image_url = data.avatar

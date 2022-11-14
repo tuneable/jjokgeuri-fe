@@ -49,7 +49,6 @@ const UsersTab = {
     users () { return this.$store.state.users.adminUsers },
     isActive () {
       const tabSwitcher = this.$parent
-      console.log(this.users)
       return tabSwitcher ? tabSwitcher.isActive('users') : false
     }
   },

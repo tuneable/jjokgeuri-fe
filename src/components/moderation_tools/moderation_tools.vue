@@ -120,6 +120,37 @@
               {{ $t('user_card.admin_menu.quarantine') }}
             </button>
           </span>
+          <div
+            v-if="extended && user.is_local"
+            role="separator"
+            class="dropdown-divider"
+          />
+          <span v-if="extended && user.is_local">
+            <button
+              class="button-default dropdown-item"
+              @click="getPasswordResetToken"
+            >
+              {{ $t('user_card.admin_menu.get_password_reset_token') }}
+            </button>
+            <button
+              class="button-default dropdown-item"
+              @click="forcePasswordReset"
+            >
+              {{ $t('user_card.admin_menu.force_password_reset') }}
+            </button>
+            <button
+              class="button-default dropdown-item"
+              @click="forceDisableMFA"
+            >
+              {{ $t('user_card.admin_menu.disable_mfa') }}
+            </button>
+            <button
+              class="button-default dropdown-item"
+              @click="toggleBot"
+            >
+              {{ $t('user_card.admin_menu.convert_to', { type: !!bot ? 'Person' : 'Service' }) }}
+            </button>
+          </span>
         </div>
       </template>
       <template v-slot:trigger>
@@ -153,6 +184,26 @@
             @click="deleteUser()"
           >
             {{ $t('user_card.admin_menu.delete_user') }}
+          </button>
+        </template>
+      </DialogModal>
+      <DialogModal
+        v-if="showPasswordTokenDialog"
+        :on-cancel="passwordTokenDialog.bind(this, false)"
+      >
+        <template v-slot:header>
+          {{ $t('user_card.admin_menu.password_reset_token') }}
+        </template>
+        <p>
+          {{ $t('user_card.admin_menu.password_reset_token_content', { token: passwordResetToken.token }) }}
+          <a :href="passwordResetToken.link">{{ passwordResetToken.link }}</a>
+        </p>
+        <template v-slot:footer>
+          <button
+            class="btn button-default"
+            @click="passwordTokenDialog(false)"
+          >
+            {{ $t('general.close') }}
           </button>
         </template>
       </DialogModal>

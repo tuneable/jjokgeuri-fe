@@ -151,10 +151,6 @@
                     :class="{ 'menu-checkbox-checked': all(actorType) }"
                   />{{ $t('moderation.users.filter.all') }}
                 </button>
-                <div
-                  role="separator"
-                  class="dropdown-divider"
-                />
               </div>
             </template>
           </Popover>
@@ -170,7 +166,11 @@
           class="user"
         >
           <BasicUserCard :user="user" />
-          <ModerationTools :user="user" class="user-moderation" />
+          <ModerationTools
+            :user="user"
+            class="user-moderation"
+            extended="true"
+          />
         </div>
       </div>
     </div>

@@ -69,7 +69,7 @@
     padding: 1rem 1rem;
     background-color: $fallback--bg;
     background-color: var(--bg, $fallback--bg);
-    white-space: normal;
+    white-space: pre-wrap;
   }
 
   .dialog-modal-footer {

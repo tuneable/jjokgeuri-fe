@@ -16,7 +16,8 @@ const QUARANTINE = 'mrf_tag:quarantine'
 
 const ModerationTools = {
   props: [
-    'user'
+    'user',
+    'extended'
   ],
   data () {
     return {
@@ -30,7 +31,10 @@ const ModerationTools = {
         QUARANTINE
       },
       showDeleteUserDialog: false,
-      toggled: false
+      showPasswordTokenDialog: false,
+      toggled: false,
+      passwordResetToken: {},
+      bot: this.user.bot
     }
   },
   components: {
@@ -83,6 +87,9 @@ const ModerationTools = {
     deleteUserDialog (show) {
       this.showDeleteUserDialog = show
     },
+    passwordTokenDialog (show) {
+      this.showPasswordTokenDialog = show
+    },
     deleteUser () {
       const store = this.$store
       const user = this.user
@@ -95,6 +102,29 @@ const ModerationTools = {
           if (isProfile && isTargetUser) {
             window.history.back()
           }
+        })
+    },
+    getPasswordResetToken () {
+      this.$store.state.api.backendInteractor.getPasswordResetToken({ nickname: this.user.screen_name })
+        .then(data => {
+          this.passwordResetToken = data
+          this.passwordTokenDialog(true)
+        })
+    },
+    forcePasswordReset () {
+      this.$store.state.api.backendInteractor.forcePasswordReset({ nickname: this.user.screen_name })
+    },
+    forceDisableMFA () {
+      this.$store.state.api.backendInteractor.forceDisableMFA({ nickname: this.user.screen_name })
+    },
+    toggleBot () {
+      const params = { bot: !this.bot }
+
+      this.$store.state.api.backendInteractor
+        .updateProfile({ params })
+        .then((user) => {
+          this.$store.commit('addNewUsers', [user])
+          this.bot = !this.bot
         })
     },
     setToggled (value) {

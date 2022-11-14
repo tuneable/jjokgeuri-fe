@@ -1,7 +1,7 @@
 <template>
   <div :label="$t('moderation.users.users')">
     <div class="content">
-      <div class="reports-header">
+      <div class="users-header">
         <h2>{{ $t('moderation.users.users') }}</h2>
         <div class="right-side">
           <div class="search-input-container">
@@ -169,9 +169,8 @@
           :key="user.id"
           class="user"
         >
-          <BasicUserCard :user="user">
-            <ModerationTools :user="user" />
-          </BasicUserCard>
+          <BasicUserCard :user="user" />
+          <ModerationTools :user="user" class="user-moderation" />
         </div>
       </div>
     </div>
@@ -180,7 +179,7 @@
       v-if="isActive"
       to="#navigation"
     >
-      <div class="apply-container">
+      <div class="pagination-container">
         <button
           class="btn button-default submit"
           :disabled="page == 1"

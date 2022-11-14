@@ -41,5 +41,14 @@
       height: inherit;
       overflow-y: hidden;
     }
+
+    .pagination-container {
+      display: flex;
+      justify-content: right;
+
+      .btn {
+        margin-left: 0.6em;
+      }
+    }
   }
 }

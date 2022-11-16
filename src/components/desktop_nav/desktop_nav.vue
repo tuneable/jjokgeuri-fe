@@ -67,6 +67,7 @@
             />
           </router-link>
           <router-link
+            v-if="showPublicExternalTimeline"
             :to="{ name: 'public-external-timeline' }"
             class="nav-icon"
           >

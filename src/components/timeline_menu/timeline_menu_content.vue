@@ -48,7 +48,7 @@
         >{{ $t("nav.public_tl") }}</span>
       </router-link>
     </li>
-    <li v-if="federating && (currentUser || !privateMode)">
+    <li v-if="federating && showPublicExternalTimeline">
       <router-link
         class="menu-item"
         :to="{ name: 'public-external-timeline' }"

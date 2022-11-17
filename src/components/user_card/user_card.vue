@@ -225,7 +225,7 @@
               {{ $t('user_card.mute') }}
             </button>
           </div>
-          <div>
+          <div v-if="!user.is_local">
             <button
               v-if="relationship.domain_blocking"
               class="btn button-default btn-block toggled"

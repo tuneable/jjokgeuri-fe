@@ -489,7 +489,7 @@ const users = {
         let data = await rootState.api.backendInteractor.register(
           { params: { ...userInfo } }
         )
-        if (data.identifier === 'awaiting_approval') {
+        if (data.identifier === 'awaiting_approval' || data.identifier === 'missing_confirmed_email') {
           store.commit('signUpSuccess')
           return data
         } else if (data.me !== undefined) {

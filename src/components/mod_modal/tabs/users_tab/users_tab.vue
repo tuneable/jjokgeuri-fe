@@ -21,7 +21,7 @@
           <Popover
             trigger="click"
             placement="bottom"
-            :offset="{ x: -45, y: 5 }"
+            :offset="{ y: 5 }"
             remove-padding
           >
             <template v-slot:trigger>

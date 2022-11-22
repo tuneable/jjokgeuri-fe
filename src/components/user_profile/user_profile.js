@@ -184,7 +184,7 @@ const UserProfile = {
   },
   watch: {
     '$route.params.id': function (newVal) {
-      if (isUserPage(this.$route) && newVal) {
+      if (isUserPage(this.$route) && ewVal) {
         this.switchUser(newVal)
       }
     },

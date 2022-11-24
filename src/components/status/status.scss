@@ -308,7 +308,17 @@
       max-width: 4em;
       flex: 1;
     }
+
+    .FavoriteButton, .RetweetButton {
+      max-width: 5em;
+    }
+    
+    .QuoteButton button{
+     
+    }
   }
+
+  
 
   .muted {
     padding: 0.25em 0.6em;

@@ -308,8 +308,10 @@
                 "pending": "Pending Approval",
                 "person": "Person",
                 "unconfirmed": "Unconfirmed"
-          },
-          "no_results": "No accounts found"
+            },
+            "no_results": "No accounts found",
+            "users": "Users"
+        }
     },
     "nav": {
         "about": "About",

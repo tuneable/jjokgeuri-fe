@@ -43,7 +43,18 @@
     }
   }
 
-  .basic-user-card {
-    width: 0;
+  .user-information {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.6em;
+    flex: 1;
+
+    .basic-user-card {
+      padding-bottom: 0;
+    }
+
+    .registration-reason {
+      padding-left: 5.2em;
+    }
   }
 }

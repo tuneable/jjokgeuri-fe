@@ -29,6 +29,25 @@
               class="dropdown-divider"
             />
           </span>
+          <span v-if="!user.approved && user.is_local">
+            <button
+              class="button-default dropdown-item"
+              @click="approveAccount()"
+            >
+              {{ $t('user_card.admin_menu.approve_account') }}
+            </button>
+            <button
+              class="button-default dropdown-item"
+              @click="deleteUserDialog(true)"
+            >
+              {{ $t('user_card.admin_menu.reject_account') }}
+            </button>
+          </span>
+          <div
+            v-if="!user.approved && user.is_local"
+            role="separator"
+            class="dropdown-divider"
+          />
           <button
             class="button-default dropdown-item"
             @click="toggleActivationStatus()"
@@ -172,7 +191,7 @@
         <template v-slot:header>
           {{ $t('user_card.admin_menu.delete_user') }}
         </template>
-        <p>{{ $t('user_card.admin_menu.delete_user_confirmation') }}</p>
+        <p>{{ $t('user_card.admin_menu.delete_user_data_and_deactivate_confirmation') }}</p>
         <template v-slot:footer>
           <button
             class="btn button-default"

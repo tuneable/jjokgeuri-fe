@@ -104,6 +104,9 @@ const ModerationTools = {
           }
         })
     },
+    approveAccount () {
+      this.$store.state.api.backendInteractor.approveAccount({ nickname: this.user.screen_name })
+    },
     getPasswordResetToken () {
       this.$store.state.api.backendInteractor.getPasswordResetToken({ nickname: this.user.screen_name })
         .then(data => {

@@ -149,6 +149,8 @@ export const parseUser = (data) => {
     output.profile_image_url = data.avatar
     output.profile_image_url_original = data.avatar
     output.is_local = data.local
+    output.approved = data.is_approved
+    output.registration_reason = data.registration_reason
     output.emoji = []
   } else {
     output.screen_name = data.screen_name

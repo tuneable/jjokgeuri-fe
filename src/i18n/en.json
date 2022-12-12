@@ -1109,6 +1109,7 @@
     "user_card": {
         "admin_menu": {
             "activate_account": "Activate account",
+            "approve_account": "Approve account",
             "convert_to": "Convert to { type }",
             "deactivate_account": "Deactivate account",
             "delete_account": "Delete account",
@@ -1127,6 +1128,7 @@
             "password_reset_token": "Password reset token",
             "password_reset_token_content": "Password reset token has been generated: { token }\nYou can also use this link to reset the password: ",
             "quarantine": "Disallow user posts from federating",
+            "reject_account": "Reject account",
             "revoke_admin": "Revoke Admin",
             "revoke_moderator": "Revoke Moderator",
             "sandbox": "Force posts to be followers-only",

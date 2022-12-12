@@ -26,6 +26,7 @@ const ADMIN_REPORT_NOTE_URL = (report, note) => `/api/v1/pleroma/admin/reports/$
 const ADMIN_PASSWORD_RESET_TOKEN_URL = nickname => `/api/v1/pleroma/admin/users/${nickname}/password_reset`
 const ADMIN_FORCE_PASSWORD_RESET_URL = '/api/v1/pleroma/admin/users/force_password_reset'
 const ADMIN_DISABLE_MFA_URL = '/api/v1/pleroma/admin/users/disable_mfa'
+const ADMIN_APPROVE_ACCOUNT_URL = '/api/v1/pleroma/admin/users/approve'
 
 const MFA_SETTINGS_URL = '/api/pleroma/accounts/mfa'
 const MFA_BACKUP_CODES_URL = '/api/pleroma/accounts/mfa/backup_codes'
@@ -741,6 +742,17 @@ const forceDisableMFA = ({ nickname, credentials }) => {
     url: ADMIN_DISABLE_MFA_URL,
     method: 'PUT',
     payload: { nickname },
+    credentials
+  })
+}
+
+const approveAccount = ({ nickname, credentials }) => {
+  return promisedRequest({
+    url: ADMIN_APPROVE_ACCOUNT_URL,
+    method: 'PATCH',
+    payload: {
+      nicknames: [nickname]
+    },
     credentials
   })
 }
@@ -1824,6 +1836,7 @@ const apiService = {
   getPasswordResetToken,
   forcePasswordReset,
   forceDisableMFA,
+  approveAccount,
   register,
   getCaptcha,
   updateProfileImages,

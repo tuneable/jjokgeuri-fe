@@ -165,7 +165,15 @@
           :key="user.id"
           class="user"
         >
-          <BasicUserCard :user="user" />
+          <div class="user-information">
+            <BasicUserCard :user="user" />
+            <div
+              v-if="status.need_approval"
+              class="registration-reason"
+            >
+              {{ user.registration_reason }}
+            </div>
+          </div>
           <ModerationTools
             :user="user"
             class="user-moderation"

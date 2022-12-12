@@ -36,6 +36,11 @@
 
   .user-moderation {
     padding-top: 0.6em;
+    position: relative;
+
+    .popover {
+      right: 0;
+    }
   }
 
   .basic-user-card {

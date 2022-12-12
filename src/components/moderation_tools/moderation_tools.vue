@@ -5,6 +5,7 @@
       class="moderation-tools-popover"
       placement="bottom"
       :offset="{ y: 5 }"
+      :noCenter="extended"
       @show="setToggled(true)"
       @close="setToggled(false)"
     >

@@ -74,7 +74,7 @@
     >
       <FAIcon
         class="button-icon arrow-icon"
-        icon="chevron-inline-end"
+        icon="chevron-right"
       />
     </button>
     <button

@@ -148,7 +148,7 @@
             class="status-heading"
           >
             <div class="heading-name-row">
-              <div class="heading-inline-start">
+              <div class="heading-left">
                 <h4
                   v-if="status.user.name_html"
                   class="status-username"

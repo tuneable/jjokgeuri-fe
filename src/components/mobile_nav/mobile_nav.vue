@@ -166,6 +166,9 @@
     &.-closed {
       transform: translateX(100%);
       box-shadow: none;
+      [dir="rtl"] & {
+        transform: translate(-100%);
+      }
     }
   }
 

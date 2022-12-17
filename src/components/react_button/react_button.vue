@@ -107,6 +107,9 @@
   .popover {
     transform: translateX(-64px) translateY(5px);
     min-inline-size: 70%;
+    [dir="rtl"] & {
+      transform: translateX(64px) translateY(5px);
+    }
   }
 }
 

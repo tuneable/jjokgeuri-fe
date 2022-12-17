@@ -2,6 +2,7 @@
   <div
     id="app-loaded"
     :style="bgStyle"
+    :dir="$t('_locale.dir')"
   >
     <div
       id="app_bg_wrapper"

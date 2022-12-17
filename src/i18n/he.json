@@ -1,4 +1,7 @@
 {
+    "_locale": {
+        "dir": "rtl"
+    },
     "about": {
         "mrf": {
             "federation": "פדרציה",

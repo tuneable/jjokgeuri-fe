@@ -26,8 +26,7 @@
   position: absolute;
   inset-inline-end: 0;
   inset-inline-start: 0;
-  margin-block: 0;
-  margin-inline: !important;
+  margin: 0 !important;
   z-index: 100;
   background-color: $fallback--bg;
   background-color: var(--popover, $fallback--bg);
@@ -192,7 +191,7 @@
       align-items: center;
       flex-wrap: wrap;
       padding-inline-start: 5px;
-      justify-content: left;
+      justify-content: start;
 
       &-title {
         font-size: 0.85em;

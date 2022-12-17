@@ -41,7 +41,7 @@
     max-inline-size: 6.5em;
 
     .emoji-icon {
-      justify-content: right;
+      justify-content: end;
     }
   }
 }

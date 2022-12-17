@@ -58,6 +58,9 @@
   inline-size: max-content;
   background-color: $fallback--bg;
   background-color: var(--bg, $fallback--bg);
+  [dir="rtl"] & {
+    transform: translateX(50%);
+  }
 
   .dialog-modal-heading {
     .title {

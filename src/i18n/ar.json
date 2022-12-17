@@ -1,4 +1,7 @@
 {
+    "_locale": {
+        "dir": "rtl"
+    },
     "features_panel": {
         "media_proxy": "بروكسي الوسائط",
         "scope_options": "",

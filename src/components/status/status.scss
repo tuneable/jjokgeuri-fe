@@ -310,7 +310,7 @@
     inline-size: 100%;
     display: flex;
     flex-wrap: wrap;
-    justify-content: left;
+    justify-content: start;
     margin-block-start: var(--status-margin, $status-margin);
 
     > * {

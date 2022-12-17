@@ -53,6 +53,11 @@ const Popover = {
         return
       }
 
+      const viewport = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight }
+      const isRTL = this.$t('_locale.dir') == "rtl"
+      const inlineStartOf = (box) => isRTL ? viewport.width - box.right : box.left
+      const inlineEndOf = (box) => isRTL ? viewport.width - box.left : box.right
+
       // Popover will be anchored around this element, trigger ref is the container, so
       // its children are what are inside the slot. Expect only one v-slot:trigger.
       const anchorEl = (this.$refs.trigger && this.$refs.trigger.children[0]) || this.$el
@@ -61,7 +66,7 @@ const Popover = {
       const anchorHeight = anchorEl.offsetHeight || anchorEl.clientHeight
       const screenBox = anchorEl.getBoundingClientRect()
       // Screen position of the origin point for popover
-      const origin = { x: screenBox.left + screenBox.width * 0.5, y: screenBox.top }
+      const origin = { x: inlineStartOf(screenBox) + screenBox.width * 0.5, y: screenBox.top }
       const content = this.$refs.content
       // Minor optimization, don't call a slow reflow call if we don't have to
       const parentBounds = this.boundTo &&
@@ -73,11 +78,11 @@ const Popover = {
       // What are the screen bounds for the popover? Viewport vs container
       // when using viewport, using default margin values to dodge the navbar
       const xBounds = this.boundTo && this.boundTo.x === 'container' ? {
-        min: parentBounds.left + (margin.left || 0),
-        max: parentBounds.right - (margin.right || 0)
+        min: inlineStartOf(parentBounds) + (margin.left || 0),
+        max: inlineEndOf(parentBounds) - (margin.right || 0)
       } : {
         min: 0 + (margin.left || 10),
-        max: window.innerWidth - (margin.right || 10)
+        max: viewport.width - (margin.right || 10)
       }
 
       const yBounds = this.boundTo && this.boundTo.y === 'container' ? {
@@ -122,12 +127,13 @@ const Popover = {
 
       const xOffset = (this.offset && this.offset.x) || 0
       const translateX = anchorWidth * 0.5 - content.offsetWidth * 0.5 + horizOffset + xOffset
+      const translateXLogical = isRTL ? -translateX : translateX
 
       // Note, separate translateX and translateY avoids blurry text on chromium,
       // single translate or translate3d resulted in blurry text.
       this.styles = {
         opacity: 1,
-        transform: `translateX(${Math.round(translateX)}px) translateY(${Math.round(translateY)}px)`
+        transform: `translateX(${Math.round(translateXLogical)}px) translateY(${Math.round(translateY)}px)`
       }
     },
     showPopover () {

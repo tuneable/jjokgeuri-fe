@@ -471,7 +471,7 @@
   // Order is not necessary but a good indicator
   .media-upload-icon {
     order: 1;
-    justify-content: left;
+    justify-content: start;
   }
 
   .emoji-icon {
@@ -481,7 +481,7 @@
 
   .poll-icon {
     order: 3;
-    justify-content: right;
+    justify-content: end;
   }
 
   .error {

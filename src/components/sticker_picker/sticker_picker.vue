@@ -41,8 +41,7 @@
   position: absolute;
   inset-inline-end: 0;
   inset-inline-start: 0;
-  margin-block: 0;
-  margin-inline: !important;
+  margin: 0 !important;
   background-color: $fallback--bg;
   background-color: var(--popover, $fallback--bg);
   color: $fallback--link;

@@ -243,6 +243,9 @@
 .side-drawer-container-closed {
   transition-delay: 0.35s;
   transform: translate(-100%);
+  [dir="rtl"] & {
+    transform: translate(200%);
+  }
 }
 
 .side-drawer-darken {
@@ -317,6 +320,9 @@
 
 .side-drawer-closed {
   transform: translate(-100%);
+  [dir="rtl"] & {
+    transform: translate(200%);
+  }
 }
 
 .side-drawer-heading {

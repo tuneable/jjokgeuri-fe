@@ -43,8 +43,8 @@
 /* popover styles load on-demand, so we need to override */
 .status-popover.popover {
   font-size: 1rem;
-  min-width: 15em;
-  max-width: 95%;
+  min-inline-size: 15em;
+  max-inline-size: 95%;
 
   border-color: $fallback--border;
   border-color: var(--border, $fallback--border);

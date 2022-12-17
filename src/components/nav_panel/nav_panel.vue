@@ -121,23 +121,23 @@
 
   li {
     position: relative;
-    border-bottom: 1px solid;
+    border-block-end: 1px solid;
     border-color: $fallback--border;
     border-color: var(--border, $fallback--border);
     padding: 0;
 
     &:first-child .menu-item {
-      border-top-right-radius: $fallback--panelRadius;
-      border-top-right-radius: var(--panelRadius, $fallback--panelRadius);
-      border-top-left-radius: $fallback--panelRadius;
-      border-top-left-radius: var(--panelRadius, $fallback--panelRadius);
+      border-start-end-radius: $fallback--panelRadius;
+      border-start-end-radius: var(--panelRadius, $fallback--panelRadius);
+      border-start-start-radius: $fallback--panelRadius;
+      border-start-start-radius: var(--panelRadius, $fallback--panelRadius);
     }
 
     &:last-child .menu-item {
-      border-bottom-right-radius: $fallback--panelRadius;
-      border-bottom-right-radius: var(--panelRadius, $fallback--panelRadius);
-      border-bottom-left-radius: $fallback--panelRadius;
-      border-bottom-left-radius: var(--panelRadius, $fallback--panelRadius);
+      border-end-end-radius: $fallback--panelRadius;
+      border-end-end-radius: var(--panelRadius, $fallback--panelRadius);
+      border-end-start-radius: $fallback--panelRadius;
+      border-end-start-radius: var(--panelRadius, $fallback--panelRadius);
     }
   }
 
@@ -148,10 +148,11 @@
   .menu-item {
     display: block;
     box-sizing: border-box;
-    height: 3.5em;
+    block-size: 3.5em;
     line-height: 3.5em;
-    padding: 0 1em;
-    width: 100%;
+    padding-block: 0;
+    padding-inline: 1em;
+    inline-size: 100%;
     color: $fallback--link;
     color: var(--link, $fallback--link);
 
@@ -184,15 +185,16 @@
   }
 
   .timelines-chevron {
-    margin-left: 0.8em;
+    margin-inline-start: 0.8em;
     font-size: 1.1em;
   }
 
   .timelines-background {
-    padding: 0 0 0 0.6em;
+    padding-block: 0 0;
+    padding-inline: 0.6em 0;
     background-color: $fallback--lightBg;
     background-color: var(--selectedMenu, $fallback--lightBg);
-    border-top: 1px solid;
+    border-block-start: 1px solid;
     border-color: $fallback--border;
     border-color: var(--border, $fallback--border);
   }
@@ -203,13 +205,13 @@
   }
 
   .fa-scale-110 {
-    margin-right: 0.8em;
+    margin-inline-end: 0.8em;
   }
 
   .badge {
     position: absolute;
-    right: 0.6rem;
-    top: 1.25em;
+    inset-inline-end: 0.6rem;
+    inset-block-start: 1.25em;
   }
 }
 </style>

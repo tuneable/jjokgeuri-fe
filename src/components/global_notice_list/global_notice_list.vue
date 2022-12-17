@@ -29,8 +29,8 @@
 
 .global-notice-list {
   position: fixed;
-  top: 50px;
-  width: 100%;
+  inset-block-start: 50px;
+  inline-size: 100%;
   pointer-events: none;
   z-index: 1001;
   display: flex;
@@ -40,12 +40,12 @@
   .global-notice {
     pointer-events: auto;
     text-align: center;
-    width: 40em;
-    max-width: calc(100% - 3em);
+    inline-size: 40em;
+    max-inline-size: calc(100% - 3em);
     display: flex;
-    padding-left: 1.5em;
+    padding-inline-start: 1.5em;
     line-height: 2;
-    margin-bottom: 0.5em;
+    margin-block-end: 0.5em;
 
     .notice-message {
       flex: 1 1 100%;
@@ -87,7 +87,7 @@
   }
 
   .close-notice {
-    padding-right: 0.2em;
+    padding-inline-end: 0.2em;
     .svg-inline--fa:hover {
       opacity: 0.6;
     }

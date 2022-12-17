@@ -99,10 +99,10 @@
 .MobileNav {
   .mobile-nav {
     display: grid;
-    line-height: var(--navbar-height);
+    line-height: var(--navbar-block-size);
     grid-template-rows: 50px;
     grid-template-columns: 2fr auto;
-    width: 100%;
+    inline-size: 100%;
     box-sizing: border-box;
     a {
       color: var(--topBarLink, $fallback--link);
@@ -110,7 +110,7 @@
   }
 
   .mobile-inner-nav {
-    width: 100%;
+    inline-size: 100%;
     display: flex;
     align-items: center;
   }
@@ -118,13 +118,15 @@
   .mobile-nav-button {
     display: inline-block;
     text-align: center;
-    padding: 0 1em;
+    padding-block: 0;
+    padding-inline: 1em;
     position: relative;
     cursor: pointer;
   }
 
   .site-name {
-    padding: 0 .3em;
+    padding-block: 0;
+    padding-inline: .3em;
     display: inline-block;
   }
 
@@ -135,24 +137,24 @@
 
   .alert-dot {
     border-radius: 100%;
-    height: 8px;
-    width: 8px;
+    block-size: 8px;
+    inline-size: 8px;
     position: absolute;
-    left: calc(50% - 4px);
-    top: calc(50% - 4px);
-    margin-left: 6px;
-    margin-top: -6px;
+    inset-inline-start: calc(50% - 4px);
+    inset-block-start: calc(50% - 4px);
+    margin-inline-start: 6px;
+    margin-block-start: -6px;
     background-color: $fallback--cRed;
     background-color: var(--badgeNotification, $fallback--cRed);
   }
 
   .mobile-notifications-drawer {
-    width: 100%;
-    height: 100vh;
+    inline-size: 100%;
+    block-size: 100vb;
     overflow-x: hidden;
     position: fixed;
-    top: 0;
-    left: 0;
+    inset-block-start: 0;
+    inset-inline-start: 0;
     box-shadow: 1px 1px 4px rgba(0,0,0,.6);
     box-shadow: var(--panelShadow);
     transition-property: transform;
@@ -172,8 +174,8 @@
     align-items: center;
     justify-content: space-between;
     z-index: 1;
-    width: 100%;
-    height: 50px;
+    inline-size: 100%;
+    block-size: 50px;
     line-height: 50px;
     position: absolute;
     color: var(--topBarText);
@@ -184,14 +186,14 @@
 
     .title {
       font-size: 1.3em;
-      margin-left: 0.6em;
+      margin-inline-start: 0.6em;
     }
   }
 
   .mobile-notifications {
-    margin-top: 50px;
-    width: 100vw;
-    height: calc(100vh - var(--navbar-height));
+    margin-block-start: 50px;
+    inline-size: 100vi;
+    block-size: calc(100vb - var(--navbar-block-size));
     overflow-x: hidden;
     overflow-y: scroll;
 

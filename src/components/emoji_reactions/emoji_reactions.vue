@@ -47,7 +47,7 @@
 
 .emoji-reactions {
   display: flex;
-  margin-top: 0.25em;
+  margin-block-start: 0.25em;
   flex-wrap: wrap;
 }
 
@@ -56,16 +56,17 @@
 }
 
 .emoji-reaction {
-  padding: 0 0.5em;
-  margin-right: 0.5em;
-  margin-top: 0.5em;
+  padding-block: 0;
+  padding-inline: 0.5em;
+  margin-inline-end: 0.5em;
+  margin-block-start: 0.5em;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   .reaction-emoji {
-    width: 2.55em !important;
-    margin-right: 0.25em;
+    inline-size: 2.55em !important;
+    margin-inline-end: 0.25em;
   }
   &:focus {
     outline: none;
@@ -81,9 +82,10 @@
 }
 
 .emoji-reaction-expand {
-  padding: 0 0.5em;
-  margin-right: 0.5em;
-  margin-top: 0.5em;
+  padding-block: 0;
+  padding-inline: 0.5em;
+  margin-inline-end: 0.5em;
+  margin-block-start: 0.5em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -94,8 +96,8 @@
 
 .button-default.picked-reaction {
   border: 1px solid var(--accent, $fallback--link);
-  margin-left: -1px; // offset the border, can't use inset shadows either
-  margin-right: calc(0.5em - 1px);
+  margin-inline-start: -1px; // offset the border, can't use inset shadows either
+  margin-inline-end: calc(0.5em - 1px);
 }
 
 </style>

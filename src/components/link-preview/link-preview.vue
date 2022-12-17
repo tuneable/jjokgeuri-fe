@@ -40,15 +40,15 @@
   flex-direction: row;
   cursor: pointer;
   overflow: hidden;
-  margin-top: 0.5em;
+  margin-block-start: 0.5em;
 
   .card-image {
     flex-shrink: 0;
-    width: 120px;
-    max-width: 25%;
+    inline-size: 120px;
+    max-inline-size: 25%;
     img {
-      width: 100%;
-      height: 100%;
+      inline-size: 100%;
+      block-size: 100%;
       object-fit: cover;
       border-radius: $fallback--attachmentRadius;
       border-radius: var(--attachmentRadius, $fallback--attachmentRadius);
@@ -56,7 +56,7 @@
   }
 
   .card-content {
-    max-height: 100%;
+    max-block-size: 100%;
     margin: 0.5em;
     display: flex;
     flex-direction: column;
@@ -67,18 +67,20 @@
   }
 
   .card-description {
-    margin: 0.5em 0 0 0;
+    margin-block: 0.5em 0;
+    margin-inline: 0 0;
     overflow: hidden;
     text-overflow: ellipsis;
     word-break: break-word;
     line-height: 1.2em;
     // cap description at 3 lines, the 1px is to clean up some stray pixels
     // TODO: fancier fade-out at the bottom to show off that it's too long?
-    max-height: calc(1.2em * 3 - 1px);
+    max-block-size: calc(1.2em * 3 - 1px);
   }
 
   .nsfw-alert {
-    margin: 2em 0;
+    margin-block: 2em;
+    margin-inline: 0;
   }
 
   color: $fallback--text;

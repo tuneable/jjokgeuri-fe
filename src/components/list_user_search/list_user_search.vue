@@ -31,15 +31,16 @@
 
 .input-wrap {
   display: flex;
-  margin: 0.7em 0.5em 0.7em 0.5em;
+  margin-block: 0.7em 0.7em;
+  margin-inline: 0.5em 0.5em;
 
   input {
-    width: 100%;
+    inline-size: 100%;
   }
 }
 
 .search-icon {
-  margin-right: 0.3em;
+  margin-inline-end: 0.3em;
 }
 
 </style>

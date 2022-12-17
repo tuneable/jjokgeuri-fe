@@ -102,14 +102,14 @@
 @import "../../variables";
 
 .announcement {
-  border-bottom-width: 1px;
-  border-bottom-style: solid;
-  border-bottom-color: var(--border, $fallback--border);
+  border-block-end-width: 1px;
+  border-block-end-style: solid;
+  border-block-end-color: var(--border, $fallback--border);
   border-radius: 0;
   padding: var(--status-margin, $status-margin);
 
   .heading, .body {
-    margin-bottom: var(--status-margin, $status-margin);
+    margin-block-end: var(--status-margin, $status-margin);
   }
 
   .footer {
@@ -129,7 +129,7 @@
     .btn {
       flex: 1;
       margin: 1em;
-      max-width: 10em;
+      max-inline-size: 10em;
     }
   }
 }

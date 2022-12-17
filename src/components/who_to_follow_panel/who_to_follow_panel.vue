@@ -34,11 +34,12 @@
     vertical-align: middle;
   }
   .who-to-follow img {
-    width: 32px;
-    height: 32px;
+    inline-size: 32px;
+    block-size: 32px;
   }
   .who-to-follow {
-    padding: 0em 1em;
+    padding-block: 0em;
+    padding-inline: 1em;
     margin: 0px;
   }
   .who-to-follow-items {
@@ -46,11 +47,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     padding: 0px;
-    margin: 1em 0em;
+    margin-block: 1em;
+    margin-inline: 0em;
   }
   .who-to-follow-more {
     padding: 0px;
-    margin: 1em 0em;
+    margin-block: 1em;
+    margin-inline: 0em;
     text-align: center;
   }
 </style>

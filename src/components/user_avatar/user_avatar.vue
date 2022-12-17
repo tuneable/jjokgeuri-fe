@@ -37,19 +37,19 @@
 
   display: inline-block;
   position: relative;
-  width: 48px;
-  height: 48px;
+  inline-size: 48px;
+  block-size: 48px;
 
   &.-compact {
-    width: 32px;
-    height: 32px;
+    inline-size: 32px;
+    block-size: 32px;
     border-radius: $fallback--avatarAltRadius;
     border-radius: var(--avatarAltRadius, $fallback--avatarAltRadius);
   }
 
   .avatar {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     box-shadow: var(--_avatarShadowBox);
     border-radius: $fallback--avatarRadius;
     border-radius: var(--avatarRadius, $fallback--avatarRadius);
@@ -75,14 +75,14 @@
   }
 
   img {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
   }
 
   .bot-indicator {
     position: absolute;
-    bottom: 0;
-    right: 0;
+    inset-block-end: 0;
+    inset-inline-end: 0;
     margin: -0.2em;
     padding: 0.2em;
     background: rgba(127, 127, 127, 0.5);

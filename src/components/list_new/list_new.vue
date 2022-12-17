@@ -67,11 +67,11 @@
 
 .list-new {
   .search-icon {
-    margin-right: 0.3em;
+    margin-inline-end: 0.3em;
   }
 
   .member-list {
-    padding-bottom: 0.7rem;
+    padding-block-end: 0.7rem;
   }
 
   .basic-user-card:hover,
@@ -83,9 +83,9 @@
   .go-back-button {
     text-align: center;
     line-height: 1;
-    height: 100%;
+    block-size: 100%;
     align-self: start;
-    width: var(--__panel-heading-height-inner);
+    inline-size: var(--__panel-heading-block-size-inner);
   }
 
   .btn {

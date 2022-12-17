@@ -101,8 +101,8 @@
   padding: 0.6em;
 
   .btn {
-    min-height: 2em;
-    width: 10em;
+    min-block-size: 2em;
+    inline-size: 10em;
   }
 
   .register {
@@ -110,7 +110,7 @@
   }
 
   .login-bottom {
-    margin-top: 1.0em;
+    margin-block-start: 1.0em;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -120,17 +120,18 @@
   .form-group {
     display: flex;
     flex-direction: column;
-    padding: 0.3em 0.5em 0.6em;
+    padding-block: 0.3em 0.6em;
+    padding-inline: 0.5em;
     line-height:24px;
   }
 
   .form-bottom {
     display: flex;
     padding: 0.5em;
-    height: 32px;
+    block-size: 32px;
 
     button {
-      width: 10em;
+      inline-size: 10em;
     }
 
     p {

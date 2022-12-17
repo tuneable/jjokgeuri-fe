@@ -71,53 +71,56 @@
 @import '../../_variables.scss';
 
 .user-reporting-panel {
-  width: 90vw;
-  max-width: 700px;
-  min-height: 20vh;
-  max-height: 80vh;
+  inline-size: 90vi;
+  max-inline-size: 700px;
+  min-block-size: 20vb;
+  max-block-size: 80vb;
 
   .panel-body {
     display: flex;
     flex-direction: column-reverse;
-    border-top: 1px solid;
+    border-block-start: 1px solid;
     border-color: $fallback--border;
     border-color: var(--border, $fallback--border);
     overflow: hidden;
   }
 
   &-left {
-    padding: 1.1em 0.7em 0.7em;
+    padding-block: 1.1em 0.7em;
+    padding-inline: 0.7em;
     line-height: var(--post-line-height);
     box-sizing: border-box;
 
     > div {
-      margin-bottom: 1em;
+      margin-block-end: 1em;
 
       &:last-child {
-        margin-bottom: 0;
+        margin-block-end: 0;
       }
     }
 
     p {
-      margin-top: 0;
+      margin-block-start: 0;
     }
 
     textarea.form-control {
       line-height: 16px;
       resize: none;
       overflow: hidden;
-      transition: min-height 200ms 100ms;
-      min-height: 44px;
-      width: 100%;
+      transition: min-block-size 200ms 100ms;
+      min-block-size: 44px;
+      inline-size: 100%;
     }
 
     .btn {
-      min-width: 10em;
-      padding: 0 2em;
+      min-inline-size: 10em;
+      padding-block: 0;
+      padding-inline: 2em;
     }
 
     .alert {
-      margin: 1em 0 0 0;
+      margin-block: 1em 0;
+      margin-inline: 0 0;
       line-height: 1.3em;
     }
   }
@@ -148,22 +151,22 @@
     }
 
     &-left {
-      width: 50%;
-      max-width: 320px;
-      border-right: 1px solid;
+      inline-size: 50%;
+      max-inline-size: 320px;
+      border-inline-end: 1px solid;
       border-color: $fallback--border;
       border-color: var(--border, $fallback--border);
       padding: 1.1em;
 
       > div {
-        margin-bottom: 2em;
+        margin-block-end: 2em;
       }
     }
 
     &-right {
-      width: 50%;
+      inline-size: 50%;
       flex: 1 1 auto;
-      margin-bottom: 12px;
+      margin-block-end: 12px;
     }
   }
 }

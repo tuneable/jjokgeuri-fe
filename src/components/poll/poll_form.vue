@@ -100,49 +100,50 @@
 .poll-form {
   display: flex;
   flex-direction: column;
-  padding: 0 0.5em 0.5em;
+  padding-block: 0 0.5em;
+  padding-inline: 0.5em;
 
   .add-option {
     align-self: flex-start;
-    padding-top: 0.25em;
-    padding-left: 0.1em;
+    padding-block-start: 0.25em;
+    padding-inline-start: 0.1em;
   }
 
   .poll-option {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 0.25em;
+    margin-block-end: 0.25em;
   }
 
   .input-container {
-    width: 100%;
+    inline-size: 100%;
     input {
       // Hack: dodge the floating X icon
-      padding-right: 2.5em;
-      width: 100%;
+      padding-inline-end: 2.5em;
+      inline-size: 100%;
     }
   }
 
   .delete-option {
     // Hack: Move the icon over the input box
-    width: 1.5em;
-    margin-left: -1.5em;
+    inline-size: 1.5em;
+    margin-inline-start: -1.5em;
     z-index: 1;
   }
 
   .poll-type-expiry {
-    margin-top: 0.5em;
+    margin-block-start: 0.5em;
     display: flex;
-    width: 100%;
+    inline-size: 100%;
   }
 
   .poll-type {
-    margin-right: 0.75em;
+    margin-inline-end: 0.75em;
     flex: 1 1 60%;
 
     .poll-type-select {
-      padding-right: 0.75em;
+      padding-inline-end: 0.75em;
     }
   }
 
@@ -150,8 +151,8 @@
     display: flex;
 
     .expiry-amount {
-      width: 3em;
-      text-align: right;
+      inline-size: 3em;
+      text-align: end;
     }
   }
 }

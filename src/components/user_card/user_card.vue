@@ -8,7 +8,7 @@
       :style="style"
       class="background-image"
     />
-    <div class="panel-heading -flexible-height">
+    <div class="panel-heading -flexible-block-size">
       <div class="user-info">
         <div class="container">
           <a

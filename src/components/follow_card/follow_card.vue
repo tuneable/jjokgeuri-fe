@@ -46,15 +46,16 @@
   }
 
   &-button {
-    margin-top: 0.5em;
-    padding: 0 1.5em;
-    margin-left: 1em;
+    margin-block-start: 0.5em;
+    padding-block: 0;
+    padding-inline: 1.5em;
+    margin-inline-start: 1em;
   }
 
   &-follow-button {
-    margin-top: 0.5em;
-    margin-left: auto;
-    width: 10em;
+    margin-block-start: 0.5em;
+    margin-inline-start: auto;
+    inline-size: 10em;
   }
 }
 </style>

@@ -34,7 +34,7 @@
 @import '../../_variables.scss';
 
 .custom-reaction {
-  width: 30px !important;
+  inline-size: 30px !important;
 }
 
 .ReactButton {
@@ -48,15 +48,15 @@
   }
 
   .reaction-picker-divider {
-    height: 1px;
-    width: 100%;
+    block-size: 1px;
+    inline-size: 100%;
     margin: 0.5em;
     background-color: var(--border, $fallback--border);
   }
 
   .reaction-picker {
-    width: 10em;
-    height: 9em;
+    inline-size: 10em;
+    block-size: 9em;
     font-size: 1.5em;
     overflow-y: scroll;
     display: flex;
@@ -91,7 +91,7 @@
 
   /* override of popover internal stuff */
   .popover-trigger-button {
-    width: auto;
+    inline-size: auto;
   }
 
   .popover-trigger {
@@ -106,7 +106,7 @@
 
   .popover {
     transform: translateX(-64px) translateY(5px);
-    min-width: 70%;
+    min-inline-size: 70%;
   }
 }
 

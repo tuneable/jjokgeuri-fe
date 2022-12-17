@@ -63,12 +63,12 @@
     .user-list-names {
       display: flex;
       flex-direction: column;
-      margin-left: 0.5em;
-      min-width: 5em;
+      margin-inline-start: 0.5em;
+      min-inline-size: 5em;
 
       img {
-        width: 1em;
-        height: 1em;
+        inline-size: 1em;
+        block-size: 1em;
       }
     }
 

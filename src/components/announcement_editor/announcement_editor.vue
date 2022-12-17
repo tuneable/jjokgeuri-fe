@@ -47,12 +47,12 @@
   flex-direction: column;
 
   .announcement-metadata {
-    margin-top: 0.5em;
+    margin-block-start: 0.5em;
   }
 
   .post-textarea {
     resize: vertical;
-    height: 10em;
+    block-size: 10em;
     overflow: none;
     box-sizing: content-box;
   }

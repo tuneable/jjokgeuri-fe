@@ -112,7 +112,7 @@ export default {
 <style lang="scss">
 .color-control {
   input.text-input {
-    max-width: 7em;
+    max-inline-size: 7em;
     flex: 1;
   }
 }

@@ -88,17 +88,17 @@ export default {
   display: flex;
   justify-content: flex-end;
 
-  margin-top: -4px;
-  margin-bottom: 5px;
+  margin-block-start: -4px;
+  margin-block-end: 5px;
 
   .label {
-    margin-right: 1em;
+    margin-inline-end: 1em;
   }
 
   .rating {
     display: inline-block;
     text-align: center;
-    margin-left: 0.5em;
+    margin-inline-start: 0.5em;
   }
 }
 </style>

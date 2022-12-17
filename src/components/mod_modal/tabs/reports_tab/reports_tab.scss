@@ -6,8 +6,8 @@
     }
 
     & > :not(:last-child) {
-      border-bottom: 1px solid;
-      border-bottom-color: var(--border, #222);
+      border-block-end: 1px solid;
+      border-block-end-color: var(--border, #222);
     }
 
     .report-content {
@@ -15,12 +15,12 @@
     }
 
     .report-author {
-      padding-top: 0.5em;
+      padding-block-start: 0.5em;
     }
     .small-avatar {
-      height: 25px;
-      width: 25px;
-      padding-right: 0.4em;
+      block-size: 25px;
+      inline-size: 25px;
+      padding-inline-end: 0.4em;
       vertical-align: middle;
     }
 
@@ -46,11 +46,11 @@
       .note-header {
         display: flex;
         justify-content: space-between;
-        padding-bottom: 0.5em;
+        padding-block-end: 0.5em;
       }
 
       button {
-        margin-left: 0.5em;
+        margin-inline-start: 0.5em;
       }
     }
 
@@ -60,10 +60,11 @@
       }
 
       button {
-        min-height: 2em;
-        min-width: 10em;
-        padding: 0 2em;
-        margin-top: 0.5em;
+        min-block-size: 2em;
+        min-inline-size: 10em;
+        padding-block: 0;
+        padding-inline: 2em;
+        margin-block-start: 0.5em;
       }
     }
   }
@@ -71,7 +72,7 @@
   .panel-footer {
     display: flex;
     & > * {
-      margin-right: 0.5em;
+      margin-inline-end: 0.5em;
     }
   }
 }

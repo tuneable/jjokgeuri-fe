@@ -5,25 +5,25 @@
   }
 
   .expire-posts-days {
-    margin-left: 1em;
+    margin-inline-start: 1em;
   }
 
   .visibility-tray {
-    padding-top: 5px;
+    padding-block-start: 5px;
   }
 
   input[type=file] {
     padding: 5px;
-    height: auto;
+    block-size: auto;
   }
 
   .banner-background-preview {
-    max-width: 100%;
-    width: 300px;
+    max-inline-size: 100%;
+    inline-size: 300px;
     position: relative;
 
     img {
-      width: 100%;
+      inline-size: 100%;
     }
   }
 
@@ -33,33 +33,33 @@
   }
 
   .name-changer {
-    width: 100%;
+    inline-size: 100%;
   }
 
   .current-avatar-container {
     position: relative;
-    width: 150px;
-    height: 150px;
+    inline-size: 150px;
+    block-size: 150px;
   }
 
   .current-avatar {
     display: block;
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     border-radius: $fallback--avatarRadius;
     border-radius: var(--avatarRadius, $fallback--avatarRadius);
   }
 
   .reset-button {
     position: absolute;
-    top: 0.2em;
-    right: 0.2em;
+    inset-block-start: 0.2em;
+    inset-inline-end: 0.2em;
     border-radius: $fallback--tooltipRadius;
     border-radius: var(--tooltipRadius, $fallback--tooltipRadius);
     background-color: rgba(0, 0, 0, 0.6);
     opacity: 0.7;
-    width: 1.5em;
-    height: 1.5em;
+    inline-size: 1.5em;
+    block-size: 1.5em;
     text-align: center;
     line-height: 1.5em;
     font-size: 1.5em;
@@ -75,14 +75,14 @@
   }
 
   .oauth-tokens {
-    width: 100%;
+    inline-size: 100%;
 
     th {
-      text-align: left;
+      text-align: start;
     }
 
     .actions {
-      text-align: right;
+      text-align: end;
     }
   }
 
@@ -91,12 +91,13 @@
   }
 
   &-bulk-actions {
-    text-align: right;
-    padding: 0 1em;
-    min-height: 2em;
+    text-align: end;
+    padding-block: 0;
+    padding-inline: 1em;
+    min-block-size: 2em;
 
     button {
-      width: 10em;
+      inline-size: 10em;
     }
   }
 
@@ -107,13 +108,13 @@
 
     button {
       align-self: flex-end;
-      margin-top: 1em;
-      width: 10em;
+      margin-block-start: 1em;
+      inline-size: 10em;
     }
   }
 
   .setting-subitem {
-    margin-left: 1.75em;
+    margin-inline-start: 1.75em;
   }
 
   .profile-fields {
@@ -121,15 +122,18 @@
 
     & > .emoji-input {
       flex: 1 1 auto;
-      margin: 0 0.2em 0.5em;
-      min-width: 0;
+      margin-block: 0 0.5em;
+      margin-inline: 0.2em;
+      min-inline-size: 0;
     }
 
     .delete-field {
-      width: 20px;
+      inline-size: 20px;
       align-self: center;
-      margin: 0 0.2em 0.5em;
-      padding: 0 0.5em;
+      margin-block: 0 0.5em;
+      margin-inline: 0.2em;
+      padding-block: 0;
+      padding-inline: 0.5em;
     }
   }
 }

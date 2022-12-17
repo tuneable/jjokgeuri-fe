@@ -67,12 +67,12 @@
 <style lang="scss">
 .StatusContent {
   flex: 1;
-  min-width: 0;
+  min-inline-size: 0;
 
   img, video {
     &.emoji {
-      width: 50px;
-      height: 50px;
+      inline-size: 50px;
+      block-size: 50px;
     }
   }
 
@@ -89,8 +89,8 @@
       animation: none !important;
     }
     .emoji {
-      width: 32px !important;
-      height: 32px !important;
+      inline-size: 32px !important;
+      block-size: 32px !important;
     }
   }
 }

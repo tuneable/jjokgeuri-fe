@@ -3,7 +3,7 @@
 .Notifications {
   &:not(.minimal) {
     // a bit of a hack to allow scrolling below notifications
-    padding-bottom: 15em;
+    padding-block-end: 15em;
   }
 
   .loadmore-error {
@@ -16,10 +16,10 @@
 
     .notification-overlay {
       position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      bottom: 0;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      inset-inline-start: 0;
+      inset-block-end: 0;
       pointer-events: none;
     }
 
@@ -44,7 +44,7 @@
   }
 
   &:last-child .Notification {
-    border-bottom: none;
+    border-block-end: none;
   }
 
   .non-mention {
@@ -52,11 +52,11 @@
     flex: 1;
     flex-wrap: nowrap;
     padding: 0.6em;
-    min-width: 0;
+    min-inline-size: 0;
 
     .avatar-container {
-      width: 32px;
-      height: 32px;
+      inline-size: 32px;
+      block-size: 32px;
     }
 
     --link: var(--faintLink);
@@ -78,14 +78,15 @@
   }
 
   .follow-text, .move-text {
-    padding: 0.5em 0;
+    padding-block: 0.5em;
+    padding-inline: 0;
     overflow-wrap: break-word;
     display: flex;
     justify-content: space-between;
 
     .follow-name {
       display: block;
-      max-width: 100%;
+      max-inline-size: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -101,14 +102,14 @@
     white-space: nowrap;
   }
 
-  .notification-right {
+  .notification-inline-end {
     flex: 1;
-    padding-left: 0.8em;
-    min-width: 0;
+    padding-inline-start: 0.8em;
+    min-inline-size: 0;
 
     .timeago {
-      min-width: 3em;
-      text-align: right;
+      min-inline-size: 3em;
+      text-align: end;
     }
   }
 
@@ -117,12 +118,12 @@
   }
 
   .notification-details {
-    min-width: 0;
+    min-inline-size: 0;
     word-wrap: break-word;
     line-height: var(--post-line-height);
     position: relative;
     overflow: hidden;
-    width: 100%;
+    inline-size: 100%;
     flex: 1 1 0;
     display: flex;
     flex-wrap: nowrap;
@@ -136,23 +137,24 @@
 
     .username {
       font-weight: bolder;
-      max-width: 100%;
+      max-inline-size: 100%;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .timeago {
-      margin-right: 0.2em;
+      margin-inline-end: 0.2em;
     }
 
     .status-content {
       margin: 0;
-      max-height: 300px;
+      max-block-size: 300px;
     }
 
     h1 {
       word-break: break-all;
-      margin: 0 0 0.3em;
+      margin-block: 0 0.3em;
+      margin-inline: 0;
       padding: 0;
       font-size: 1em;
       line-height: 1.5;
@@ -164,8 +166,8 @@
 
     p {
       margin: 0;
-      margin-top: 0;
-      margin-bottom: 0.3em;
+      margin-block-start: 0;
+      margin-block-end: 0.3em;
     }
   }
 }

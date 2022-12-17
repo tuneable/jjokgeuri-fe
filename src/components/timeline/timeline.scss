@@ -10,7 +10,7 @@
   }
 
   .conversation-heading {
-    top: calc(var(--__panel-heading-height) * var(--currentPanelStack, 2));
+    inset-block-start: calc(var(--__panel-heading-block-size) * var(--currentPanelStack, 2));
     z-index: 2;
   }
 
@@ -18,13 +18,14 @@
     .timeline-heading {
       text-align: center;
       line-height: 2.75em;
-      padding: 0 0.5em;
+      padding-block: 0;
+      padding-inline: 0.5em;
     }
 
     .timeline-heading {
       .button-default, .alert {
         line-height: 2em;
-        width: 100%;
+        inline-size: 100%;
       }
     }
   }

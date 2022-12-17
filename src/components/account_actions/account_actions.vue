@@ -110,9 +110,11 @@
 @import '../../_variables.scss';
 .AccountActions {
   .ellipsis-button {
-    width: 2.5em;
-    margin: -0.5em 0;
-    padding: 0.5em 0;
+    inline-size: 2.5em;
+    margin-block: -0.5em;
+    margin-inline: 0;
+    padding-block: 0.5em;
+    padding-inline: 0;
     text-align: center;
 
     &:not(:hover) .icon {

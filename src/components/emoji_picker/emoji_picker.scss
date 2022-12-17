@@ -2,21 +2,21 @@
 
 .Notification {
   .emoji-picker {
-    min-width: 160%;
-    width: 150%;
+    min-inline-size: 160%;
+    inline-size: 150%;
     overflow: hidden;
-    left: -70%;
-    max-width: 100%;
+    inset-inline-start: -70%;
+    max-inline-size: 100%;
     @media (min-width: 800px) and (max-width: 1300px) {
-      left: -50%;
-      min-width: 50%;
-      max-width: 130%;
+      inset-inline-start: -50%;
+      min-inline-size: 50%;
+      max-inline-size: 130%;
     }
 
     @media (max-width: 800px) {
-      left: -10%;
-      min-width: 50%;
-      max-width: 130%;
+      inset-inline-start: -10%;
+      min-inline-size: 50%;
+      max-inline-size: 130%;
     }
   }
 }
@@ -24,9 +24,10 @@
   display: flex;
   flex-direction: column;
   position: absolute;
-  right: 0;
-  left: 0;
-  margin: 0 !important;
+  inset-inline-end: 0;
+  inset-inline-start: 0;
+  margin-block: 0;
+  margin-inline: !important;
   z-index: 100;
   background-color: $fallback--bg;
   background-color: var(--popover, $fallback--bg);
@@ -50,20 +51,21 @@
   }
 
   .keep-open-label {
-    padding: 0 7px;
+    padding-block: 0;
+    padding-inline: 7px;
     display: flex;
   }
 
   .heading {
-    margin-top: 10px;
-    height: 4.8em;
+    margin-block-start: 10px;
+    block-size: 4.8em;
   }
 
   .content {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
-    min-height: 0px;
+    min-block-size: 0px;
   }
 
   .emoji-tabs {
@@ -71,14 +73,14 @@
   }
 
   .emoji-groups {
-    min-height: 200px;
+    min-block-size: 200px;
   }
 
   .additional-tabs {
-    border-left: 1px solid;
-    border-left-color: $fallback--icon;
-    border-left-color: var(--icon, $fallback--icon);
-    padding-left: 7px;
+    border-inline-start: 1px solid;
+    border-inline-start-color: $fallback--icon;
+    border-inline-start-color: var(--icon, $fallback--icon);
+    padding-inline-start: 7px;
     flex: 0 0 auto;
   }
 
@@ -89,7 +91,7 @@
     flex-wrap: nowrap;
 
     overflow: auto;
-    width: 100%;
+    inline-size: 100%;
 
     white-space: nowrap;
 
@@ -98,14 +100,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
+      inline-size: 32px;
+      block-size: 32px;
       padding: .4em;
       cursor: pointer;
 
       img {
-        max-width: 100%;
-        max-height: 100%;
+        max-inline-size: 100%;
+        max-block-size: 100%;
         object-fit: contain;
       }
 
@@ -119,7 +121,7 @@
       }
 
       &.active {
-        border-bottom: 4px solid;
+        border-block-end: 4px solid;
 
         svg {
           color: $fallback--lightText;
@@ -142,7 +144,7 @@
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
-      min-height: 0;
+      min-block-size: 0;
 
       &.hidden {
         opacity: 0;
@@ -158,7 +160,7 @@
       flex: 0 0 auto;
 
       input {
-        width: 100%;
+        inline-size: 100%;
       }
     }
 
@@ -189,12 +191,12 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      padding-left: 5px;
+      padding-inline-start: 5px;
       justify-content: left;
 
       &-title {
         font-size: 0.85em;
-        width: 100%;
+        inline-size: 100%;
         margin: 0;
 
         &.disabled {
@@ -204,8 +206,8 @@
     }
 
     &-item {
-      width: 32px;
-      height: 32px;
+      inline-size: 32px;
+      block-size: 32px;
       box-sizing: border-box;
       display: flex;
       font-size: 32px;
@@ -217,8 +219,8 @@
 
       img {
         object-fit: contain;
-        max-width: 100%;
-        max-height: 100%;
+        max-inline-size: 100%;
+        max-block-size: 100%;
       }
     }
 

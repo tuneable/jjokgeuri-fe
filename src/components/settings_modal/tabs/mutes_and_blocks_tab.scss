@@ -1,18 +1,19 @@
 .mutes-and-blocks-tab {
-    height: 100%;
+    block-size: 100%;
 
     .usersearch-wrapper {
         padding: 1em;
     }
 
     .bulk-actions {
-        text-align: right;
-        padding: 0 1em;
-        min-height: 2em;
+        text-align: end;
+        padding-block: 0;
+        padding-inline: 1em;
+        min-block-size: 2em;
     }
 
     .bulk-action-button {
-        width: 10em
+        inline-size: 10em
     }
 
     .domain-mute-form {
@@ -23,7 +24,7 @@
 
     .domain-mute-button {
         align-self: flex-end;
-        margin-top: 1em;
-        width: 10em
+        margin-block-start: 1em;
+        inline-size: 10em
     }
 }

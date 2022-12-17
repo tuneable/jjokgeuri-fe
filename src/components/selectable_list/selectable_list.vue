@@ -59,7 +59,7 @@
     align-items: center;
 
     > * {
-      min-width: 0;
+      min-inline-size: 0;
     }
   }
 
@@ -76,10 +76,11 @@
   &-header {
     display: flex;
     align-items: center;
-    padding: 0.6em 0;
-    border-bottom: 2px solid;
-    border-bottom-color: $fallback--border;
-    border-bottom-color: var(--border, $fallback--border);
+    padding-block: 0.6em;
+    padding-inline: 0;
+    border-block-end: 2px solid;
+    border-block-end-color: $fallback--border;
+    border-block-end-color: var(--border, $fallback--border);
 
     &-actions {
       flex: 1;
@@ -87,7 +88,8 @@
   }
 
   &-checkbox-wrapper {
-    padding: 0 10px;
+    padding-block: 0;
+    padding-inline: 10px;
     flex: none;
   }
 }

@@ -27,7 +27,7 @@ export default {}
 
 .panel-loading {
   display: flex;
-  height: 100%;
+  block-size: 100%;
   align-items: center;
   justify-content: center;
   font-size: 2em;

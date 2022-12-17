@@ -612,11 +612,11 @@
 <script src="./general_tab.js"></script>
 <style lang="scss">
 .settings-profile {
-  margin-bottom: 1em;
+  margin-block-end: 1em;
 }
 
 #settings-profile-new-name {
-  margin-left: 1em;
-  margin-right: 1em;
+  margin-inline-start: 1em;
+  margin-inline-end: 1em;
 }
 </style>

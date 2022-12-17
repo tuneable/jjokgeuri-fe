@@ -39,7 +39,7 @@
 .popover {
   z-index: 500;
   position: absolute;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .popover-default {
@@ -48,10 +48,10 @@
   &:after {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: 3;
     box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
     box-shadow: var(--panelShadow);
@@ -75,27 +75,30 @@
 
 .dropdown-menu {
   display: block;
-  padding: .5rem 0;
+  padding-block: .5rem;
+  padding-inline: 0;
   font-size: 1em;
-  text-align: left;
+  text-align: start;
   list-style: none;
-  max-width: 100vw;
+  max-inline-size: 100vi;
   z-index: 200;
   white-space: nowrap;
 
   .dropdown-divider {
-    height: 0;
-    margin: .5rem 0;
+    block-size: 0;
+    margin-block: .5rem;
+    margin-inline: 0;
     overflow: hidden;
-    border-top: 1px solid $fallback--border;
-    border-top: 1px solid var(--border, $fallback--border);
+    border-block-start: 1px solid $fallback--border;
+    border-block-start: 1px solid var(--border, $fallback--border);
   }
 
   .dropdown-item {
     line-height: 21px;
     overflow: hidden;
     display: block;
-    padding: 0.5em 0.75em;
+    padding-block: 0.5em;
+    padding-inline: 0.75em;
     clear: both;
     font-weight: 400;
     text-align: inherit;
@@ -104,16 +107,16 @@
     border-radius: 0px;
     background-color: transparent;
     box-shadow: none;
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     box-sizing: border-box;
 
     --btnText: var(--popoverText, $fallback--text);
 
     &-icon {
       svg {
-        width: 22px;
-        margin-right: 0.75rem;
+        inline-size: 22px;
+        margin-inline-end: 0.75rem;
         color: var(--menuPopoverIcon, $fallback--icon)
       }
     }
@@ -136,10 +139,10 @@
     .menu-checkbox {
       display: inline-block;
       vertical-align: middle;
-      min-width: 22px;
-      max-width: 22px;
-      min-height: 22px;
-      max-height: 22px;
+      min-inline-size: 22px;
+      max-inline-size: 22px;
+      min-block-size: 22px;
+      max-block-size: 22px;
       line-height: 22px;
       text-align: center;
       border-radius: 0px;
@@ -147,7 +150,7 @@
       background-color: var(--input, $fallback--fg);
       box-shadow: 0px 0px 2px black inset;
       box-shadow: var(--inputShadow);
-      margin-right: 0.75em;
+      margin-inline-end: 0.75em;
 
       &.menu-checkbox-checked::after {
         font-size: 1.25em;

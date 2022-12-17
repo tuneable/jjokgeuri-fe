@@ -39,9 +39,9 @@ export default {
 
 .list {
   &-item:not(:last-child) {
-    border-bottom: 1px solid;
-    border-bottom-color: $fallback--border;
-    border-bottom-color: var(--border, $fallback--border);
+    border-block-end: 1px solid;
+    border-block-end-color: $fallback--border;
+    border-block-end-color: var(--border, $fallback--border);
   }
 
   &-empty-content {

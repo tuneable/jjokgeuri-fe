@@ -76,7 +76,7 @@
           <textarea
             id="muteWords"
             v-model="muteWordsString"
-            class="resize-height"
+            class="resize-block-size"
           />
           <div>{{ $t('settings.filtering_explanation') }}</div>
         </li>

@@ -70,14 +70,15 @@
   position: relative;
 
   &.with-picker input {
-    padding-right: 30px;
+    padding-inline-end: 30px;
   }
 
   .emoji-picker-icon {
     position: absolute;
-    top: 0;
-    right: 0;
-    margin: .2em .25em;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    margin-block: .2em;
+    margin-inline: .25em;
     font-size: 1.3em;
     cursor: pointer;
     line-height: 24px;
@@ -90,7 +91,7 @@
   .emoji-picker-panel {
     position: absolute;
     z-index: 20;
-    margin-top: 2px;
+    margin-block-start: 2px;
 
     &.hide {
       display: none
@@ -101,19 +102,20 @@
     &-panel {
       position: absolute;
       z-index: 20;
-      margin-top: 2px;
+      margin-block-start: 2px;
 
       &.hide {
         display: none
       }
 
       &-body {
-        margin: 0 0.5em 0 0.5em;
+        margin-block: 0 0;
+        margin-inline: 0.5em 0.5em;
         border-radius: $fallback--tooltipRadius;
         border-radius: var(--tooltipRadius, $fallback--tooltipRadius);
         box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5);
         box-shadow: var(--popupShadow);
-        min-width: 75%;
+        min-inline-size: 75%;
         background-color: $fallback--bg;
         background-color: var(--popover, $fallback--bg);
         color: $fallback--link;
@@ -130,22 +132,23 @@
     &-item {
       display: flex;
       cursor: pointer;
-      padding: 0.2em 0.4em;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.4);
-      height: 32px;
+      padding-block: 0.2em;
+      padding-inline: 0.4em;
+      border-block-end: 1px solid rgba(0, 0, 0, 0.4);
+      block-size: 32px;
 
       .image {
-        width: 32px;
-        height: 32px;
+        inline-size: 32px;
+        block-size: 32px;
         line-height: 32px;
         text-align: center;
         font-size: 32px;
 
-        margin-right: 4px;
+        margin-inline-end: 4px;
 
         img {
-          width: 32px;
-          height: 32px;
+          inline-size: 32px;
+          block-size: 32px;
           object-fit: contain;
         }
       }
@@ -154,7 +157,8 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        margin: 0 0.1em 0 0.2em;
+        margin-block: 0 0;
+        margin-inline: 0.2em 0.1em;
 
         .displayText {
           line-height: 1.5;

@@ -29,11 +29,11 @@
 <style lang="scss">
 
 .staff-group {
-  padding-left: 1em;
-  padding-top: 1em;
+  padding-inline-start: 1em;
+  padding-block-start: 1em;
 
   .basic-user-card {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 

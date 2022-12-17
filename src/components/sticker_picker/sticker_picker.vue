@@ -35,13 +35,14 @@
 @import '../../_variables.scss';
 
 .sticker-picker {
-  width: 100%;
+  inline-size: 100%;
   display: flex;
   flex-direction: column;
   position: absolute;
-  right: 0;
-  left: 0;
-  margin: 0 !important;
+  inset-inline-end: 0;
+  inset-inline-start: 0;
+  margin-block: 0;
+  margin-inline: !important;
   background-color: $fallback--bg;
   background-color: var(--popover, $fallback--bg);
   color: $fallback--link;
@@ -53,19 +54,20 @@
   --icon: var(--popoverIcon, $fallback--icon);
 
   .contents {
-    min-height: 250px;
+    min-block-size: 250px;
     .sticker-picker-content {
       display: flex;
       flex-wrap: wrap;
-      padding: 0 4px;
+      padding-block: 0;
+      padding-inline: 4px;
       .sticker {
         display: flex;
         flex: 1 1 auto;
         margin: 4px;
-        width: 56px;
-        height: 56px;
+        inline-size: 56px;
+        block-size: 56px;
         img {
-          height: 100%;
+          block-size: 100%;
           &:hover {
             filter: drop-shadow(0 0 5px var(--accent, $fallback--link));
           }

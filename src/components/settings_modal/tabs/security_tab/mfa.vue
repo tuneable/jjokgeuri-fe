@@ -157,14 +157,14 @@
     flex-wrap: wrap;
     .qr-code {
       flex: 1;
-      padding-right: 10px;
+      padding-inline-end: 10px;
     }
     .verify { flex: 1; }
     .error { margin: 4px 0 0 0; }
     .confirm-otp-actions {
       button {
-        width: 15em;
-        margin-top: 5px;
+        inline-size: 15em;
+        margin-block-start: 5px;
       }
 
     }

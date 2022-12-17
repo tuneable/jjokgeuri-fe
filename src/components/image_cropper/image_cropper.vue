@@ -60,15 +60,15 @@
 
     img {
       display: block;
-      max-width: 100%;
+      max-inline-size: 100%;
     }
   }
 
   &-buttons-wrapper {
-    margin-top: 10px;
+    margin-block-start: 10px;
 
     button {
-      margin-top: 5px;
+      margin-block-start: 5px;
     }
   }
 }

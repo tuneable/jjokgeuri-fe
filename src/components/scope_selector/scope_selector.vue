@@ -81,10 +81,10 @@
   .scope {
     display: inline-block;
     cursor: pointer;
-    min-width: 1.3em;
-    min-height: 1.3em;
+    min-inline-size: 1.3em;
+    min-block-size: 1.3em;
     text-align: center;
-    margin-right: 0.4em;
+    margin-inline-end: 0.4em;
 
     &.selected svg {
       color: $fallback--lightText;

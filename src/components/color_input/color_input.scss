@@ -6,9 +6,10 @@
   &-field.input {
     display: inline-flex;
     flex: 0 0 0;
-    max-width: 9em;
+    max-inline-size: 9em;
     align-items: stretch;
-    padding: .2em 8px;
+    padding-block: .2em;
+    padding-inline: 8px;
 
     input {
       background: none;
@@ -20,23 +21,23 @@
 
       &.textColor {
         flex: 1 0 3em;
-        min-width: 3em;
+        min-inline-size: 3em;
         padding: 0;
       }
 
       &.nativeColor {
         flex: 0 0 2em;
-        min-width: 2em;
+        min-inline-size: 2em;
         align-self: center;
-        height: 2em;
+        block-size: 2em;
       }
     }
     .computedIndicator,
     .transparentIndicator {
       flex: 0 0 2em;
-      min-width: 2em;
+      min-inline-size: 2em;
       align-self: center;
-      height: 100%;
+      block-size: 100%;
     }
     .transparentIndicator {
       // forgot to install counter-strike source, ooops
@@ -47,16 +48,16 @@
         content: '';
         background-color: #000000;
         position: absolute;
-        height: 50%;
-        width: 50%;
+        block-size: 50%;
+        inline-size: 50%;
       }
       &::after {
-        top: 0;
-        left: 0;
+        inset-block-start: 0;
+        inset-inline-start: 0;
       }
       &::before {
-        bottom: 0;
-        right: 0;
+        inset-block-end: 0;
+        inset-inline-end: 0;
       }
     }
   }

@@ -89,19 +89,20 @@
     display: flex;
     flex: 1 0;
     flex-direction: column;
-    margin-top: 0.6em;
-    max-width: 18rem;
+    margin-block-start: 0.6em;
+    max-inline-size: 18rem;
 
     > * {
-      min-width: 0;
+      min-inline-size: 0;
     }
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 1em;
-    padding: 0.3em 0;
+    margin-block-end: 1em;
+    padding-block: 0.3em;
+    padding-inline: 0;
     line-height: 1.85em;
   }
 
@@ -114,16 +115,18 @@
 
   .alert {
     padding: 0.5em;
-    margin: 0.3em 0 1em;
+    margin-block: 0.3em 1em;
+    margin-inline: 0;
   }
 
   .password-reset-required {
     background-color: var(--alertError, $fallback--alertError);
-    padding: 10px 0;
+    padding-block: 10px;
+    padding-inline: 0;
   }
 
   .notice-dismissible {
-    padding-right: 2rem;
+    padding-inline-end: 2rem;
   }
 
   .dismiss {

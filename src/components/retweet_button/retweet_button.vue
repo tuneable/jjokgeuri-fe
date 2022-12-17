@@ -64,7 +64,8 @@
 
   > :first-child {
     padding: 10px;
-    margin: -10px -8px -10px -10px;
+    margin-block: -10px -10px;
+    margin-inline: -10px -8px;
   }
 
   .action-counter {

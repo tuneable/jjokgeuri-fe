@@ -1,24 +1,24 @@
 @import 'src/_variables.scss';
 .theme-tab {
-  padding-bottom: 2em;
+  padding-block-end: 2em;
   .theme-warning {
     display: flex;
     align-items: baseline;
-    margin-bottom: .5em;
+    margin-block-end: .5em;
     .buttons {
       .btn {
-        margin-bottom: .5em;
+        margin-block-end: .5em;
       }
     }
   }
   .preset-switcher {
-    margin-right: 1em;
+    margin-inline-end: 1em;
   }
 
   .style-control {
     display: flex;
     align-items: baseline;
-    margin-bottom: 5px;
+    margin-block-end: 5px;
 
     .label {
       flex: 1;
@@ -39,17 +39,17 @@
     }
 
     input, select {
-      min-width: 3em;
+      min-inline-size: 3em;
       margin: 0;
       flex: 0;
 
       &[type=number] {
-        min-width: 5em;
+        min-inline-size: 5em;
       }
 
       &[type=range] {
         flex: 1;
-        min-width: 3em;
+        min-inline-size: 3em;
         align-self: flex-start;
       }
     }
@@ -75,7 +75,7 @@
 
   .color-container{
     > h4 {
-      width: 99%;
+      inline-size: 99%;
     }
     flex-wrap: wrap;
     justify-content: space-between;
@@ -86,21 +86,22 @@
   .shadow-container,
   .radius-container,
   .presets-container {
-    margin: 1em 1em 0;
+    margin-block: 1em 0;
+    margin-inline: 1em;
   }
 
   .tab-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    width: 100%;
-    min-height: 30px;
-    margin-bottom: 1em;
+    inline-size: 100%;
+    min-block-size: 30px;
+    margin-block-end: 1em;
 
     p {
       flex: 1;
       margin: 0;
-      margin-right: .5em;
+      margin-inline-end: .5em;
     }
   }
 
@@ -109,21 +110,22 @@
     flex-direction: column;
 
     .btn {
-      min-width: 1px;
+      min-inline-size: 1px;
       flex: 0 auto;
-      padding: 0 1em;
-      margin-bottom: .5em;
+      padding-block: 0;
+      padding-inline: 1em;
+      margin-block-end: .5em;
     }
   }
 
   .shadow-selector {
     .override {
       flex: 1;
-      margin-left: .5em;
+      margin-inline-start: .5em;
     }
     .select-container {
-      margin-top: -4px;
-      margin-bottom: -3px;
+      margin-block-start: -4px;
+      margin-block-end: -3px;
     }
   }
 
@@ -136,7 +138,7 @@
 
     .presets,
     .import-export {
-      margin-bottom: .5em;
+      margin-block-end: .5em;
     }
 
     .import-export {
@@ -144,26 +146,28 @@
     }
 
     .override {
-      margin-left: .5em;
+      margin-inline-start: .5em;
     }
   }
 
   .save-load-options {
     flex-wrap: wrap;
-    margin-top: .5em;
+    margin-block-start: .5em;
     justify-content: center;
     .keep-option {
-      margin: 0 .5em .5em;
-      min-width: 25%;
+      margin-block: 0 .5em;
+      margin-inline: .5em;
+      min-inline-size: 25%;
     }
   }
 
   .preview-container {
-    border-top: 1px dashed;
-    border-bottom: 1px dashed;
+    border-block-start: 1px dashed;
+    border-block-end: 1px dashed;
     border-color: $fallback--border;
     border-color: var(--border, $fallback--border);
-    margin: 1em 0;
+    margin-block: 1em;
+    margin-inline: 0;
     padding: 1em;
     background-color: var(--wallpaper);
     background-image: var(--body-background-image);
@@ -179,22 +183,22 @@
           flex: 1;
 
           h4 {
-            margin-bottom: .25em;
+            margin-block-end: .25em;
           }
 
           .icons {
-            margin-top: .5em;
+            margin-block-start: .5em;
             display: flex;
 
             i {
-              margin-right: 1em;
+              margin-inline-end: 1em;
             }
           }
         }
       }
 
       .after-post {
-        margin-top: 1em;
+        margin-block-start: 1em;
         display: flex;
         align-items: center;
       }
@@ -204,15 +208,15 @@
         color: black;
         font-family: sans-serif;
         text-align: center;
-        margin-right: 1em;
+        margin-inline-end: 1em;
       }
 
       .avatar-alt {
         flex: 0 auto;
-        margin-left: 28px;
+        margin-inline-start: 28px;
         font-size: 12px;
-        min-width: 20px;
-        min-height: 20px;
+        min-inline-size: 20px;
+        min-block-size: 20px;
         line-height: 20px;
         border-radius: $fallback--avatarAltRadius;
         border-radius: var(--avatarAltRadius, $fallback--avatarAltRadius);
@@ -220,8 +224,8 @@
 
       .avatar {
         flex: 0 auto;
-        width: 48px;
-        height: 48px;
+        inline-size: 48px;
+        block-size: 48px;
         font-size: 14px;
         line-height: 48px;
       }
@@ -233,38 +237,39 @@
         .checkbox {
           display: inline-flex;
           align-items: baseline;
-          margin-right: 1em;
+          margin-inline-end: 1em;
           flex: 1;
         }
       }
 
       .separator {
         margin: 1em;
-        border-bottom: 1px solid;
+        border-block-end: 1px solid;
         border-color: $fallback--border;
         border-color: var(--border, $fallback--border);
       }
 
       .btn {
-        min-width: 3em;
+        min-inline-size: 3em;
       }
     }
   }
 
   .radius-item,
   .color-item {
-    min-width: 20em;
-    margin: 5px 6px 0 0;
+    min-inline-size: 20em;
+    margin-block: 5px 0;
+    margin-inline: 0 6px;
     display:flex;
     flex-direction: column;
     flex: 1 1 0;
 
     &.wide {
-      min-width: 60%
+      min-inline-size: 60%
     }
 
     &:not(.wide):nth-child(2n+1) {
-      margin-right: 7px;
+      margin-inline-end: 7px;
 
     }
 
@@ -289,20 +294,20 @@
   .theme-color-cl,
   .theme-radius-in,
   .theme-color-in {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
 
   .theme-radius-in {
-    min-width: 1em;
+    min-inline-size: 1em;
   }
 
   .theme-radius-in {
-    max-width: 7em;
+    max-inline-size: 7em;
     flex: 1;
   }
 
   .theme-radius-lb{
-    max-width: 50em;
+    max-inline-size: 50em;
   }
 
   .theme-preview-content {
@@ -310,23 +315,23 @@
   }
 
   .btn {
-    margin-left: .25em;
-    margin-right: .25em;
+    margin-inline-start: .25em;
+    margin-inline-end: .25em;
   }
 }
 
 .extra-content {
   .apply-container {
-    padding-left: 15vw;
+    padding-inline-start: 15vi;
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
     flex-grow: 1;
     .btn {
       flex-grow: 1;
-      min-height: 2em;
-      min-width: 0;
-      max-width: 10em;
+      min-block-size: 2em;
+      min-inline-size: 0;
+      max-inline-size: 10em;
       padding: 0;
     }
   }

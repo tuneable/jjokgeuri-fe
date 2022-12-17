@@ -60,14 +60,14 @@
 
 .timeline-menu-tabs {
   .nav-icon {
-    margin-left: 0.7em;
-    width: 2em;
-    height: 100%;
+    margin-inline-start: 0.7em;
+    inline-size: 2em;
+    block-size: 100%;
     text-align: center;
 
     &.router-link-active {
-      border-bottom: 2px solid var(--selectedMenuText, $fallback--text);
-      padding-bottom: 0.8em;
+      border-block-end: 2px solid var(--selectedMenuText, $fallback--text);
+      padding-block-end: 0.8em;
 
       .svg-inline--fa {
         font-weight: bolder;
@@ -79,7 +79,7 @@
   }
 
   .timeline-title {
-    margin-left: 1em;
+    margin-inline-start: 1em;
     font-size: 1.2em;
     font-weight: bold;
     color: var(--selectedMenuText, $fallback--text);

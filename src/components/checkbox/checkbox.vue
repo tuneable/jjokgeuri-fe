@@ -37,22 +37,22 @@ export default {
 .checkbox {
   position: relative;
   display: inline-block;
-  min-height: 1.2em;
+  min-block-size: 1.2em;
 
   &-indicator {
     position: relative;
-    padding-left: 1.2em;
+    padding-inline-start: 1.2em;
   }
 
   &-indicator::before {
     position: absolute;
-    right: 0;
-    top: 0;
+    inset-inline-end: 0;
+    inset-block-start: 0;
     display: block;
     content: '✓';
     transition: color 200ms;
-    width: 1.1em;
-    height: 1.1em;
+    inline-size: 1.1em;
+    block-size: 1.1em;
     border-radius: $fallback--checkboxRadius;
     border-radius: var(--checkboxRadius, $fallback--checkboxRadius);
     box-shadow: 0px 0px 2px black inset;
@@ -96,7 +96,7 @@ export default {
   }
 
   & > span {
-    margin-left: .5em;
+    margin-inline-start: .5em;
   }
 }
 </style>

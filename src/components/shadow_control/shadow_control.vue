@@ -223,11 +223,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-bottom: 1em;
+  margin-block-end: 1em;
 
   .shadow-preview-container,
   .shadow-tweak {
-    margin: 5px 6px 0 0;
+    margin-block: 5px 0;
+    margin-inline: 0 6px;
   }
   .shadow-preview-container {
     flex: 0;
@@ -237,8 +238,8 @@
     $side: 15em;
 
     input[type=number] {
-      width: 5em;
-      min-width: 2em;
+      inline-size: 5em;
+      min-inline-size: 2em;
     }
     .x-shift-control,
     .y-shift-control {
@@ -258,15 +259,15 @@
     .x-shift-control .wrap,
     input[type=range] {
       margin: 0;
-      width: $side;
-      height: 2em;
+      inline-size: $side;
+      block-size: 2em;
     }
     .y-shift-control {
       flex-direction: column;
       align-items: flex-end;
       .wrap {
-        width: 2em;
-        height: $side;
+        inline-size: 2em;
+        block-size: $side;
       }
       input[type=range] {
         transform-origin: 1em 1em;
@@ -291,8 +292,8 @@
       border-radius: var(--inputRadius, $fallback--inputRadius);
 
       .preview-block {
-        width: 33%;
-        height: 33%;
+        inline-size: 33%;
+        block-size: 33%;
         background-color: $fallback--bg;
         background-color: var(--bg, $fallback--bg);
         border-radius: $fallback--panelRadius;
@@ -303,7 +304,7 @@
 
   .shadow-tweak {
     flex: 1;
-    min-width: 280px;
+    min-inline-size: 280px;
 
     .id-control {
       align-items: stretch;
@@ -313,13 +314,15 @@
       }
 
       .shadow-switcher, .btn {
-        min-width: 1px;
-        margin-right: 5px;
+        min-inline-size: 1px;
+        margin-inline-end: 5px;
       }
 
       .btn {
-        padding: 0 .4em;
-        margin: 0 .1em;
+        padding-block: 0;
+        padding-inline: .4em;
+        margin-block: 0;
+        margin-inline: .1em;
       }
     }
   }

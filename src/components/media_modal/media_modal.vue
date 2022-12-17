@@ -74,7 +74,7 @@
     >
       <FAIcon
         class="button-icon arrow-icon"
-        icon="chevron-right"
+        icon="chevron-inline-end"
       />
     </button>
     <button
@@ -115,9 +115,9 @@
 <script src="./media_modal.js"></script>
 
 <style lang="scss">
-$modal-view-button-icon-height: 3em;
-$modal-view-button-icon-half-height: calc(#{$modal-view-button-icon-height} / 2);
-$modal-view-button-icon-width: 3em;
+$modal-view-button-icon-block-size: 3em;
+$modal-view-button-icon-half-block-size: calc(#{$modal-view-button-icon-block-size} / 2);
+$modal-view-button-icon-block-size: 3em;
 $modal-view-button-icon-margin: 0.5em;
 
 .modal-view.media-modal-view {
@@ -156,16 +156,16 @@ $modal-view-button-icon-margin: 0.5em;
     overflow: hidden;
     align-items: center;
     flex-direction: column;
-    max-width: 100%;
-    max-height: 100%;
-    width: 100%;
-    height: 100%;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     flex-grow: 1;
     justify-content: center;
 
     &-inner {
-      width: 100%;
-      height: 100%;
+      inline-size: 100%;
+      block-size: 100%;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
@@ -178,24 +178,25 @@ $modal-view-button-icon-margin: 0.5em;
   .counter {
     /* Hardcoded since background is also hardcoded */
     color: white;
-    margin-top: 1em;
+    margin-block-start: 1em;
     text-shadow: 0 0 10px black, 0 0 10px black;
-    padding: 0.2em 2em;
+    padding-block: 0.2em;
+    padding-inline: 2em;
   }
 
   .description {
     flex: 0 0 auto;
     overflow-y: auto;
-    min-height: 1em;
-    max-width: 500px;
-    max-height: 9.5em;
+    min-block-size: 1em;
+    max-inline-size: 500px;
+    max-block-size: 9.5em;
     word-break: break-word;
     white-space: pre-line;
   }
 
   .modal-image {
-    max-width: 100%;
-    max-height: 100%;
+    max-inline-size: 100%;
+    max-block-size: 100%;
     image-orientation: from-image; // NOTE: only FF supports this
     animation: 0.1s cubic-bezier(0.7, 0, 1, 0.6) media-fadein;
 
@@ -205,8 +206,8 @@ $modal-view-button-icon-margin: 0.5em;
   }
 
   .loading-spinner {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     position: absolute;
     pointer-events: none;
     display: flex;
@@ -228,15 +229,15 @@ $modal-view-button-icon-margin: 0.5em;
     overflow: visible;
     cursor: pointer;
     transition: opacity 333ms cubic-bezier(.4,0,.22,1);
-    height: $modal-view-button-icon-height;
-    width: $modal-view-button-icon-width;
+    block-size: $modal-view-button-icon-block-size;
+    inline-size: $modal-view-button-icon-block-size;
 
     .button-icon {
       position: absolute;
-      height: $modal-view-button-icon-height;
-      width: $modal-view-button-icon-width;
+      block-size: $modal-view-button-icon-block-size;
+      inline-size: $modal-view-button-icon-block-size;
       font-size: 1rem;
-      line-height: $modal-view-button-icon-height;
+      line-height: $modal-view-button-icon-block-size;
       color: #FFF;
       text-align: center;
       background-color: rgba(0,0,0,.3);
@@ -246,42 +247,42 @@ $modal-view-button-icon-margin: 0.5em;
   .modal-view-button-arrow {
     position: absolute;
     display: block;
-    top: 50%;
-    margin-top: $modal-view-button-icon-half-height;
-    width: $modal-view-button-icon-width;
-    height: $modal-view-button-icon-height;
+    inset-block-start: 50%;
+    margin-block-start: $modal-view-button-icon-half-block-size;
+    inline-size: $modal-view-button-icon-block-size;
+    block-size: $modal-view-button-icon-block-size;
 
     .arrow-icon {
       position: absolute;
-      top: 0;
-      line-height: $modal-view-button-icon-height;
+      inset-block-start: 0;
+      line-height: $modal-view-button-icon-block-size;
       color: #FFF;
       text-align: center;
       background-color: rgba(0,0,0,.3);
     }
 
     &--prev {
-      left: 0;
+      inset-inline-start: 0;
       .arrow-icon {
-        left: $modal-view-button-icon-margin;
+        inset-inline-start: $modal-view-button-icon-margin;
       }
     }
 
     &--next {
-      right: 0;
+      inset-inline-end: 0;
       .arrow-icon {
-        right: $modal-view-button-icon-margin;
+        inset-inline-end: $modal-view-button-icon-margin;
       }
     }
   }
 
   .modal-view-button-hide {
     position: absolute;
-    top: 0;
-    right: 0;
+    inset-block-start: 0;
+    inset-inline-end: 0;
     .button-icon {
-      top: $modal-view-button-icon-margin;
-      right: $modal-view-button-icon-margin;
+      inset-block-start: $modal-view-button-icon-margin;
+      inset-inline-end: $modal-view-button-icon-margin;
     }
   }
 }

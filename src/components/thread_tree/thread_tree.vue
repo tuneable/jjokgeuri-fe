@@ -121,8 +121,8 @@
 <style lang="scss">
 @import '../../_variables.scss';
 .thread-tree-replies {
-  margin-left: var(--status-margin, $status-margin);
-  border-left: 2px solid var(--border, $fallback--border);
+  margin-inline-start: var(--status-margin, $status-margin);
+  border-inline-start: 2px solid var(--border, $fallback--border);
 }
 
 .thread-tree-replies-hidden {

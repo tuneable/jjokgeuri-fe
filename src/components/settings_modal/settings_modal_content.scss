@@ -1,18 +1,19 @@
 @import 'src/_variables.scss';
 .settings_tab-switcher {
-  height: 100%;
+  block-size: 100%;
 
   .setting-item {
-    border-bottom: 2px solid var(--fg, $fallback--fg);
-    margin: 1em 1em 1.4em;
-    padding-bottom: 1.4em;
+    border-block-end: 2px solid var(--fg, $fallback--fg);
+    margin-block: 1em 1.4em;
+    margin-inline: 1em;
+    padding-block-end: 1.4em;
 
     > div,
     > label {
       display: block;
-      margin-bottom: .5em;
+      margin-block-end: .5em;
       &:last-child {
-        margin-bottom: 0;
+        margin-block-end: 0;
       }
     }
 
@@ -21,24 +22,24 @@
 
       .option-list {
         margin: 0;
-        padding-left: .5em;
+        padding-inline-start: .5em;
       }
     }
 
     &:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-      margin-bottom: 1em;
+      border-block-end: none;
+      padding-block-end: 0;
+      margin-block-end: 1em;
     }
 
     select {
-      min-width: 10em;
+      min-inline-size: 10em;
     }
 
     textarea {
-      width: 100%;
-      max-width: 100%;
-      height: 100px;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      block-size: 100px;
     }
 
     .unavailable,
@@ -48,7 +49,7 @@
     }
 
     .number-input {
-      max-width: 6em;
+      max-inline-size: 6em;
     }
   }
 }

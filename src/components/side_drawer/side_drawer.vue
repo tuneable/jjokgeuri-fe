@@ -226,10 +226,10 @@
 .side-drawer-container {
   position: fixed;
   z-index: 1000;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
   display: flex;
   align-items: stretch;
   transition-duration: 0s;
@@ -246,10 +246,10 @@
 }
 
 .side-drawer-darken {
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100vi;
+  block-size: 100vb;
   position: fixed;
   z-index: -1;
   transition: 0.35s;
@@ -270,10 +270,12 @@
   transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
   transition: 0.35s;
   transition-property: transform;
-  margin: 0 0 0 -100px;
-  padding: 0 0 1em 100px;
-  width: 80%;
-  max-width: 20em;
+  margin-block: 0 0;
+  margin-inline: -100px 0;
+  padding-block: 0 1em;
+  padding-inline: 100px 0;
+  inline-size: 80%;
+  max-inline-size: 20em;
   flex: 0 0 80%;
   box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
   box-shadow: var(--panelShadow);
@@ -287,7 +289,7 @@
   --icon: var(--popoverIcon, $fallback--icon);
 
   .badge {
-    margin-left: 10px;
+    margin-inline-start: 10px;
   }
 }
 
@@ -298,8 +300,8 @@
 
   img {
     flex: none;
-    height: 50px;
-    margin-right: 0.85em;
+    block-size: 50px;
+    margin-inline-end: 0.85em;
   }
 
   span {
@@ -331,7 +333,7 @@
   margin: 0;
   padding: 0;
 
-  border-bottom: 1px solid;
+  border-block-end: 1px solid;
   border-color: $fallback--border;
   border-color: var(--border, $fallback--border);
 }
@@ -346,9 +348,10 @@
   a, button {
     box-sizing: border-box;
     display: block;
-    height: 3em;
+    block-size: 3em;
     line-height: 3em;
-    padding: 0 0.7em;
+    padding-block: 0;
+    padding-inline: 0.7em;
 
     &:hover {
       background-color: $fallback--lightBg;

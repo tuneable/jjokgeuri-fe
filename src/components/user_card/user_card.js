@@ -49,7 +49,7 @@ export default {
     },
     classes () {
       return [{
-        'user-card-rounded-t': this.rounded === 'top', // set border-top-left-radius and border-top-right-radius
+        'user-card-rounded-t': this.rounded === 'top', // set border-start-start-radius and border-start-end-radius
         'user-card-rounded': this.rounded === true, // set border-radius for all sides
         'user-card-bordered': this.bordered === true // set border for all sides
       }]

@@ -5,9 +5,9 @@
   &-footer {
     padding: 10px;
     text-align: center;
-    border-top: 1px solid;
-    border-top-color: $fallback--border;
-    border-top-color: var(--border, $fallback--border);
+    border-block-start: 1px solid;
+    border-block-start-color: $fallback--border;
+    border-block-start-color: var(--border, $fallback--border);
 
     .error {
       font-size: 1rem;

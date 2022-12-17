@@ -36,23 +36,24 @@ label.Select {
     color: $fallback--text;
     color: var(--inputText, --text, $fallback--text);
     margin: 0;
-    padding: 0 2em 0 .2em;
+    padding-block: 0 0;
+    padding-inline: .2em 2em;
     font-family: sans-serif;
     font-family: var(--inputFont, sans-serif);
     font-size: 1em;
-    width: 100%;
+    inline-size: 100%;
     z-index: 1;
-    height: 2em;
+    block-size: 2em;
     line-height: 16px;
   }
 
   .select-down-icon {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 5px;
-    height: 100%;
-    width: 0.875em;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-end: 5px;
+    block-size: 100%;
+    inline-size: 0.875em;
     color: $fallback--text;
     color: var(--inputText, $fallback--text);
     line-height: 2;

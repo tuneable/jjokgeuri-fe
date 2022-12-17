@@ -2,7 +2,7 @@
 @import './_variables.scss';
 
 :root {
-  --navbar-height: 3.5rem;
+  --navbar-block-size: 3.5rem;
   --post-line-height: 1.4;
 }
 
@@ -126,7 +126,7 @@ nav {
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
   box-shadow: var(--topBarShadow);
   box-sizing: border-box;
-  height: var(--navbar-height);
+  block-size: var(--navbar-block-size);
   position: fixed;
 }
 
@@ -135,7 +135,7 @@ nav {
 }
 
 .column.-scrollable {
-  top: var(--navbar-height);
+  inset-block-start: var(--navbar-block-size);
   position: sticky;
 }
 
@@ -150,11 +150,11 @@ nav {
 
 .app-bg-wrapper {
   position: fixed;
-  height: 100%;
-  top: var(--navbar-height);
+  block-size: 100%;
+  inset-block-start: var(--navbar-block-size);
   z-index: -1000;
-  left: 0;
-  right: -20px;
+  inset-inline-start: 0;
+  inset-inline-end: -20px;
   background-size: cover;
   background-repeat: no-repeat;
   background-color: var(--wallpaper);
@@ -185,11 +185,12 @@ nav {
   grid-template-areas: "sidebar content";
   grid-template-rows: 1fr;
   box-sizing: border-box;
-  margin: 0 auto;
+  margin-block: 0;
+  margin-inline: auto;
   align-content: flex-start;
   flex-wrap: wrap;
   justify-content: center;
-  min-height: 100vh;
+  min-block-size: 100vb;
   overflow-x: clip;
 
   .column {
@@ -200,13 +201,15 @@ nav {
     box-sizing: border-box;
     grid-row-start: 1;
     grid-row-end: 1;
-    margin: 0 calc(var(--___columnMargin) / 2);
-    padding: calc(var(--___columnMargin)) 0;
+    margin-block: 0;
+    margin-inline: calc(var(--___columnMargin) / 2);
+    padding-block: calc(var(--___columnMargin));
+    padding-inline: 0;
     row-gap: var(--___columnMargin);
     align-content: start;
 
     &:not(.-scrollable) {
-      margin-top: var(--navbar-height);
+      margin-block-start: var(--navbar-block-size);
     }
 
     &:hover {
@@ -214,46 +217,46 @@ nav {
     }
 
     &.-full-height {
-      margin-bottom: 0;
-      padding-top: 0;
-      padding-bottom: 0;
+      margin-block-end: 0;
+      padding-block-start: 0;
+      padding-block-end: 0;
     }
 
     &.-scrollable {
       --___paddingIncrease: calc(var(--columnGap) / 2);
 
       position: sticky;
-      top: var(--navbar-height);
-      max-height: calc(100vh - var(--navbar-height));
+      inset-block-start: var(--navbar-block-size);
+      max-block-size: calc(100vb - var(--navbar-block-size));
       overflow-y: auto;
       overflow-x: hidden;
-      margin-left: calc(var(--___paddingIncrease) * -1);
-      padding-left: calc(var(--___paddingIncrease) + var(--___columnMargin) / 2);
+      margin-inline-start: calc(var(--___paddingIncrease) * -1);
+      padding-inline-start: calc(var(--___paddingIncrease) + var(--___columnMargin) / 2);
 
       // On browsers that don't support hiding scrollbars we enforce "show scrolbars" mode
       // might implement old style of hiding scrollbars later if there's demand
       @supports (scrollbar-width: none) or (-webkit-text-fill-color: initial) {
         &:not(.-show-scrollbar) {
           scrollbar-width: none;
-          margin-right: calc(var(--___paddingIncrease) * -1);
-          padding-right: calc(var(--___paddingIncrease) + var(--___columnMargin) / 2);
+          margin-inline-end: calc(var(--___paddingIncrease) * -1);
+          padding-inline-end: calc(var(--___paddingIncrease) + var(--___columnMargin) / 2);
 
           &::-webkit-scrollbar {
             display: block;
-            width: 0;
+            inline-size: 0;
           }
         }
       }
 
       .panel-heading.-sticky {
-        top: calc(var(--columnGap) / -1);
+        inset-block-start: calc(var(--columnGap) / -1);
       }
     }
   }
 
   &.-has-new-post-button {
     .column {
-      padding-bottom: 10rem;
+      padding-block-end: 10rem;
     }
   }
 
@@ -261,7 +264,7 @@ nav {
     .column {
       .panel-heading.-sticky {
         position: relative;
-        top: 0;
+        inset-block-start: 0;
       }
     }
   }
@@ -289,16 +292,16 @@ nav {
   }
 
   &.-mobile {
-    grid-template-columns: 100vw;
+    grid-template-columns: 100vi;
     grid-template-areas: "content";
     padding: 0;
 
     .column {
-      margin-left: 0;
-      margin-right: 0;
-      padding-top: 0;
-      margin-top: var(--navbar-height);
-      margin-bottom: 0;
+      margin-inline-start: 0;
+      margin-inline-end: 0;
+      padding-block-start: 0;
+      margin-block-start: var(--navbar-block-size);
+      margin-block-end: 0;
     }
 
     .panel-heading,
@@ -306,8 +309,8 @@ nav {
     .panel-heading::before,
     .panel,
     .panel::after {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
     }
 
     #sidebar,
@@ -435,7 +438,7 @@ nav {
   }
 
   &.-fullwidth {
-    width: 100%;
+    inline-size: 100%;
   }
 
   &.-hover-highlight {
@@ -453,7 +456,7 @@ textarea,
     border-radius: 0;
     background: none;
     box-shadow: none;
-    height: unset;
+    block-size: unset;
   }
 
   --_padding: 0.5em;
@@ -476,7 +479,8 @@ textarea,
   position: relative;
   line-height: 2;
   hyphens: none;
-  padding: 0 var(--_padding);
+  padding-block: 0;
+  padding-inline: var(--_padding);
 
   &:disabled,
   &[disabled=disabled],
@@ -515,12 +519,12 @@ textarea,
       display: inline-block;
       content: '';
       transition: box-shadow 200ms;
-      width: 1.1em;
-      height: 1.1em;
+      inline-size: 1.1em;
+      block-size: 1.1em;
       border-radius: 100%; // Radio buttons should always be circle
       box-shadow: 0 0 2px black inset;
       box-shadow: var(--inputShadow);
-      margin-right: 0.5em;
+      margin-inline-end: 0.5em;
       background-color: $fallback--fg;
       background-color: var(--input, $fallback--fg);
       vertical-align: top;
@@ -554,13 +558,13 @@ textarea,
       display: inline-block;
       content: '✓';
       transition: color 200ms;
-      width: 1.1em;
-      height: 1.1em;
+      inline-size: 1.1em;
+      block-size: 1.1em;
       border-radius: $fallback--checkboxRadius;
       border-radius: var(--checkboxRadius, $fallback--checkboxRadius);
       box-shadow: 0 0 2px black inset;
       box-shadow: var(--inputShadow);
-      margin-right: 0.5em;
+      margin-inline-end: 0.5em;
       background-color: $fallback--fg;
       background-color: var(--input, $fallback--fg);
       vertical-align: top;
@@ -573,7 +577,7 @@ textarea,
     }
   }
 
-  &.resize-height {
+  &.resize-block-size {
     resize: vertical;
   }
 }
@@ -603,7 +607,7 @@ option {
 
 .btn-block {
   display: block;
-  width: 100%;
+  inline-size: 100%;
 }
 
 .btn-group {
@@ -616,13 +620,13 @@ option {
     flex: 1 1 auto;
 
     &:not(:last-child) {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
     }
 
     &:not(:first-child) {
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
     }
   }
 }
@@ -641,10 +645,11 @@ option {
   box-sizing: border-box;
   display: inline-block;
   border-radius: 99px;
-  max-width: 10em;
-  min-width: 1.7em;
-  height: 1.3em;
-  padding: 0.15em 0.15em;
+  max-inline-size: 10em;
+  min-inline-size: 1.7em;
+  block-size: 1.3em;
+  padding-block: 0.15em;
+  padding-inline: 0.15em;
   vertical-align: middle;
   font-weight: normal;
   font-style: normal;
@@ -664,8 +669,10 @@ option {
 }
 
 .alert {
-  margin: 0 0.35em;
-  padding: 0 0.25em;
+  margin-block: 0;
+  margin-inline: 0.35em;
+  padding-block: 0;
+  padding-inline: 0.25em;
   border-radius: $fallback--tooltipRadius;
   border-radius: var(--tooltipRadius, $fallback--tooltipRadius);
 
@@ -726,13 +733,13 @@ option {
 }
 
 .notice-dismissible {
-  padding-right: 4rem;
+  padding-inline-end: 4rem;
   position: relative;
 
   .dismiss {
     position: absolute;
-    top: 0;
-    right: 0;
+    inset-block-start: 0;
+    inset-inline-end: 0;
     padding: 0.5em;
     color: inherit;
   }
@@ -746,7 +753,8 @@ option {
 
 .fa-old-padding {
   &.svg-inline--fa {
-    padding: 0 0.3em;
+    padding-block: 0;
+    padding-inline: 0.3em;
   }
 }
 
@@ -759,13 +767,14 @@ option {
 
   a {
     display: inline-block;
-    padding: 1em 0;
-    width: 100%;
+    padding-block: 1em;
+    padding-inline: 0;
+    inline-size: 100%;
   }
 }
 
 .btn.button-default {
-  min-height: 2em;
+  min-block-size: 2em;
 }
 
 .new-status-notification {

@@ -230,7 +230,7 @@
       />
       <div
         ref="bottom"
-        class="form-bottom"
+        class="form-block-end"
       >
         <div class="form-bottom-left">
           <media-upload
@@ -346,17 +346,17 @@
   position: relative;
 
   .attachments {
-    margin-bottom: 0.5em;
+    margin-block-end: 0.5em;
   }
 
-  .form-bottom {
+  .form-block-end {
     display: flex;
     justify-content: space-between;
     padding: 0.5em;
-    height: 2.5em;
+    block-size: 2.5em;
 
     button {
-      width: 10em;
+      inline-size: 10em;
     }
 
     p {
@@ -366,17 +366,17 @@
     }
   }
 
-  .form-bottom-left {
+  .form-block-end-left {
     display: flex;
     flex: 1;
-    padding-right: 7px;
-    margin-right: 7px;
-    max-width: 10em;
+    padding-inline-end: 7px;
+    margin-inline-end: 7px;
+    max-inline-size: 10em;
   }
 
   .preview-heading {
     display: flex;
-    padding-left: 0.5em;
+    padding-inline-start: 0.5em;
   }
 
   .preview-toggle {
@@ -388,14 +388,14 @@
       text-decoration: underline;
     }
     svg, i {
-      margin-left: 0.2em;
+      margin-inline-start: 0.2em;
       font-size: 0.8em;
       transform: rotate(90deg);
     }
   }
 
   .preview-container {
-    margin-bottom: 1em;
+    margin-block-end: 1em;
   }
 
   .preview-error {
@@ -423,17 +423,17 @@
   .visibility-tray {
     display: flex;
     justify-content: space-between;
-    padding-top: 5px;
+    padding-block-start: 5px;
     align-items: baseline;
   }
 
   .visibility-notice.edit-warning {
     > :first-child {
-      margin-top: 0;
+      margin-block-start: 0;
     }
 
     > :last-child {
-      margin-bottom: 0;
+      margin-block-end: 0;
     }
   }
 
@@ -441,7 +441,8 @@
     font-size: 1.85em;
     line-height: 1.1;
     flex: 1;
-    padding: 0 0.1em;
+    padding-block: 0;
+    padding-inline: 0.1em;
     display: flex;
     align-items: center;
 
@@ -488,29 +489,29 @@
   }
 
   .media-upload-wrapper {
-    margin-right: .2em;
-    margin-bottom: .5em;
-    width: 18em;
+    margin-inline-end: .2em;
+    margin-block-end: .5em;
+    inline-size: 18em;
 
     img, video {
       object-fit: contain;
-      max-height: 10em;
+      max-block-size: 10em;
     }
 
     .video {
-      max-height: 10em;
+      max-block-size: 10em;
     }
 
     input {
       flex: 1;
-      width: 100%;
+      inline-size: 100%;
     }
   }
 
   .status-input-wrapper {
     display: flex;
     position: relative;
-    width: 100%;
+    inline-size: 100%;
     flex-direction: column;
   }
 
@@ -528,7 +529,8 @@
   .form-group {
     display: flex;
     flex-direction: column;
-    padding: 0.25em 0.5em 0.5em;
+    padding-block: 0.25em 0.5em;
+    padding-inline: 0.5em;
     line-height: 1.85;
   }
 
@@ -536,12 +538,12 @@
     // TODO: make a resizable textarea component?
     box-sizing: content-box; // needed for easier computation of dynamic size
     overflow: hidden;
-    transition: min-height 200ms 100ms;
+    transition: min-block-size 200ms 100ms;
     // stock padding + 1 line of text (for counter)
-    padding-bottom: calc(var(--_padding) + var(--post-line-height) * 1em);
+    padding-block-end: calc(var(--_padding) + var(--post-line-height) * 1em);
     // two lines of text
-    height: calc(var(--post-line-height) * 1em);
-    min-height: calc(var(--post-line-height) * 1em);
+    block-size: calc(var(--post-line-height) * 1em);
+    min-block-size: calc(var(--post-line-height) * 1em);
     resize: none;
 
     &.scrollable-form {
@@ -555,10 +557,11 @@
 
   .character-counter {
     position: absolute;
-    bottom: 0;
-    right: 0;
+    inset-block-end: 0;
+    inset-inline-end: 0;
     padding: 0;
-    margin: 0 0.5em;
+    margin-block: 0;
+    margin-inline: 0.5em;
 
     &.error {
       color: $fallback--cRed;
@@ -582,8 +585,8 @@
 
   .drop-indicator {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     font-size: 5em;
     display: flex;
     align-items: center;

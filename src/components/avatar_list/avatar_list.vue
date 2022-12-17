@@ -26,20 +26,21 @@
 
   // For hiding overflowing elements
   flex-wrap: wrap;
-  height: 24px;
+  block-size: 24px;
 
   .avatars-item {
-    margin: 0 0 5px 5px;
+    margin-block: 0 5px;
+    margin-inline: 5px 0;
 
     &:first-child {
-      padding-left: 5px;
+      padding-inline-start: 5px;
     }
 
     .avatar-small {
       border-radius: $fallback--avatarAltRadius;
       border-radius: var(--avatarAltRadius, $fallback--avatarAltRadius);
-      height: 24px;
-      width: 24px;
+      block-size: 24px;
+      inline-size: 24px;
     }
   }
 }

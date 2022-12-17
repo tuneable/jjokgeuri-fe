@@ -149,7 +149,7 @@
 
 .search-result {
   box-sizing: border-box;
-  border-bottom: 1px solid;
+  border-block-end: 1px solid;
   border-color: $fallback--border;
   border-color: var(--border, $fallback--border);
 }
@@ -169,7 +169,7 @@
   justify-content: center;
 
   .search-input {
-    width: 100%;
+    inline-size: 100%;
     line-height: 1.125rem;
     font-size: 1rem;
     padding: 0.5rem;
@@ -177,7 +177,7 @@
   }
 
   .search-button {
-    margin-left: 0.5em;
+    margin-inline-start: 0.5em;
   }
 }
 
@@ -200,7 +200,7 @@
 
   .count {
     flex: 0 0 auto;
-    width: 2rem;
+    inline-size: 2rem;
     font-size: 1.5rem;
     line-height: 2.25rem;
     font-weight: 500;

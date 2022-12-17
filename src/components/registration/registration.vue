@@ -286,7 +286,7 @@ $validations-cRed: #f04124;
     flex-direction: row;
 
     > * {
-      min-width: 0;
+      min-inline-size: 0;
     }
   }
 
@@ -296,23 +296,24 @@ $validations-cRed: #f04124;
   }
 
   .text-fields {
-    margin-top: 0.6em;
+    margin-block-start: 0.6em;
     flex: 1 0;
     display: flex;
     flex-direction: column;
   }
 
   textarea {
-    min-height: 100px;
+    min-block-size: 100px;
     resize: vertical;
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
-    padding: 0.3em 0;
+    padding-block: 0.3em;
+    padding-inline: 0;
     line-height: 2;
-    margin-bottom: 1em;
+    margin-block-end: 1em;
   }
 
   .form-group--error {
@@ -327,8 +328,8 @@ $validations-cRed: #f04124;
   }
 
   .form-error {
-    margin-top: -0.7em;
-    text-align: left;
+    margin-block-start: -0.7em;
+    text-align: start;
 
     span {
       font-size: 0.85em;
@@ -337,8 +338,9 @@ $validations-cRed: #f04124;
 
   .form-error ul {
     list-style: none;
-    padding: 0 0 0 5px;
-    margin-top: 0;
+    padding-block: 0 0;
+    padding-inline: 5px 0;
+    margin-block-start: 0;
 
     li::before {
       content: "• ";
@@ -351,13 +353,13 @@ $validations-cRed: #f04124;
   }
 
   .captcha {
-    max-width: 350px;
-    margin-bottom: 0.4em;
+    max-inline-size: 350px;
+    margin-block-end: 0.4em;
   }
 
   .btn {
-    margin-top: 0.6em;
-    height: 2em;
+    margin-block-start: 0.6em;
+    block-size: 2em;
   }
 
   .error {

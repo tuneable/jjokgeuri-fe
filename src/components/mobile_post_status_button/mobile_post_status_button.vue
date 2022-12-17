@@ -16,12 +16,12 @@
 
 .MobilePostButton {
   &.button-default {
-    width: 5em;
-    height: 5em;
+    inline-size: 5em;
+    block-size: 5em;
     border-radius: 100%;
     position: fixed;
-    bottom: 1.5em;
-    right: 1.5em;
+    inset-block-end: 1.5em;
+    inset-inline-end: 1.5em;
     // TODO: this needs its own color, it has to stand out enough and link color
     // is not very optimal for this particular use.
     background-color: $fallback--fg;

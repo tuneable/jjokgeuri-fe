@@ -28,17 +28,17 @@
 }
 .edit-form-modal-panel {
   flex-shrink: 0;
-  margin-top: 25%;
-  margin-bottom: 2em;
-  width: 100%;
-  max-width: 700px;
+  margin-block-start: 25%;
+  margin-block-end: 2em;
+  inline-size: 100%;
+  max-inline-size: 700px;
 
   @media (orientation: landscape) {
-    margin-top: 8%;
+    margin-block-start: 8%;
   }
 
   .form-bottom-left {
-    max-width: 6.5em;
+    max-inline-size: 6.5em;
 
     .emoji-icon {
       justify-content: right;

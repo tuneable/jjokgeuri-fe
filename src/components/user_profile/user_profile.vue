@@ -46,7 +46,7 @@
       >
         <textarea
           v-model="note"
-          class="resize-height"
+          class="resize-block-size"
           :placeholder="$t('user_card.note')"
           @input="setNote"
         />
@@ -181,17 +181,18 @@
   --currentPanelStack: 1;
 
   .user-profile-fields {
-    margin: 0 0.5em;
+    margin-block: 0;
+    margin-inline: 0.5em;
 
     img {
       object-fit: contain;
       vertical-align: middle;
-      max-width: 100%;
-      max-height: 400px;
+      max-inline-size: 100%;
+      max-block-size: 400px;
 
       &.emoji {
-        width: 18px;
-        height: 18px;
+        inline-size: 18px;
+        block-size: 18px;
       }
     }
 
@@ -205,16 +206,17 @@
       .user-profile-field-name {
         flex: 0 1 30%;
         font-weight: 500;
-        text-align: right;
+        text-align: end;
         color: var(--lightText);
-        min-width: 120px;
-        border-right: 1px solid var(--border, $fallback--border);
+        min-inline-size: 120px;
+        border-inline-end: 1px solid var(--border, $fallback--border);
       }
 
       .user-profile-field-value {
         flex: 1 1 70%;
         color: var(--text);
-        margin: 0 0 0 0.25em;
+        margin-block: 0 0;
+        margin-inline: 0.25em 0;
       }
 
       .user-profile-field-name, .user-profile-field-value {
@@ -222,7 +224,8 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         overflow: hidden;
-        padding: 0.5em 1.5em;
+        padding-block: 0.5em;
+        padding-inline: 1.5em;
         box-sizing: border-box;
       }
     }
@@ -237,17 +240,19 @@
 
   .note {
     position: relative;
-    margin: 0.5em 0.75em;
+    margin-block: 0.5em;
+    margin-inline: 0.75em;
 
     textarea {
-      width: 100%;
+      inline-size: 100%;
     }
 
     .preview-spinner {
       position: absolute;
-      top: 0;
-      right: 0;
-      margin: 0.5em 0.25em;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      margin-block: 0.5em;
+      margin-inline: 0.25em;
     }
   }
 }

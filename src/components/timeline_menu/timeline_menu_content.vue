@@ -106,9 +106,9 @@
 .timeline-desc {
   text-decoration: none;
   color: var(--text, $fallback--text);
-  padding-left: 1em;
+  padding-inline-start: 1em;
   display: block;
   background-color: scale(var(--bg, $fallback--bg), 0.1);
-  padding-bottom: 0.4em;
+  padding-block-end: 0.4em;
 }
 </style>

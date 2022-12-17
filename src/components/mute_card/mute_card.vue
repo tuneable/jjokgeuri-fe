@@ -35,10 +35,10 @@
 
 <style lang="scss">
 .mute-card-content-container {
-  margin-top: 0.5em;
-  text-align: right;
+  margin-block-start: 0.5em;
+  text-align: end;
   button {
-    width: 10em;
+    inline-size: 10em;
   }
 }
 </style>

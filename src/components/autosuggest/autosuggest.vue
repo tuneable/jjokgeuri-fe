@@ -31,15 +31,15 @@
 
   &-input {
     display: block;
-    width: 100%;
+    inline-size: 100%;
   }
 
   &-results {
     position: absolute;
-    left: 0;
-    top: 100%;
-    right: 0;
-    max-height: 400px;
+    inset-inline-start: 0;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    max-block-size: 400px;
     background-color: $fallback--bg;
     background-color: var(--bg, $fallback--bg);
     border-style: solid;
@@ -48,8 +48,8 @@
     border-color: var(--border, $fallback--border);
     border-radius: $fallback--inputRadius;
     border-radius: var(--inputRadius, $fallback--inputRadius);
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
     box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
     box-shadow: var(--panelShadow);
     overflow-y: auto;

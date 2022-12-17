@@ -22,7 +22,7 @@
       >
         <textarea
           v-model="newBio"
-          class="bio resize-height"
+          class="bio resize-block-size"
         />
       </EmojiInput>
       <p v-if="role === 'admin' || role === 'moderator'">

@@ -45,18 +45,18 @@
 @import '../../_variables.scss';
 .Flash {
   display: inline-block;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   position: relative;
 
   .player {
-    height: 100%;
-    width: 100%;
+    block-size: 100%;
+    inline-size: 100%;
   }
 
   .placeholder {
-    height: 100%;
-    width: 100%;
+    block-size: 100%;
+    inline-size: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -65,7 +65,7 @@
   }
 
   .hider {
-    top: 0;
+    inset-block-start: 0;
   }
 
   .label {

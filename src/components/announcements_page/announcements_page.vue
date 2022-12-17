@@ -68,11 +68,11 @@
     padding: var(--status-margin, $status-margin);
 
     .heading, .body {
-      margin-bottom: var(--status-margin, $status-margin);
+      margin-block-end: var(--status-margin, $status-margin);
     }
 
     .post-button {
-      min-width: 10em;
+      min-inline-size: 10em;
     }
   }
 }

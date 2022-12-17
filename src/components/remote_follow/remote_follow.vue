@@ -28,11 +28,11 @@
 
 <style lang="scss">
 .remote-follow {
-  max-width: 220px;
+  max-inline-size: 220px;
 
   .remote-button {
-    width: 100%;
-    min-height: 2em;
+    inline-size: 100%;
+    min-block-size: 2em;
   }
 }
 </style>

@@ -30,31 +30,32 @@
 // TODO: unify with other modals.
 .dark-overlay {
   &::before {
-    bottom: 0;
+    inset-block-end: 0;
     content: " ";
     display: block;
     cursor: default;
-    left: 0;
+    inset-inline-start: 0;
     position: fixed;
-    right: 0;
-    top: 0;
+    inset-inline-end: 0;
+    inset-block-start: 0;
     background: rgba(27,31,35,.5);
     z-index: 2000;
   }
 }
 
 .dialog-modal.panel {
-  top: 0;
-  left: 50%;
-  max-height: 80vh;
-  max-width: 90vw;
-  margin: 15vh auto;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  max-block-size: 80vb;
+  max-inline-size: 90vi;
+  margin-block: 15vb;
+  margin-inline: auto;
   position: fixed;
   transform: translateX(-50%);
   z-index: 2001;
   cursor: default;
   display: block;
-  width: max-content;
+  inline-size: max-content;
   background-color: $fallback--bg;
   background-color: var(--bg, $fallback--bg);
 
@@ -66,7 +67,8 @@
 
   .dialog-modal-content {
     margin: 0;
-    padding: 1rem 1rem;
+    padding-block: 1rem;
+    padding-inline: 1rem;
     background-color: $fallback--bg;
     background-color: var(--bg, $fallback--bg);
     white-space: normal;
@@ -74,17 +76,18 @@
 
   .dialog-modal-footer {
     margin: 0;
-    padding: .5em .5em;
+    padding-block: .5em;
+    padding-inline: .5em;
     background-color: $fallback--bg;
     background-color: var(--bg, $fallback--bg);
-    border-top: 1px solid $fallback--border;
-    border-top: 1px solid var(--border, $fallback--border);
+    border-block-start: 1px solid $fallback--border;
+    border-block-start: 1px solid var(--border, $fallback--border);
     display: flex;
     justify-content: flex-end;
 
     button {
-      width: auto;
-      margin-left: .5rem;
+      inline-size: auto;
+      margin-inline-start: .5rem;
     }
   }
 }

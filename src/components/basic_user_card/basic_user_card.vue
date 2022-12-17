@@ -51,20 +51,21 @@
   display: flex;
   flex: 1 0;
   margin: 0;
-  padding: 0.6em 1em;
+  padding-block: 0.6em;
+  padding-inline: 1em;
 
   &-collapsed-content {
-    margin-left: 0.7em;
-    text-align: left;
+    margin-inline-start: 0.7em;
+    text-align: start;
     flex: 1;
-    min-width: 0;
+    min-inline-size: 0;
   }
 
   &-user-name {
     img {
       object-fit: contain;
-      height: 16px;
-      width: 16px;
+      block-size: 16px;
+      inline-size: 16px;
       vertical-align: middle;
     }
   }
@@ -72,7 +73,7 @@
   &-user-name-value,
   &-screen-name {
     display: inline-block;
-    max-width: 100%;
+    max-inline-size: 100%;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -80,8 +81,8 @@
 
   &-expanded-content {
     flex: 1;
-    margin-left: 0.7em;
-    min-width: 0;
+    margin-inline-start: 0.7em;
+    min-inline-size: 0;
   }
 }
 </style>

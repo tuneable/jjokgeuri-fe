@@ -53,17 +53,17 @@
 @import '../../_variables.scss';
 .font-control {
   input.custom-font {
-    min-width: 10em;
+    min-inline-size: 10em;
   }
   &.custom {
     /* TODO Should make proper joiners... */
     .font-switcher {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
     }
     .custom-font {
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
     }
   }
 }

@@ -47,14 +47,14 @@
   flex-direction: row;
   flex-wrap: wrap;
   button {
-    margin-top: 0.5em;
-    margin-right: 0.5em;
+    margin-block-start: 0.5em;
+    margin-inline-end: 0.5em;
     flex: 1 1;
-    max-width: 12em;
-    min-width: 8em;
+    max-inline-size: 12em;
+    min-inline-size: 8em;
 
     &:last-child {
-      margin-right: 0;
+      margin-inline-end: 0;
     }
   }
 }

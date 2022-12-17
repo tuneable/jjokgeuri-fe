@@ -1,7 +1,7 @@
 @import '../../_variables.scss';
 
 .notification-reaction-emoji {
-  width: 40px;
+  inline-size: 40px;
   display: inline-flex;
   vertical-align: middle;
   flex-direction: column;
@@ -9,7 +9,7 @@
 
 // TODO Copypaste from Status, should unify it somehow
 .Notification {
-   border-bottom: 1px solid;
+   border-block-end: 1px solid;
    border-color: $fallback--border;
    border-color: var(--border, $fallback--border);
    word-wrap: break-word;
@@ -23,8 +23,9 @@
   }
 
   &.-muted {
-    padding: 0.25em 0.6em;
-    height: 1.2em;
+    padding-block: 0.25em;
+    padding-inline: 0.6em;
+    block-size: 1.2em;
     line-height: 1.2em;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -48,7 +49,7 @@
     .status-username {
       font-weight: normal;
       flex: 0 1 auto;
-      margin-right: 0.2em;
+      margin-inline-end: 0.2em;
       font-size: smaller;
     }
 
@@ -58,7 +59,7 @@
 
     .mute-words {
       flex: 1 0 5em;
-      margin-left: 0.2em;
+      margin-inline-start: 0.2em;
 
       &::before {
         content: ' ';
@@ -67,13 +68,14 @@
 
     .unmute {
       flex: 0 0 auto;
-      margin-left: auto;
+      margin-inline-start: auto;
       display: block;
     }
   }
 
   .type-icon {
-    margin: 0 0.1em;
+    margin-block: 0;
+    margin-inline: 0.1em;
   }
 
   &.-type--repeat .type-icon {

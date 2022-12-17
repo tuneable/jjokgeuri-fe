@@ -140,9 +140,9 @@ export default {}
 }
 .underlay-preview {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 10px;
-  right: 10px;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
 }
 </style>

@@ -43,8 +43,9 @@ export default {
   position: relative;
 
   .serverside-tooltip {
-    margin: 0.5em 1em;
-    min-width: 10em;
+    margin-block: 0.5em;
+    margin-inline: 1em;
+    min-inline-size: 10em;
     text-align: center;
   }
 }

@@ -34,20 +34,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.6em 1em 0.6em 0;
+  padding-block: 0.6em 0.6em;
+  padding-inline: 0 1em;
 
   &-domain {
-    margin-right: 1em;
+    margin-inline-end: 1em;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   button {
-    width: 10em;
+    inline-size: 10em;
   }
 
   .autosuggest-results & {
-    padding-left: 1em;
+    padding-inline-start: 1em;
   }
 }
 </style>

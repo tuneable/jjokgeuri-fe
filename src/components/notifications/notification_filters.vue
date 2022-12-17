@@ -117,8 +117,8 @@ export default {
 
   > button {
     line-height: 100%;
-    height: 100%;
-    width: var(--__panel-heading-height-inner);
+    block-size: 100%;
+    inline-size: var(--__panel-heading-block-size-inner);
     text-align: center;
 
     svg {

@@ -96,18 +96,18 @@
 
   .gallery-row {
     position: relative;
-    height: 0;
-    width: 100%;
+    block-size: 0;
+    inline-size: 100%;
     flex-grow: 1;
 
     &:not(:first-child) {
-      margin-top: 0.5em;
+      margin-block-start: 0.5em;
     }
   }
 
   &.-long {
     .gallery-rows {
-      max-height: 25em;
+      max-block-size: 25em;
       overflow: hidden;
       mask:
         linear-gradient(to top, white, transparent) bottom/100% 70px no-repeat,
@@ -135,14 +135,15 @@
     line-height: 2;
 
     button {
-      padding: 0 2em;
+      padding-block: 0;
+      padding-inline: 2em;
     }
   }
 
   .gallery-row {
     &.-grid,
     &.-minimal {
-      height: auto;
+      block-size: auto;
       .gallery-row-inner {
         position: relative;
       }
@@ -151,18 +152,18 @@
 
   .gallery-row-inner {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     align-content: stretch;
 
     &.-grid {
-      width: 100%;
-      height: auto;
+      inline-size: 100%;
+      block-size: auto;
       position: relative;
       display: grid;
       grid-column-gap: 0.5em;
@@ -176,12 +177,13 @@
   }
 
   .gallery-item {
-    margin: 0 0.5em 0 0;
+    margin-block: 0 0;
+    margin-inline: 0 0.5em;
     flex-grow: 1;
-    height: 100%;
+    block-size: 100%;
     box-sizing: border-box;
     // to make failed images a bit more noticeable on chromium
-    min-width: 2em;
+    min-inline-size: 2em;
     &:last-child {
       margin: 0;
     }

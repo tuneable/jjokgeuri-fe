@@ -213,7 +213,7 @@
 .ExtraButtons {
   /* override of popover internal stuff */
   .popover-trigger-button {
-    width: auto;
+    inline-size: auto;
   }
 
   .popover-trigger {

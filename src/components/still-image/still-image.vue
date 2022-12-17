@@ -37,19 +37,19 @@
 
   canvas {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
+    inset-block-start: 0;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: contain;
     visibility: var(--_still-image-canvas-visibility, visible);
   }
 
   img {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: contain;
 
     &::before {
@@ -64,12 +64,13 @@
       position: absolute;
       line-height: 1;
       font-size: 0.7em;
-      top: 0.5em;
-      left: 0.5em;
+      inset-block-start: 0.5em;
+      inset-inline-start: 0.5em;
       background: rgba(127, 127, 127, 0.5);
       color: #fff;
       display: block;
-      padding: 2px 4px;
+      padding-block: 2px;
+      padding-inline: 4px;
       border-radius: $fallback--tooltipRadius;
       border-radius: var(--tooltipRadius, $fallback--tooltipRadius);
       z-index: 2;

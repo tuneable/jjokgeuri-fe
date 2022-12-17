@@ -63,21 +63,21 @@
   justify-content: flex-end;
 
   &.-expanded {
-    width: 100%;
+    inline-size: 100%;
   }
 
   .search-bar-input,
   .search-button {
-    height: 29px;
+    block-size: 29px;
   }
 
   .search-bar-input {
     flex: 1 0 auto;
-    margin-left: 0.5em;
+    margin-inline-start: 0.5em;
   }
 
   .cancel-search {
-    height: 50px;
+    block-size: 50px;
   }
 
   .cancel-icon {

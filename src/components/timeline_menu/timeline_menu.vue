@@ -39,9 +39,9 @@
 
 .TimelineMenu {
   flex-shrink: 1;
-  margin-right: auto;
-  min-width: 0;
-  width: 24rem;
+  margin-inline-end: auto;
+  min-inline-size: 0;
+  inline-size: 24rem;
 
   .popover-trigger-button {
     vertical-align: bottom;
@@ -50,24 +50,25 @@
   .timeline-menu-popover-wrap {
     overflow: hidden;
     // Match panel heading padding to line up menu with bottom of heading
-    margin-top: 0.6rem;
-    padding: 0 15px 15px 15px;
+    margin-block-start: 0.6rem;
+    padding-block: 0 15px;
+    padding-inline: 15px 15px;
   }
 
   .timeline-menu-popover {
-    width: 24rem;
-    max-width: 100vw;
+    inline-size: 24rem;
+    max-inline-size: 100vi;
     margin: 0;
     font-size: 1rem;
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
+    border-start-end-radius: 0;
+    border-start-start-radius: 0;
     transform: translateY(-100%);
     transition: transform 100ms;
   }
 
   .panel::after {
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
+    border-start-end-radius: 0;
+    border-start-start-radius: 0;
   }
 
   &.open .timeline-menu-popover {
@@ -78,7 +79,7 @@
     margin: 0;
     cursor: pointer;
     user-select: none;
-    width: 100%;
+    inline-size: 100%;
     display: flex;
 
     .timeline-menu-name {
@@ -88,7 +89,7 @@
     }
 
     svg {
-      margin-left: 0.6em;
+      margin-inline-start: 0.6em;
       transition: transform 100ms;
     }
 
@@ -115,16 +116,16 @@
   }
 
   li {
-    border-bottom: 1px solid;
+    border-block-end: 1px solid;
     border-color: $fallback--border;
     border-color: var(--border, $fallback--border);
     padding: 0;
 
     &:last-child a {
-      border-bottom-right-radius: $fallback--panelRadius;
-      border-bottom-right-radius: var(--panelRadius, $fallback--panelRadius);
-      border-bottom-left-radius: $fallback--panelRadius;
-      border-bottom-left-radius: var(--panelRadius, $fallback--panelRadius);
+      border-end-end-radius: $fallback--panelRadius;
+      border-end-end-radius: var(--panelRadius, $fallback--panelRadius);
+      border-end-start-radius: $fallback--panelRadius;
+      border-end-start-radius: var(--panelRadius, $fallback--panelRadius);
     }
 
     &:last-child {
@@ -134,7 +135,8 @@
 
   a {
     display: block;
-    padding: 0.6em 0.65em;
+    padding-block: 0.6em;
+    padding-inline: 0.65em;
 
     &:hover {
       background-color: $fallback--lightBg;
@@ -164,8 +166,8 @@
     }
 
     svg {
-      margin-right: 0.4em;
-      margin-left: -0.2em;
+      margin-inline-end: 0.4em;
+      margin-inline-start: -0.2em;
     }
   }
 }

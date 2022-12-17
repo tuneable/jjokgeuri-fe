@@ -166,11 +166,11 @@
 @import '../../_variables.scss';
 
 .moderation-tools-popover {
-  height: 100%;
+  block-size: 100%;
   z-index: 999;
   .trigger {
     display: flex !important;
-    height: 100%;
+    block-size: 100%;
   }
 }
 

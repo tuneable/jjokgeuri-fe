@@ -148,7 +148,7 @@
             class="status-heading"
           >
             <div class="heading-name-row">
-              <div class="heading-left">
+              <div class="heading-inline-start">
                 <h4
                   v-if="status.user.name_html"
                   class="status-username"
@@ -267,7 +267,7 @@
                   v-if="!isPreview"
                   :status-id="status.parent_visible && status.in_reply_to_status_id"
                   class="reply-to-popover"
-                  style="min-width: 0"
+                  style="min-inline-size: 0"
                   :class="{ '-strikethrough': !status.parent_visible }"
                 >
                   <button

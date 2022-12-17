@@ -205,9 +205,9 @@
 
   .conversation-dive-to-top-level-box {
     padding: var(--status-margin, $status-margin);
-    border-bottom-width: 1px;
-    border-bottom-style: solid;
-    border-bottom-color: var(--border, $fallback--border);
+    border-block-end-width: 1px;
+    border-block-end-style: solid;
+    border-block-end-color: var(--border, $fallback--border);
     border-radius: 0;
     /* Make the button stretch along the whole row */
     display: flex;
@@ -216,8 +216,8 @@
   }
 
   .thread-ancestors {
-    margin-left: var(--status-margin, $status-margin);
-    border-left: 2px solid var(--border, $fallback--border);
+    margin-inline-start: var(--status-margin, $status-margin);
+    border-inline-start: 2px solid var(--border, $fallback--border);
   }
 
   .thread-ancestor.-faded .StatusContent {
@@ -227,10 +227,10 @@
   }
 
   .thread-ancestor-dive-box {
-    padding-left: var(--status-margin, $status-margin);
-    border-bottom-width: 1px;
-    border-bottom-style: solid;
-    border-bottom-color: var(--border, $fallback--border);
+    padding-inline-start: var(--status-margin, $status-margin);
+    border-block-end-width: 1px;
+    border-block-end-style: solid;
+    border-block-end-color: var(--border, $fallback--border);
     border-radius: 0;
     /* Make the button stretch along the whole row */
     &, &-inner {
@@ -244,9 +244,9 @@
   }
 
   .conversation-status {
-    border-bottom-width: 1px;
-    border-bottom-style: solid;
-    border-bottom-color: var(--border, $fallback--border);
+    border-block-end-width: 1px;
+    border-block-end-style: solid;
+    border-block-end-color: var(--border, $fallback--border);
     border-radius: 0;
   }
 
@@ -255,24 +255,30 @@
   .thread-ancestor:last-child .thread-ancestor-dive-box,
   &:last-child .conversation-status,
   &.-expanded .thread-tree .conversation-status {
-    border-bottom: none;
+    border-block-end: none;
   }
 
   .thread-ancestors + .thread-tree > .conversation-status {
-    border-top-width: 1px;
-    border-top-style: solid;
-    border-top-color: var(--border, $fallback--border);
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    border-block-start-color: var(--border, $fallback--border);
   }
 
   /* expanded conversation in timeline */
   &.status-fadein.-expanded .thread-body {
-    border-left-width: 4px;
-    border-left-style: solid;
-    border-left-color: $fallback--cRed;
-    border-left-color: var(--cRed, $fallback--cRed);
-    border-radius: 0 0 $fallback--panelRadius $fallback--panelRadius;
-    border-radius: 0 0 var(--panelRadius, $fallback--panelRadius) var(--panelRadius, $fallback--panelRadius);
-    border-bottom: 1px solid var(--border, $fallback--border);
+    border-inline-start-width: 4px;
+    border-inline-start-style: solid;
+    border-inline-start-color: $fallback--cRed;
+    border-inline-start-color: var(--cRed, $fallback--cRed);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: $fallback--panelRadius;
+    border-end-end-radius: $fallback--panelRadius;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--panelRadius, $fallback--panelRadius);
+    border-end-end-radius: var(--panelRadius, $fallback--panelRadius);
+    border-block-end: 1px solid var(--border, $fallback--border);
   }
 
   &.-expanded.status-fadein {

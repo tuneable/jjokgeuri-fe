@@ -11,7 +11,8 @@
   }
 
   .panel-heading {
-    padding: .5em 0;
+    padding-block: .5em;
+    padding-inline: 0;
     text-align: center;
     box-shadow: none;
     background: transparent;
@@ -23,18 +24,18 @@
 
   .panel-body {
     word-wrap: break-word;
-    border-bottom-right-radius: inherit;
-    border-bottom-left-radius: inherit;
+    border-end-end-radius: inherit;
+    border-end-start-radius: inherit;
     // create new stacking context
     position: relative;
   }
 
   .background-image {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    inset-block-end: 0;
     mask: linear-gradient(to top, white, transparent) bottom no-repeat,
           linear-gradient(to top, white, white);
     // Autoprefixer seem to ignore this one, and also syntax is different
@@ -42,8 +43,8 @@
     mask-composite: exclude;
     background-size: cover;
     mask-size: 100% 60%;
-    border-top-left-radius: calc(var(--panelRadius) - 1px);
-    border-top-right-radius: calc(var(--panelRadius) - 1px);
+    border-start-start-radius: calc(var(--panelRadius) - 1px);
+    border-start-end-radius: calc(var(--panelRadius) - 1px);
     background-color: var(--profileBg);
     z-index: -2;
 
@@ -67,18 +68,18 @@
     img {
       object-fit: contain;
       vertical-align: middle;
-      max-width: 100%;
-      max-height: 400px;
+      max-inline-size: 100%;
+      max-block-size: 400px;
     }
   }
 
   // Modifiers
 
   &-rounded-t {
-    border-top-left-radius: $fallback--panelRadius;
-    border-top-left-radius: var(--panelRadius, $fallback--panelRadius);
-    border-top-right-radius: $fallback--panelRadius;
-    border-top-right-radius: var(--panelRadius, $fallback--panelRadius);
+    border-start-start-radius: $fallback--panelRadius;
+    border-start-start-radius: var(--panelRadius, $fallback--panelRadius);
+    border-start-end-radius: $fallback--panelRadius;
+    border-start-end-radius: var(--panelRadius, $fallback--panelRadius);
   }
 
   &-rounded {
@@ -97,17 +98,19 @@
 .user-info {
   color: $fallback--lightText;
   color: var(--lightText, $fallback--lightText);
-  padding: 0 26px;
+  padding-block: 0;
+  padding-inline: 26px;
 
   .container {
-    min-width: 0;
-    padding: 16px 0 6px;
+    min-inline-size: 0;
+    padding-block: 16px 6px;
+    padding-inline: 0;
     display: flex;
     align-items: flex-start;
-    max-height: 56px;
+    max-block-size: 56px;
 
     > * {
-      min-width: 0;
+      min-inline-size: 0;
     }
 
     .Avatar {
@@ -116,8 +119,8 @@
       --_avatarShadowInset: var(--avatarShadowInset);
 
       flex: 1 0 100%;
-      width: 56px;
-      height: 56px;
+      inline-size: 56px;
+      block-size: 56px;
       object-fit: cover;
     }
   }
@@ -128,10 +131,10 @@
 
     &-overlay {
       position: absolute;
-      left: 0;
-      top: 0;
-      right: 0;
-      bottom: 0;
+      inset-inline-start: 0;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      inset-block-end: 0;
       background-color: rgba(0, 0, 0, 0.3);
       display: flex;
       justify-content: center;
@@ -153,10 +156,12 @@
 
   .external-link-button, .edit-profile-button {
     cursor: pointer;
-    width: 2.5em;
+    inline-size: 2.5em;
     text-align: center;
-    margin: -0.5em 0;
-    padding: 0.5em 0;
+    margin-block: -0.5em;
+    margin-inline: 0;
+    padding-block: 0.5em;
+    padding-inline: 0;
 
     &:not(:hover) .icon {
       color: $fallback--lightText;
@@ -166,8 +171,8 @@
 
   .user-summary {
     display: block;
-    margin-left: 0.6em;
-    text-align: left;
+    margin-inline-start: 0.6em;
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
     flex: 1 1 0;
@@ -188,7 +193,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     flex: 1 1 auto;
-    margin-right: 1em;
+    margin-inline-end: 1em;
     font-size: 1.1em;
   }
 
@@ -198,11 +203,11 @@
     align-items: baseline;
 
     .lock-icon {
-      margin-left: 0.5em;
+      margin-inline-start: 0.5em;
     }
 
     .user-screen-name {
-      min-width: 1px;
+      min-inline-size: 1px;
       flex: 0 1 auto;
       text-overflow: ellipsis;
       overflow: hidden;
@@ -211,9 +216,9 @@
     }
 
     .dailyAvg {
-      min-width: 1px;
+      min-inline-size: 1px;
       flex: 0 0 auto;
-      margin-left: 1em;
+      margin-inline-start: 1em;
       font-size: 0.7em;
       color: $fallback--text;
       color: var(--text, $fallback--text);
@@ -229,7 +234,7 @@
   }
 
   .user-meta {
-    margin-bottom: .15em;
+    margin-block-end: .15em;
     display: flex;
     align-items: baseline;
     line-height: 22px;
@@ -238,30 +243,31 @@
     .following, .requested_by {
       flex: 1 0 auto;
       margin: 0;
-      margin-bottom: .25em;
-      text-align: left;
+      margin-block-end: .25em;
+      text-align: start;
     }
 
     .highlighter {
       flex: 0 1 auto;
       display: flex;
       flex-wrap: wrap;
-      margin-right: -.5em;
+      margin-inline-end: -.5em;
       align-self: start;
 
       .userHighlightCl {
-        padding: 2px 10px;
+        padding-block: 2px;
+        padding-inline: 10px;
         flex: 1 0 auto;
       }
 
       .userHighlightSel {
-        padding-top: 0;
-        padding-bottom: 0;
+        padding-block-start: 0;
+        padding-block-end: 0;
         flex: 1 0 auto;
       }
 
       .userHighlightText {
-        width: 70px;
+        inline-size: 70px;
         flex: 1 0 auto;
       }
 
@@ -269,8 +275,8 @@
       .userHighlightText,
       .userHighlightSel {
         vertical-align: top;
-        margin-right: .5em;
-        margin-bottom: .25em;
+        margin-inline-end: .5em;
+        margin-block-end: .25em;
       }
     }
   }
@@ -278,12 +284,13 @@
     position: relative;
     display: flex;
     flex-flow: row wrap;
-    margin-right: -.75em;
+    margin-inline-end: -.75em;
 
     > * {
-      margin: 0 .75em .6em 0;
+      margin-block: 0 .6em;
+      margin-inline: 0 .75em;
       white-space: nowrap;
-      min-width: 95px;
+      min-inline-size: 95px;
     }
 
     button {
@@ -299,7 +306,8 @@
 .user-counts {
   display: flex;
   line-height:16px;
-  padding: .5em 1.5em 0em 1.5em;
+  padding-block: .5em 0em;
+  padding-inline: 1.5em 1.5em;
   text-align: center;
   justify-content: space-between;
   color: $fallback--lightText;
@@ -309,13 +317,16 @@
 
 .user-count {
   flex: 1 0 auto;
-  padding: .5em 0 .5em 0;
-  margin: 0 .5em;
+  padding-block: .5em .5em;
+  padding-inline: 0 0;
+  margin-block: 0;
+  margin-inline: .5em;
 
   h5 {
     font-size:1em;
     font-weight: bolder;
-    margin: 0 0 0.25em;
+    margin-block: 0 0.25em;
+    margin-inline: 0;
   }
   a {
     text-decoration: none;

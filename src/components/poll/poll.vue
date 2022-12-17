@@ -25,7 +25,7 @@
         </div>
         <div
           class="result-fill"
-          :style="{ 'width': `${percentageForOption(option.votes_count)}%` }"
+          :style="{ 'block-size': `${percentageForOption(option.votes_count)}%` }"
         />
       </div>
       <div
@@ -96,13 +96,15 @@
   .votes {
     display: flex;
     flex-direction: column;
-    margin: 0 0 0.5em;
+    margin-block: 0 0.5em;
+    margin-inline: 0;
   }
   .poll-option {
-    margin: 0.75em 0.5em;
+    margin-block: 0.75em;
+    margin-inline: 0.5em;
   }
   .option-result {
-    height: 100%;
+    block-size: 100%;
     display: flex;
     flex-direction: row;
     position: relative;
@@ -112,16 +114,17 @@
   .option-result-label {
     display: flex;
     align-items: center;
-    padding: 0.1em 0.25em;
+    padding-block: 0.1em;
+    padding-inline: 0.25em;
     z-index: 1;
     word-break: break-word;
   }
   .result-percentage {
-    width: 3.5em;
+    inline-size: 3.5em;
     flex-shrink: 0;
   }
   .result-fill {
-    height: 100%;
+    block-size: 100%;
     position: absolute;
     color: $fallback--text;
     color: var(--pollText, $fallback--text);
@@ -129,16 +132,16 @@
     background-color: var(--poll, $fallback--lightBg);
     border-radius: $fallback--panelRadius;
     border-radius: var(--panelRadius, $fallback--panelRadius);
-    top: 0;
-    left: 0;
-    transition: width 0.5s;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transition: block-size 0.5s;
   }
   .option-vote {
     display: flex;
     align-items: center;
   }
   input {
-    width: 3.5em;
+    inline-size: 3.5em;
   }
   .footer {
     display: flex;
@@ -148,8 +151,9 @@
     cursor: progress;
   }
   .poll-vote-button {
-    padding: 0 0.5em;
-    margin-right: 0.5em;
+    padding-block: 0;
+    padding-inline: 0.5em;
+    margin-inline-end: 0.5em;
   }
 }
 </style>

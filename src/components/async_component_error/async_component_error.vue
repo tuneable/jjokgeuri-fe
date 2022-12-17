@@ -31,12 +31,13 @@ export default {
 <style lang="scss">
 .async-component-error {
   display: flex;
-  height: 100%;
+  block-size: 100%;
   align-items: center;
   justify-content: center;
   .btn {
     margin: .5em;
-    padding: .5em 2em;
+    padding-block: .5em;
+    padding-inline: 2em;
   }
 }
 </style>

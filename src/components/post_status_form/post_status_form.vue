@@ -230,7 +230,7 @@
       />
       <div
         ref="bottom"
-        class="form-block-end"
+        class="form-bottom"
       >
         <div class="form-bottom-left">
           <media-upload
@@ -349,7 +349,7 @@
     margin-block-end: 0.5em;
   }
 
-  .form-block-end {
+  .form-bottom {
     display: flex;
     justify-content: space-between;
     padding: 0.5em;
@@ -366,7 +366,7 @@
     }
   }
 
-  .form-block-end-left {
+  .form-bottom-left {
     display: flex;
     flex: 1;
     padding-inline-end: 7px;

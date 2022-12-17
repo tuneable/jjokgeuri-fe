@@ -133,7 +133,7 @@
     flex: 1 1 0;
   }
 
-  .heading-inline-start {
+  .heading-left {
     display: flex;
     min-inline-size: 0;
     flex-wrap: wrap;
@@ -147,7 +147,7 @@
     }
   }
 
-  .heading-inline-end {
+  .heading-right {
     display: flex;
     flex-shrink: 0;
 

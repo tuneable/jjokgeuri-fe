@@ -21,6 +21,7 @@
         :id="name + '-t'"
         class="textColor unstyled"
         type="text"
+        dir="ltr"
         :value="modelValue || fallback"
         :disabled="!present || disabled"
         @input="$emit('update:modelValue', $event.target.value)"

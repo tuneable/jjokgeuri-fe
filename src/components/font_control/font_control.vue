@@ -43,6 +43,7 @@
       v-model="family"
       class="custom-font"
       type="text"
+      dir="ltr"
     >
   </div>
 </template>

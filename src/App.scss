@@ -844,3 +844,26 @@ option {
 .fade-leave-active {
   opacity: 0;
 }
+
+// Those containers are not affected by
+// external directionality.
+.site-name,
+.status-username,
+.account-name,
+.shortName,
+.userNameFull,
+.userName,
+.serverName,
+.StatusBody > .body,
+.user-card-bio,
+.search-result .hashtag a,
+.panel-body::before,
+.form-control#username:not(:placeholder-shown), .form-control#password,
+.emoji-search > .form-control,
+.form-post-subject, .form-post-subject + .emoji-picker-icon, .main-input,
+.name-changer#username, textarea.bio, .profile-fields input:not(:placeholder-shown),
+.name-changer#username + .emoji-picker-icon, textarea.bio + .emoji-picker-icon,
+input[type=email], input[type=password], input[type=number] {
+  unicode-bidi: isolate;
+  direction: initial;
+}

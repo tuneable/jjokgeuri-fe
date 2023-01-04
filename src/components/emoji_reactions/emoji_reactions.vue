@@ -65,6 +65,7 @@
   box-sizing: border-box;
   .reaction-emoji {
     width: 2.55em !important;
+    image-rendering: pixelated;
     margin-right: 0.25em;
   }
   &:focus {

@@ -100,6 +100,7 @@ const PostStatusForm = {
     'isRedraft'
   ],
   emits: [
+    'contentWarningFieldVisible',
     'posted',
     'resize',
     'mediaplay',
@@ -198,6 +199,7 @@ const PostStatusForm = {
     }
 
     return {
+      showingContentWarning: false,
       dropFiles: [],
       uploadingFiles: false,
       error: null,
@@ -243,6 +245,9 @@ const PostStatusForm = {
     },
     customEmoji () {
       return this.$store.state.instance.customEmoji || []
+    },
+    contentWarningFieldVisible () {
+      return this.$store.state.instance.showingContentWarning
     },
     statusLength () {
       return this.newStatus.status.length
@@ -345,6 +350,12 @@ const PostStatusForm = {
       if (this.preview) this.previewStatus()
     },
     async postStatus (event, newStatus, opts = {}) {
+
+      // If the Content warning Field is not visible, then do not post a content warning
+      if (this.showingContentWarning === false) {
+        this.newStatus.spoilerText = ''
+      }
+
       if (this.posting && !this.optimisticPosting) { return }
       if (this.disableSubmit) { return }
       if (this.emojiInputShown) { return }
@@ -675,7 +686,15 @@ const PostStatusForm = {
       this.$refs['textarea'].focus()
       this.$refs['emoji-input'].triggerShowPicker()
     },
-    clearError () {
+    showContentWarningField() {
+      if (this.showingContentWarning === true) {
+        console.log(this.showingContentWarning)
+        this.$refs['contentWarningField'].focus()
+      }
+      console.log('button clicked')
+      this.showingContentWarning = !this.showingContentWarning
+      },
+      clearError () {
       this.error = null
     },
     changeVis (visibility) {

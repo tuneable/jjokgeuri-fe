@@ -117,14 +117,19 @@
             class="preview-status"
           />
         </div>
+
+        <!-- Content warning -->
         <EmojiInput
-          v-if="!disableSubject && (newStatus.spoilerText || alwaysShowSubject)"
+          ref="contentWarning"
+          v-if="showingContentWarning && (newStatus.spoilerText || alwaysShowSubject)"
           v-model="newStatus.spoilerText"
           enable-emoji-picker
           :suggest="emojiSuggestor"
           class="form-control"
         >
           <input
+            ref="contentWarningField"
+            v-if="showingContentWarning"
             v-model="newStatus.spoilerText"
             type="text"
             :placeholder="$t('post_status.content_warning')"
@@ -133,6 +138,8 @@
             class="form-post-subject"
             @input="onSubjectInput"
           >
+
+          <!-- Post Field -->
         </EmojiInput>
         <i18n-t
           v-if="newStatus.files.length !== 0 && newStatus.nsfw === false && newStatus.spoilerText !== ''"
@@ -186,6 +193,8 @@
           v-if="!disableScopeSelector"
           class="visibility-tray"
         >
+
+          <!-- Scope selector - Allows determining the privacy level of a post -->
           <scope-selector
             v-if="!disableVisibilitySelector"
             :user-default="userDefaultScope"
@@ -260,6 +269,14 @@
             @upload-failed="uploadFailed"
             @all-uploaded="finishedUploadingFiles"
           />
+          <!-- Content Warning Button -->
+          <button
+            class="emoji-icon button-unstyled"
+            :title="$t('Add content warning')"
+            @click="showContentWarningField"
+          >
+            <FAIcon icon="eye" />
+          </button>
           <button
             class="emoji-icon button-unstyled"
             :title="$t('emoji.add_emoji')"

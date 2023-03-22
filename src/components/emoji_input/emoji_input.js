@@ -203,6 +203,9 @@ const EmojiInput = {
       const pickerInput = pickerEl.querySelector('input')
       if (pickerInput) pickerInput.focus()
     },
+    triggerShowContentWarning () {
+      this.triggerShowContentWarning()
+    },
     triggerShowPicker () {
       this.showPicker = true
       this.$nextTick(() => {

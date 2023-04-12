@@ -101,6 +101,55 @@
           </tr>
         </tbody>
       </table>
+      <h3>{{ $t('settings.generate_authentication') }}</h3>
+      <div>
+        <p>{{ $t('settings.client_name') }}</p>
+        <input
+          v-model="generateTokenAppName"
+          type="text"
+        >
+      </div>
+      <div>
+        <p>{{ $t('settings.scopes') }}</p>
+        <div
+          v-for="scope in Object.keys(scopes)"
+          :key="scope"
+        >
+        <Checkbox
+          :model-value="scopes[scope]"
+          @update:modelValue="scopes[scope] = $event"
+        >
+          {{ scope }}
+        </Checkbox>
+        </div>
+      </div>
+      <button
+        class="btn button-default"
+        @click="generateAuthentication"
+      >
+        {{ $t('settings.authenticate') }}
+      </button>
+      <div>
+        <p>{{ $t('settings.input_token') }}</p>
+        <input
+          v-model="inputToken"
+          type="text"
+        >
+      </div>
+      <button
+        class="btn button-default"
+        @click="generateToken"
+      >
+        {{ $t('settings.generate_token') }}
+      </button>
+      <div>
+        <p>{{ $t('settings.access_token') }}</p>
+        <input
+          v-model="accessToken"
+          type="text"
+          readonly
+        >
+      </div>
     </div>
     <mfa />
 

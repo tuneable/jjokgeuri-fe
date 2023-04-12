@@ -2,6 +2,7 @@ import ProgressButton from 'src/components/progress_button/progress_button.vue'
 import Checkbox from 'src/components/checkbox/checkbox.vue'
 import Mfa from './mfa.vue'
 import localeService from 'src/services/locale/locale.service.js'
+import oauth from 'src/services/new_api/oauth.js'
 
 const SecurityTab = {
   data () {
@@ -24,7 +25,15 @@ const SecurityTab = {
       listAliasesError: false,
       addAliasTarget: '',
       addedAlias: false,
-      addAliasError: false
+      addAliasError: false,
+      scopes: {
+        read: true,
+        write: false,
+        follow: false
+      },
+      clientId: '',
+      clientSecret: '',
+      accessToken: '',
     }
   },
   created () {
@@ -148,6 +157,49 @@ const SecurityTab = {
     logout () {
       this.$store.dispatch('logout')
       this.$router.replace('/')
+    },
+    generateAuthentication () {
+      const url = `${this.$store.state.instance.server}/api/v1/apps`
+      const form = new window.FormData()
+
+      form.append('client_name', this.generateTokenAppName)
+      form.append('redirect_uris', 'urn:ietf:wg:oauth:2.0:oob')
+      form.append('scopes', Object.keys(this.scopes)
+        .filter((key) => this.scopes[key] === true)
+        .join(' ')
+      )
+      
+      return window.fetch(url, {
+        method: 'POST',
+        body: form
+      })
+      .then((data) => data.json())
+      .then((app) => ({ clientId: app.client_id, clientSecret: app.client_secret }))
+      .then((app) => this.$store.commit('setClientData', app) || app)
+      .then((app) => {
+        const authUrl = `${this.$store.state.instance.server}/oauth/authorize?client_id=${app.clientId}&response_type=code&redirect_uri=urn:ietf:wg:oauth:2.0:oob&scope=${encodeURIComponent(
+          form.get('scopes')
+        )}`;
+        window.open(authUrl, '_blank', 'width=500,height=800');
+
+        this.clientId = app.clientId
+        this.clientSecret = app.clientSecret
+      });
+    },
+    generateToken () {
+      if (!this.clientId || !this.clientSecret) {
+        return
+      }
+      
+      oauth.getToken({
+        clientId: this.clientId,
+        clientSecret: this.clientSecret,
+        instance: this.$store.state.instance.server,
+        code: this.inputToken
+      }).then((tokenData) => {
+        this.$store.dispatch('fetchTokens')
+        this.accessToken = tokenData.access_token
+      })
     },
     revokeToken (id) {
       if (window.confirm(`${this.$i18n.t('settings.revoke_token')}?`)) {

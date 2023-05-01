@@ -29,7 +29,9 @@ const messages = {
   ru: require('../lib/notification-i18n-loader.js!./ru.json'),
   sk: require('../lib/notification-i18n-loader.js!./sk.json'),
   te: require('../lib/notification-i18n-loader.js!./te.json'),
+  uk: require('../lib/notification-i18n-loader.js!./uk.json'),
   zh: require('../lib/notification-i18n-loader.js!./zh.json'),
+  zh_Hant: require('../lib/notification-i18n-loader.js!./zh_Hant.json'),
   en: require('../lib/notification-i18n-loader.js!./en.json')
 }
 

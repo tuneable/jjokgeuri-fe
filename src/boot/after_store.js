@@ -52,17 +52,23 @@ const preloadFetch = async (request) => {
 }
 
 const resolveLanguage = (instanceLanguages) => {
-  // First language in navigator.languages that is listed as an instance language
-  // falls back to first instance language
+  // If the user knows multiple non-English languages, prefer the one
+  // the staff knows. If no overlap, prefer what the user knows.
+  // But if English is the user's primary language, not just added implicitly
+  // by the browser, then skip the non-English check.
   const navigatorLanguages = navigator.languages.map((x) => x.split('-')[0])
+  const instanceNativeLanguages =
+    navigatorLanguages.indexOf('en') === 0
+      ? instanceLanguages
+      : instanceLanguages.filter((x) => x !== 'en')
 
   for (const navLanguage of navigatorLanguages) {
-    if (instanceLanguages.includes(navLanguage)) {
+    if (instanceNativeLanguages.includes(navLanguage)) {
       return navLanguage
     }
   }
 
-  return instanceLanguages[0]
+  return navigatorLanguages[0] || 'en'
 }
 
 const getInstanceConfig = async ({ store }) => {

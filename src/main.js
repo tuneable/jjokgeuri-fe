@@ -33,16 +33,11 @@ import messages from './i18n/messages.js'
 
 import afterStoreSetup from './boot/after_store.js'
 
-const currentLocale = (window.navigator.language || 'en').split('-')[0]
-
 const i18n = createI18n({
-  // By default, use the browser locale, we will update it if neccessary
-  locale: 'en',
+  locale: 'en', // Initialized to en, configured to custom in afterStoreSetup.
   fallbackLocale: 'en',
   messages: messages.default
 })
-
-messages.setLanguage(i18n, currentLocale)
 
 const persistedStateOptions = {
   paths: [

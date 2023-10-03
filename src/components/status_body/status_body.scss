@@ -62,7 +62,7 @@
 
   .text {
     & > * {
-      white-space: pre-wrap;
+      white-space: normal;
     }
     &.-single-line {
       white-space: nowrap;

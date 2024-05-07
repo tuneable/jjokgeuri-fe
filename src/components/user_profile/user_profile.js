@@ -97,6 +97,9 @@ const UserProfile = {
     followersTabVisible () {
       return this.isUs || !this.user.hide_followers
     },
+    favoritesTabVisible () {
+      return this.isUs || !this.user.hide_favorites
+    },
     currentUser () {
       return this.$store.state.users.currentUser
     },
@@ -114,14 +117,14 @@ const UserProfile = {
         replies: 'replies',
         media: 'media'
       }
-      // only we can see our own favourites
-      if (this.isUs) timelineTabMap['favorites'] = 'favorites'
+
+      if (this.favoritesTabVisible) timelineTabMap['favorites'] = 'favorites'
 
       const timeline = timelineTabMap[nextTab]
 
       if (timeline) {
         this.stopFetching()
-        this.$store.dispatch('startFetchingTimeline', { timeline: timeline, userId: this.userId })
+        this.$store.dispatch('startFetchingTimeline', { timeline: timeline, userId: nextTab == 'favorites' && this.isUs ? null : this.userId })
       }
     },
     load (userNameOrId) {

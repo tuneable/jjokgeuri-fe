@@ -183,7 +183,7 @@ const EmojiInput = {
       // Async: cancel if textAtCaret has changed during wait
       if (this.textAtCaret !== newWord) return
       if (matchedSuggestions.length <= 0) return
-      this.suggestions = take(matchedSuggestions, 5)
+      this.suggestions = take(matchedSuggestions, 25)
         .map(({ imageUrl, ...rest }) => ({
           ...rest,
           img: imageUrl || ''
@@ -293,6 +293,12 @@ const EmojiInput = {
         e.preventDefault()
       }
     },
+    scrollCompletions () {
+      const panelBody = this.$refs['panel-body']
+      const highlighted = panelBody.children[this.highlighted]
+      const scroloff = (panelBody.offsetHeight - highlighted.offsetHeight) / 2
+      panelBody.scroll(0, highlighted.offsetTop - scroloff)
+    },
     cycleBackward (e) {
       const len = this.suggestions.length || 0
       if (len > 1) {
@@ -300,6 +306,7 @@ const EmojiInput = {
         if (this.highlighted < 0) {
           this.highlighted = this.suggestions.length - 1
         }
+        this.scrollCompletions()
         e.preventDefault()
       } else {
         this.highlighted = 0
@@ -312,6 +319,7 @@ const EmojiInput = {
         if (this.highlighted >= len) {
           this.highlighted = 0
         }
+        this.scrollCompletions()
         e.preventDefault()
       } else {
         this.highlighted = 0

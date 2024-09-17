@@ -102,6 +102,11 @@
   }
 
   .autocomplete {
+    $item-height-internal: 32px;
+    $item-padding-vertical: 0.2em;
+    $item-separator: 1px;
+    $item-height-real: calc($item-height-internal + $item-padding-vertical * 2 + $item-separator);
+
     &-panel {
       position: absolute;
       z-index: 20;
@@ -128,28 +133,33 @@
         --postLink: var(--popoverPostLink, $fallback--link);
         --postFaintLink: var(--popoverPostFaintLink, $fallback--link);
         --icon: var(--popoverIcon, $fallback--icon);
+
+        overflow-y: scroll;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        max-height: calc($item-height-real * 5);
       }
     }
 
     &-item {
       display: flex;
       cursor: pointer;
-      padding: 0.2em 0.4em;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.4);
-      height: 32px;
+      padding: $item-padding-vertical 0.4em;
+      border-bottom: $item-separator solid rgba(0, 0, 0, 0.4);
+      height: $item-height-internal;
 
       .image {
-        width: 32px;
-        height: 32px;
-        line-height: 32px;
+        width: $item-height-internal;
+        height: $item-height-internal;
+        line-height: $item-height-internal;
         text-align: center;
-        font-size: 32px;
+        font-size: $item-height-internal;
 
         margin-right: 4px;
 
         img {
-          width: 32px;
-          height: 32px;
+          width: $item-height-internal;
+          height: $item-height-internal;
           object-fit: contain;
         }
       }

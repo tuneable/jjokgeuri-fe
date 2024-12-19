@@ -1,14 +1,17 @@
-import { filter, trim, debounce } from 'lodash'
+import { debounce } from 'lodash'
 import BooleanSetting from '../helpers/boolean_setting.vue'
 import ChoiceSetting from '../helpers/choice_setting.vue'
 import IntegerSetting from '../helpers/integer_setting.vue'
 
 import SharedComputedObject from '../helpers/shared_computed_object.js'
 
+const regexStart = '~r/'
+const regexEnd = '/'
+
 const FilteringTab = {
   data () {
     return {
-      muteWordsStringLocal: this.$store.getters.mergedConfig.muteWords.join('\n'),
+      muteWordsStringLocal: this.$store.getters.mergedConfig.muteWords.raw,
       replyVisibilityOptions: ['all', 'following', 'self'].map(mode => ({
         key: mode,
         value: mode,
@@ -31,7 +34,19 @@ const FilteringTab = {
         this.muteWordsStringLocal = value
         this.$store.dispatch('setOption', {
           name: 'muteWords',
-          value: filter(value.split('\n'), (word) => trim(word).length > 0)
+          value: {
+            raw: value,
+            value: value.split('\n')
+            .filter((word) => word.trim().length > 0)
+            .map((word) => {
+              if (!(word.startsWith(regexStart) && word.endsWith(regexEnd))) {
+                return word
+              }
+
+              const regex = new RegExp(word.slice(regexStart.length, -regexEnd.length), 'i')
+              return regex
+            })
+          }
         })
       }, 500)
     }

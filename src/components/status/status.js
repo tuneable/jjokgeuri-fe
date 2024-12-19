@@ -170,7 +170,7 @@ const Status = {
   computed: {
     ...controlledOrUncontrolledGetters(['replying', 'quoting', 'mediaPlaying']),
     muteWords () {
-      return this.mergedConfig.muteWords
+      return this.mergedConfig.muteWords.value
     },
     showReasonMutedThread () {
       return (

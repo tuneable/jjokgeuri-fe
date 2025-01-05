@@ -407,7 +407,8 @@
             "private": "此帖文仅对你的关注者可见",
             "public": "此帖文对所有人可见",
             "unlisted": "此帖文在公共时间线和所有已知网络上均不可见"
-        }
+        },
+        "toggle_content_warning": "切换内容警告"
     },
     "registration": {
         "awaiting_email_confirmation": "你的账号已被注册，一封电子邮件已发到你的地址。请检查电子邮件以完成注册。",
@@ -679,6 +680,7 @@
         "pad_emoji": "从表情符号选择器插入表情符号时，在表情两侧插入空格",
         "panelRadius": "面板",
         "pause_on_unfocused": "在离开页面时暂停时间线推送",
+        "permit_followback_description": "自动批准已关注用户的关注请求",
         "play_videos_in_modal": "在弹出框内播放视频",
         "post_look_feel": "文章的样子跟感受",
         "post_status_content_type": "默认发布的内容类型",
@@ -747,6 +749,7 @@
         "show_admin_badge": "在我的个人资料中显示“管理员”徽章",
         "show_moderator_badge": "在我的个人资料中显示“监察员”徽章",
         "show_nav_shortcuts": "在顶部面板中显示额外的导航快捷键",
+        "show_page_backgrounds": "显示特定页面的背景，例如用户个人资料页",
         "show_panel_nav_shortcuts": "在面板顶部显示时间线导航快捷键",
         "show_scrollbars": "显示侧栏的滚动条",
         "show_wider_shortcuts": "在顶部面板快捷键之间显示更宽的间隙",

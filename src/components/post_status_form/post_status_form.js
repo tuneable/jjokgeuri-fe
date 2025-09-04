@@ -154,14 +154,14 @@ const PostStatusForm = {
       statusText = buildMentionsString({ user: this.repliedUser, attentions: this.attentions }, currentUser)
     }
 
-    const { postContentType: contentType, postLanguage: defaultPostLanguage, sensitiveByDefault, sensitiveIfSubject, interfaceLanguage, alwaysShowSubjectInput } = this.$store.getters.mergedConfig
+    const { postContentType: contentType, postLanguage: defaultPostLanguage, sensitiveDefault, interfaceLanguage, alwaysShowSubjectInput } = this.$store.getters.mergedConfig
     const postLanguage = defaultPostLanguage || interfaceToISOLanguage(interfaceLanguage)
 
     let statusParams = {
       spoilerText: this.subject || '',
       status: statusText,
-      sensitiveByDefault,
-      nsfw: !!sensitiveByDefault,
+      sensitiveDefault,
+      nsfw: sensitiveDefault === 'always',
       files: [],
       poll: {},
       mediaDescriptions: {},
@@ -175,8 +175,8 @@ const PostStatusForm = {
       statusParams = {
         spoilerText: this.subject || '',
         status: this.statusText || '',
-        sensitiveIfSubject,
-        nsfw: this.statusIsSensitive || (sensitiveIfSubject && this.subject) || !!sensitiveByDefault,
+        sensitiveDefault,
+        nsfw: this.statusIsSensitive || (sensitiveDefault === 'if_subject' && this.subject) || sensitiveDefault === 'always',
         files: this.statusFiles || [],
         poll: this.statusPoll || {},
         mediaDescriptions: this.statusMediaDescriptions || {},
@@ -200,7 +200,7 @@ const PostStatusForm = {
         statusParams = {
           spoilerText: draft.data.spoilerText,
           status: draft.data.status,
-          sensitiveIfSubject,
+          sensitiveDefault,
           nsfw: draft.data.nsfw,
           files: draft.data.files,
           poll: draft.data.poll,
@@ -513,7 +513,7 @@ const PostStatusForm = {
     addMediaFile (fileInfo) {
       this.newStatus.files.push(fileInfo)
 
-      if (this.$store.getters.mergedConfig.sensitiveIfSubject && this.newStatus.spoilerText !== '') {
+      if (this.$store.getters.mergedConfig.sensitiveDefault === 'always' || this.$store.getters.mergedConfig.sensitiveDefault === 'if_subject' && this.newStatus.spoilerText !== '') {
         this.newStatus.nsfw = true
       }
       this.$emit('resize', { delayed: true })
@@ -593,7 +593,7 @@ const PostStatusForm = {
       })
     },
     onSubjectInput (e) {
-      if (this.$store.getters.mergedConfig.sensitiveIfSubject) {
+      if (this.$store.getters.mergedConfig.sensitiveDefault !== 'never') {
         this.newStatus.nsfw = true
       }
     },

@@ -55,6 +55,11 @@ const GeneralTab = {
         value: tab,
         label: this.$t(`user_card.${tab}`)
       })),
+      sensitiveDefaultOptions: ['always', 'if_subject', 'never'].map(mode => ({
+        key: mode,
+        value: mode,
+        label: this.$t(`settings.sensitive_default_${mode}`)
+      })),
       profilesExpanded: false,
       newProfileName: '',
       loopSilentAvailable:

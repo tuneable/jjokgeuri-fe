@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - Implemented remote interaction with statuses
 
+### Changed
+- Merged options to mark posts as sensitive by default and mark posts if they contain a content warning into a three-way option: always, only if they contain a content warning, or only when manually set.
+
+### Fixed
+- Posts not being marked as sensitive by default when the option is selected. This now occurs when selecting the "always" option for marking psts as sensitive by default.
 
 ## 2022.09 - 2022-09-10
 ### Added

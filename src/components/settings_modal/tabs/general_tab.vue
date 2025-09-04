@@ -572,14 +572,13 @@
           </label>
         </li>
         <li>
-          <BooleanSetting path="sensitiveByDefault">
-            {{ $t('settings.sensitive_by_default') }}
-          </BooleanSetting>
-        </li>
-        <li>
-          <BooleanSetting path="sensitiveIfSubject">
-            {{ $t('settings.sensitive_if_subject') }}
-          </BooleanSetting>
+          <ChoiceSetting
+            id="sensitiveDefault"
+            path="sensitiveDefault"
+            :options="sensitiveDefaultOptions"
+          >
+            {{ $t('settings.sensitive_default') }}
+          </ChoiceSetting>
         </li>
         <li>
           <BooleanSetting

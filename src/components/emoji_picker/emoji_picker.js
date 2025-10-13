@@ -1,6 +1,7 @@
 import { defineAsyncComponent } from 'vue'
 import Checkbox from '../checkbox/checkbox.vue'
 import EmojiGrid from '../emoji_grid/emoji_grid.vue'
+import StillImage from '../still-image/still-image.vue'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import {
   faBoxOpen,
@@ -26,12 +27,17 @@ const EmojiPicker = {
       required: false,
       type: Boolean,
       default: false
+    },
+    visible: {
+      required: false,
+      type: Boolean,
+      default: true
     }
   },
   data () {
     return {
       keyword: '',
-      activeGroup: 'standard',
+      activeGroup: this.getDefaultGroup(),
       showingStickers: false,
       keepOpen: false
     }
@@ -39,7 +45,8 @@ const EmojiPicker = {
   components: {
     StickerPicker: defineAsyncComponent(() => import('../sticker_picker/sticker_picker.vue')),
     Checkbox,
-    EmojiGrid
+    EmojiGrid,
+    StillImage
   },
   methods: {
     debouncedSearch: debounce(function (e) {
@@ -82,6 +89,11 @@ const EmojiPicker = {
       return list.filter(emoji => {
         return (regex.test(emoji.displayText) || (!emoji.imageUrl && emoji.replacement === this.keyword))
       })
+    },
+    getDefaultGroup () {
+      if (!this.visible) return null
+      const recentEmojis = this.$store.getters.recentEmojis
+      return recentEmojis.length === 0 ? 'standard' : 'recent'
     }
   },
   computed: {
@@ -147,6 +159,13 @@ const EmojiPicker = {
     },
     stickerPickerEnabled () {
       return (this.$store.state.instance.stickers || []).length !== 0 && this.enableStickerPicker
+    }
+  },
+  watch: {
+    visible (val, oldVal) {
+      if (val && this.activeGroup === null) {
+        this.activeGroup = this.getDefaultGroup()
+      }
     }
   }
 }

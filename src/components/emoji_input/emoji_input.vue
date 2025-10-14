@@ -20,6 +20,7 @@
         ref="picker"
         show-keep-open
         :class="{ hide: !showPicker }"
+        :visible="showPicker"
         :enable-sticker-picker="enableStickerPicker"
         class="emoji-picker-panel"
         @emoji="insert"
@@ -43,11 +44,15 @@
           :class="{ highlighted: index === highlighted }"
           @click.stop.prevent="onClick($event, suggestion)"
         >
-          <span v-if="!suggestion.mfm" class="image">
-            <img
+          <span
+            v-if="!suggestion.mfm"
+            class="image"
+          >
+            <StillImage
               v-if="suggestion.img"
               :src="suggestion.img"
-            >
+              noStopGifs="true"
+            />
             <span v-else>{{ suggestion.replacement }}</span>
           </span>
           <div class="label">

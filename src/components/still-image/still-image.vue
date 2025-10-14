@@ -2,13 +2,14 @@
   <div
     ref="still-image"
     class="still-image"
-    :class="{ animated: animated }"
+    :class="{ animated: animated, pixelart: isPixelArt }"
     :style="style"
   >
     <div
       v-if="animated && imageTypeLabel"
-      class="image-type-label">
-        {{ imageTypeLabel }}
+      class="image-type-label"
+    >
+      {{ imageTypeLabel }}
     </div>
     <canvas
       v-if="animated"
@@ -93,6 +94,9 @@
     &:hover img {
       visibility: visible;
     }
+  }
+  &.pixelart {
+    image-rendering: pixelated;
   }
 }
 </style>

@@ -44,7 +44,6 @@
           <template
             v-if="profilesExpanded"
           >
-
             <div
               v-for="profile in settingsProfiles"
               :key="profile.id"
@@ -73,15 +72,24 @@
                 </button>
               </template>
             </div>
-            <button class="btn button-default" @click="refreshProfiles()">
+            <button
+              class="btn button-default"
+              @click="refreshProfiles()"
+            >
               {{ $t('settings.settings_profiles_refresh') }}
-              <FAIcon icon="sync" @click="refreshProfiles()" />
+              <FAIcon
+                icon="sync"
+                @click="refreshProfiles()"
+              />
             </button>
             <h3>{{ $t('settings.settings_profile_creation') }}</h3>
             <label for="settings-profile-new-name">
               {{ $t('settings.settings_profile_creation_new_name_label') }}
             </label>
-            <input v-model="newProfileName" id="settings-profile-new-name">
+            <input
+              id="settings-profile-new-name"
+              v-model="newProfileName"
+            >
             <button
               class="btn button-default"
               @click="createSettingsProfile"
@@ -149,6 +157,16 @@
         <li>
           <BooleanSetting path="displayPageBackgrounds">
             {{ $t('settings.show_page_backgrounds') }}
+          </BooleanSetting>
+        </li>
+        <li>
+          <BooleanSetting path="centerAlignBio">
+            {{ $t('settings.center_align_bio') }}
+          </BooleanSetting>
+        </li>
+        <li>
+          <BooleanSetting path="compactUserInfo">
+            {{ $t('settings.compact_user_info') }}
           </BooleanSetting>
         </li>
         <li>
@@ -259,6 +277,11 @@
         <li>
           <BooleanSetting path="sidebarRight">
             {{ $t('settings.right_sidebar') }}
+          </BooleanSetting>
+        </li>
+        <li>
+          <BooleanSetting path="widenTimeline">
+            {{ $t('settings.widen_timeline') }}
           </BooleanSetting>
         </li>
         <li>
@@ -583,6 +606,15 @@
             :options="postContentOptions"
           >
             {{ $t('settings.post_status_content_type') }}
+          </ChoiceSetting>
+        </li>
+        <li>
+          <ChoiceSetting
+            id="postLanguage"
+            path="postLanguage"
+            :options="postLanguageOptions"
+          >
+            {{ $t('settings.post_language') }}
           </ChoiceSetting>
         </li>
         <li>

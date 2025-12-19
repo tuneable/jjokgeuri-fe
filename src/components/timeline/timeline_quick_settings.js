@@ -39,6 +39,14 @@ const TimelineQuickSettings = {
       get () { return this.mergedConfig.replyVisibility === 'all' },
       set () { this.setReplyVisibility('all') }
     },
+    hideReblogs: {
+      get () { return this.mergedConfig.hideReblogs },
+      set () {
+        const value = !this.hideReblogs
+        this.$store.dispatch('setOption', { name: 'hideReblogs', value })
+        this.$store.dispatch('queueFlushAll')
+      }
+    },
     hideMedia: {
       get () { return this.mergedConfig.hideAttachments || this.mergedConfig.hideAttachmentsInConv },
       set () {

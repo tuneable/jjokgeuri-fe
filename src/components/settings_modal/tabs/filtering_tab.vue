@@ -63,6 +63,11 @@
             {{ $t('settings.hide_bot_indication') }}
           </BooleanSetting>
         </li>
+        <li>
+          <BooleanSetting path="hideReblogs">
+            {{ $t('settings.hide_reblogs') }}
+          </BooleanSetting>
+        </li>
         <ChoiceSetting
           v-if="user"
           id="replyVisibility"

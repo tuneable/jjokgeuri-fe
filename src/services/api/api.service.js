@@ -698,6 +698,7 @@ const fetchTimeline = ({
   listId = false,
   tag = false,
   withMuted = false,
+  withReblogs = true,
   replyVisibility = 'all'
 }) => {
   const timelineUrls = {
@@ -748,6 +749,9 @@ const fetchTimeline = ({
   }
   if (timeline !== 'favorites' && timeline !== 'bookmarks') {
     params.push(['with_muted', withMuted])
+  }
+  if (!withReblogs) {
+    params.push(['exclude_reblogs', 1])
   }
   if (replyVisibility !== 'all') {
     params.push(['reply_visibility', replyVisibility])

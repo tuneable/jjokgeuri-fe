@@ -41,6 +41,15 @@
         </div>
         <button
           class="button-default dropdown-item"
+          @click="hideReblogs = !hideReblogs"
+        >
+          <span
+            class="menu-checkbox"
+            :class="{ 'menu-checkbox-checked': hideReblogs }"
+          />{{ $t('settings.hide_reblogs_short') }}
+        </button>
+        <button
+          class="button-default dropdown-item"
           @click="muteBotStatuses = !muteBotStatuses"
         >
           <span

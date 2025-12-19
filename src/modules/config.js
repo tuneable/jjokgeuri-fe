@@ -35,6 +35,7 @@ export const defaultState = {
   hideMutedThreads: undefined, // instance default
   hideThreadsWithBlockedUsers: undefined, // instance default
   hideWordFilteredPosts: undefined, // instance default
+  hideReblogs: false,
   muteBotStatuses: undefined, // instance default
   collapseMessageWithSubject: true, // instance default
   padEmoji: true,

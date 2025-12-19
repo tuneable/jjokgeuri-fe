@@ -4,7 +4,7 @@ import { map } from "lodash";
 
 const retryTimeout = (multiplier) => 1000 * multiplier;
 
-const isVisible = (store, message, visibility) => {
+const isVisible = (store, message, visibility, hideReblogs) => {
   if (visibility == "all") {
     return true;
   }
@@ -19,6 +19,11 @@ const isVisible = (store, message, visibility) => {
 
   if (visibility == "self") {
     return message.in_reply_to_user_id === store.rootState.users.currentUser.id;
+  }
+
+  if (hideReblogs) {
+    // TODO
+    debugger;
   }
 
   return false;
@@ -114,6 +119,7 @@ const api = {
             "message",
             ({ detail: message }) => {
               const replyVisibility = rootState.config.replyVisibility;
+              const hideReblogs = rootState.config.hideReblogs;
               if (!message) return; // pings
               if (message.event === "notification") {
                 dispatch("addNewNotifications", {
@@ -122,7 +128,7 @@ const api = {
                 });
               } else if (
                 message.event === "update" &&
-                isVisible(store, message.status, replyVisibility)
+                isVisible(store, message.status, replyVisibility, hideReblogs)
               ) {
                 dispatch("addNewStatuses", {
                   statuses: [message.status],
@@ -132,7 +138,7 @@ const api = {
                 });
               } else if (
                 message.event === "status.update" &&
-                isVisible(store, message.status, replyVisibility)
+                isVisible(store, message.status, replyVisibility, hideReblogs)
               ) {
                 dispatch("addNewStatuses", {
                   statuses: [message.status],

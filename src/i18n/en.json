@@ -581,6 +581,8 @@
         "hide_muted_posts": "Hide posts of muted users",
         "hide_muted_threads": "Hide muted threads",
         "hide_post_stats": "Hide post statistics (e.g. the number of favorites)",
+        "hide_reblogs": "Hide repeats in Home timeline",
+        "hide_reblogs_short": "Hide repeats",
         "hide_shoutbox": "Hide instance shoutbox",
         "hide_site_favicon": "Hide instance favicon in top panel",
         "hide_site_name": "Hide instance name in top panel",

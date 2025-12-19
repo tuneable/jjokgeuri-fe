@@ -32,7 +32,7 @@ const fetchAndUpdate = ({
   const rootState = store.rootState || store.state
   const { getters } = store
   const timelineData = rootState.statuses.timelines[camelCase(timeline)]
-  const { hideMutedPosts, replyVisibility } = getters.mergedConfig
+  const { hideMutedPosts, replyVisibility, hideReblogs } = getters.mergedConfig
   const loggedIn = !!rootState.users.currentUser
 
   if (older) {
@@ -50,6 +50,7 @@ const fetchAndUpdate = ({
   args['tag'] = tag
   args['withMuted'] = !hideMutedPosts
   if (loggedIn && ['friends', 'public', 'publicAndExternal', 'bubble'].includes(timeline)) {
+    args['withReblogs'] = !hideReblogs
     args['replyVisibility'] = replyVisibility
   }
 
@@ -61,9 +62,13 @@ const fetchAndUpdate = ({
         throw new Error(`${response.status} ${response.statusText}`)
       }
 
-      const { data: statuses, pagination } = response
+      let { data: statuses, pagination } = response
       if (!older && statuses.length >= 20 && !timelineData.loading && numStatusesBeforeFetch > 0) {
         store.dispatch('queueFlush', { timeline: timeline, id: timelineData.maxId })
+      }
+      // HACK missing backend support
+      if (hideReblogs) {
+        statuses = statuses.filter(status => status.type !== 'retweet')
       }
       update({ store, statuses, timeline, showImmediately, userId, listId, pagination })
       return { statuses, pagination }

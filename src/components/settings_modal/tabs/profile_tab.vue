@@ -135,7 +135,7 @@
       </p>
       <div class="current-avatar-container">
         <img
-          :src="user.profile_image_url_original"
+          :src="user.profile_image_url"
           class="current-avatar"
         >
         <button

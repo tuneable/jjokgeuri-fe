@@ -123,10 +123,10 @@ export const suggestUsers = ({ dispatch, state }) => {
 
       return diff + nameAlphabetically + screenNameAlphabetically
        
-    }).map(({ screen_name, screen_name_ui, name, profile_image_url_original }) => ({
+    }).map(({ screen_name, screen_name_ui, name, profile_image_url }) => ({
       displayText: screen_name_ui,
       detailText: name,
-      imageUrl: profile_image_url_original,
+      imageUrl: profile_image_url,
       replacement: '@' + screen_name + ' '
     }))
      

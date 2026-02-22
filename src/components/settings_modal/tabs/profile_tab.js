@@ -116,7 +116,7 @@ const ProfileTab = {
       return !(this.$store.state.users.currentUser.background_image)
     },
     avatarImgSrc () {
-      const src = this.$store.state.users.currentUser.profile_image_url_original
+      const src = this.$store.state.users.currentUser.profile_image_url
       return (!src) ? this.defaultAvatar : src
     },
     bannerImgSrc () {

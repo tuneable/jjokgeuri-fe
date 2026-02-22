@@ -1,7 +1,8 @@
 <template>
   <video
     class="video"
-    preload="metadata"
+    preload="none"
+    :poster="attachment.large_thumb_url"
     :src="attachment.url"
     :loop="loopVideo"
     :controls="controls"

@@ -57,10 +57,24 @@ const actions = {
     commit('setList', { id, title })
   },
   setListAccounts ({ rootState, commit }, { id, accountIds }) {
-    const saved = rootState.lists.allListsObject[id].accountIds
+    let saved = rootState.lists.allListsObject[id].accountIds
+    if (!saved) {
+      if (!rootState.lists.allListsObject[id]) {
+        rootState.lists.allListsObject[id] = {}
+      }
+      rootState.lists.allListsObject[id].accountIds = accountIds
+      saved = accountIds
+    }
+
     const added = accountIds.filter(id => !saved.includes(id))
     const removed = saved.filter(id => !accountIds.includes(id))
     commit('setListAccounts', { id, accountIds })
+
+    if (saved.length != 0 && added.length == 0 && removed.length == 0) {
+      // new list. feed the new
+      rootState.api.backendInteractor.addAccountsToList({ id, accountIds: saved })
+    }
+  
     if (added.length > 0) {
       rootState.api.backendInteractor.addAccountsToList({ id, accountIds: added })
     }

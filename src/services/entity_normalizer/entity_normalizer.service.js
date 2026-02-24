@@ -80,12 +80,10 @@ export const parseUser = (data) => {
       }
     })
 
-    // Utilize avatar_static for gif avatars?
-    output.profile_image_url = data.avatar
+    output.profile_image_url = data.akkoma?.media?.avatar_preview || data.avatar
     output.profile_image_url_original = data.avatar
 
-    // Same, utilize header_static?
-    output.cover_photo = data.header
+    output.cover_photo = data.akkoma?.media?.header_preview || data.header
 
     output.friends_count = data.following_count
 

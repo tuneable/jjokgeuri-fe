@@ -1,7 +1,7 @@
 <template>
   <video
     class="video"
-    preload="none"
+    :preload="preloadToggle"
     :poster="attachment.large_thumb_url"
     :src="attachment.url"
     :loop="loopVideo"

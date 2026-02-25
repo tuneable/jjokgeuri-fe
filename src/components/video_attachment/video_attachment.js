@@ -14,6 +14,13 @@ const VideoAttachment = {
         return !this.hasAudio
       }
       return this.$store.getters.mergedConfig.loopVideo
+    },
+    preloadToggle () {
+      if (this.attachment.url == this.attachment.large_thumb_url) { // no mediaproxy preview enabled.
+        return "metadata"
+      } else {
+        return "none"
+      }
     }
   },
   methods: {

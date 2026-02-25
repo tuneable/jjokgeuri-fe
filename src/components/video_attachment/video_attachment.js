@@ -21,6 +21,13 @@ const VideoAttachment = {
       } else {
         return "none"
       }
+    },
+    thumbnailUrl () {
+      if (this.attachment.url != this.attachment.large_thumb_url) {
+        return this.attachment.large_thumb_url
+      } else {
+        return "" // disable poster
+      }
     }
   },
   methods: {

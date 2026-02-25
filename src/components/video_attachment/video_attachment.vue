@@ -2,7 +2,7 @@
   <video
     class="video"
     :preload="preloadToggle"
-    :poster="attachment.large_thumb_url"
+    :poster="thumbnailUrl"
     :src="attachment.url"
     :loop="loopVideo"
     :controls="controls"

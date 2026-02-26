@@ -1,7 +1,7 @@
 import escape from 'escape-html'
 import parseLinkHeader from 'parse-link-header'
 import { isStatusNotification } from '../notification_utils/notification_utils.js'
-import { fileType } from '../file_type/file_type.service.js'
+import fileTypeService from '../file_type/file_type.service.js'
 import punycode from 'punycode.js'
 
 /** NOTICE! **
@@ -249,8 +249,11 @@ export const parseAttachment = (data) => {
     // output.meta = ??? missing
   }
 
-  const file_type = fileType(data)
-  output.type = file_type !== 'unknown' ? file_type : data.type
+  if (data.type !== 'unknown') {
+    output.type = data.type
+  } else {
+    output.type = fileTypeService.fileType(output.mimetype)
+  }
   output.blurhash = data.blurhash
   output.url = data.url
   output.large_thumb_url = data.preview_url

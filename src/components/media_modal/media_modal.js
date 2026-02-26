@@ -5,7 +5,7 @@ import PinchZoom from '../pinch_zoom/pinch_zoom.vue'
 import SwipeClick from '../swipe_click/swipe_click.vue'
 import GestureService from '../../services/gesture_service/gesture_service'
 import Flash from 'src/components/flash/flash.vue'
-import fileTypeService from '../../services/file_type/file_type.service.js'
+
 import { library } from '@fortawesome/fontawesome-svg-core'
 import {
   faChevronLeft,
@@ -60,15 +60,9 @@ const MediaModal = {
     },
     canNavigate () {
       return this.media.length > 1
-    },
-    type () {
-      return this.currentMedia ? this.getType(this.currentMedia) : null
     }
   },
   methods: {
-    getType (media) {
-      return fileTypeService.fileType(media.mimetype)
-    },
     hide () {
       // HACK: Closing immediately via a touch will cause the click
       // to be processed on the content below the overlay
@@ -90,7 +84,7 @@ const MediaModal = {
       if (this.canNavigate) {
         const prevIndex = this.currentIndex === 0 ? this.media.length - 1 : (this.currentIndex - 1)
         const newMedia = this.media[prevIndex]
-        if (this.getType(newMedia) === 'image') {
+        if (newMedia.type === 'image') {
           this.loading = true
         }
         this.$store.dispatch('setCurrentMedia', newMedia)
@@ -100,7 +94,7 @@ const MediaModal = {
       if (this.canNavigate) {
         const nextIndex = this.currentIndex === this.media.length - 1 ? 0 : (this.currentIndex + 1)
         const newMedia = this.media[nextIndex]
-        if (this.getType(newMedia) === 'image') {
+        if (newMedia.type === 'image') {
           this.loading = true
         }
         this.$store.dispatch('setCurrentMedia', newMedia)

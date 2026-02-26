@@ -1,4 +1,4 @@
-import fileType from 'src/services/file_type/file_type.service'
+
 import RichContent from 'src/components/rich_content/rich_content.jsx'
 import { mapGetters } from 'vuex'
 import { library } from '@fortawesome/fontawesome-svg-core'
@@ -81,7 +81,7 @@ const StatusContent = {
       return (this.mightHideBecauseTall && this.showingTall) || (this.mightHideBecauseSubject && this.expandingSubject)
     },
     attachmentTypes () {
-      return this.status.attachments.map(file => fileType.fileType(file.mimetype))
+      return this.status.attachments.map(file => file.type)
     },
     translationLanguages () {
       return (this.$store.state.instance.supportedTranslationLanguages.source || []).map(lang => ({ key: lang.code, value: lang.code, label: lang.name }))

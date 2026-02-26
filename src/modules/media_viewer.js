@@ -1,4 +1,4 @@
-import fileTypeService from '../services/file_type/file_type.service.js'
+
 const supportedTypes = new Set(['image', 'video', 'audio', 'flash'])
 
 const mediaViewer = {
@@ -22,7 +22,7 @@ const mediaViewer = {
   actions: {
     setMedia ({ commit }, attachments) {
       const media = attachments.filter(attachment => {
-        const type = fileTypeService.fileType(attachment.mimetype)
+        const type = attachment.type
         return supportedTypes.has(type)
       })
       commit('setMedia', media)

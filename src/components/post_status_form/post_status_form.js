@@ -6,7 +6,6 @@ import PollForm from '../poll/poll_form.vue'
 import Attachment from '../attachment/attachment.vue'
 import Gallery from 'src/components/gallery/gallery.vue'
 import StatusContent from '../status_content/status_content.vue'
-import fileTypeService from '../../services/file_type/file_type.service.js'
 import { findOffset } from '../../services/offset_finder/offset_finder.service.js'
 import { reject, map, uniqBy, debounce } from 'lodash'
 import { usePostLanguageOptions } from 'src/lib/post_language'
@@ -553,9 +552,6 @@ const PostStatusForm = {
     finishedUploadingFiles () {
       this.$emit('resize')
       this.uploadingFiles = false
-    },
-    type (fileInfo) {
-      return fileTypeService.fileType(fileInfo.mimetype)
     },
     paste (e) {
       this.autoPreview()

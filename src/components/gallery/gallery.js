@@ -1,6 +1,8 @@
 import Attachment from '../attachment/attachment.vue'
 import { sumBy, set } from 'lodash'
 
+const displayTypes = ["image", "video", "flash"]
+
 const Gallery = {
   props: [
     'attachments',
@@ -38,14 +40,10 @@ const Gallery = {
       const rows = this.grid
         ? [{ grid: true, items: attachments }]
         : attachments.reduce((acc, attachment, i) => {
-          if (attachment.mimetype.includes('audio')) {
+          if (attachment.type == "audio") {
             return [...acc, { audio: true, items: [attachment] }, { items: [] }]
           }
-          if (!(
-            attachment.mimetype.includes('image') ||
-              attachment.mimetype.includes('video') ||
-              attachment.mimetype.includes('flash')
-          )) {
+          if (!displayTypes.includes(attachment.type)) {
             return [...acc, { minimal: true, items: [attachment] }, { items: [] }]
           }
           const maxPerRow = 3

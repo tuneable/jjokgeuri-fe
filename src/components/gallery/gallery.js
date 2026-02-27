@@ -1,7 +1,7 @@
 import Attachment from '../attachment/attachment.vue'
 import { sumBy, set } from 'lodash'
 
-const displayTypes = ["image", "video", "flash"]
+const displayTypes = new Set(["image", "video", "flash"])
 
 const Gallery = {
   props: [
@@ -43,7 +43,7 @@ const Gallery = {
           if (attachment.type == "audio") {
             return [...acc, { audio: true, items: [attachment] }, { items: [] }]
           }
-          if (!displayTypes.includes(attachment.type)) {
+          if (!displayTypes.has(attachment.type)) {
             return [...acc, { minimal: true, items: [attachment] }, { items: [] }]
           }
           const maxPerRow = 3

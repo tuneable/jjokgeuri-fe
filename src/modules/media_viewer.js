@@ -22,8 +22,7 @@ const mediaViewer = {
   actions: {
     setMedia ({ commit }, attachments) {
       const media = attachments.filter(attachment => {
-        const type = attachment.type
-        return supportedTypes.has(type)
+        return supportedTypes.has(attachment.type)
       })
       commit('setMedia', media)
     },

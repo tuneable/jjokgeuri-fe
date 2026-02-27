@@ -156,7 +156,6 @@
         <StillImage
           class="image"
           :referrerpolicy="referrerpolicy"
-          :mimetype="attachment.mimetype"
           :src="attachment.large_thumb_url || attachment.url"
           :image-load-handler="onImageLoad"
           :alt="attachment.description"

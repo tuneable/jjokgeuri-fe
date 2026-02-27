@@ -2,7 +2,6 @@ const StillImage = {
   props: [
     'src',
     'referrerpolicy',
-    'mimetype',
     'imageLoadError',
     'imageLoadHandler',
     'alt',

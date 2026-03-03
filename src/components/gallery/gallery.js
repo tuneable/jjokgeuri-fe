@@ -40,7 +40,7 @@ const Gallery = {
       const rows = this.grid
         ? [{ grid: true, items: attachments }]
         : attachments.reduce((acc, attachment, i) => {
-          if (attachment.type == "audio") {
+          if (attachment.type === 'audio') {
             return [...acc, { audio: true, items: [attachment] }, { items: [] }]
           }
           if (!displayTypes.has(attachment.type)) {

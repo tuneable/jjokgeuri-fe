@@ -59,12 +59,42 @@
           v-if="currentUser"
           @click="toggleDrawer"
         >
+          <router-link :to="{ name: 'dms' }">
+            <FAIcon
+              fixed-width
+              class="fa-scale-110 fa-old-padding"
+              icon="envelope"
+            /> {{ $t("nav.dm_conversations") }}
+            <span
+              v-if="unreadDMConversationsCount > 0"
+              class="badge badge-notification"
+            >
+              {{ unreadDMConversationsCount }}
+            </span>
+          </router-link>
+        </li>
+        <li
+          v-if="currentUser"
+          @click="toggleDrawer"
+        >
           <router-link :to="{ name: 'lists' }">
             <FAIcon
               fixed-width
               class="fa-scale-110 fa-old-padding"
               icon="list"
             /> {{ $t("nav.lists") }}
+          </router-link>
+        </li>
+        <li
+          v-if="currentUser"
+          @click="toggleDrawer"
+        >
+          <router-link :to="{ name: 'bookmarks' }">
+            <FAIcon
+              fixed-width
+              class="fa-scale-110 fa-old-padding"
+              icon="bookmark"
+            /> {{ $t("nav.bookmarks") }}
           </router-link>
         </li>
       </ul>

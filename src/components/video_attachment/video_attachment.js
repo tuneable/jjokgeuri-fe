@@ -16,18 +16,12 @@ const VideoAttachment = {
       return this.$store.getters.mergedConfig.loopVideo
     },
     preloadToggle () {
-      if (this.attachment.url == this.attachment.large_thumb_url) { // no mediaproxy preview enabled.
-        return "metadata"
-      } else {
-        return "none"
-      }
+      const mediaProxyAvailable = this.$store.state.instance.mediaProxyAvailable
+      return !mediaProxyAvailable ? "metadata" : "none"
     },
     thumbnailUrl () {
-      if (this.attachment.url != this.attachment.large_thumb_url) {
-        return this.attachment.large_thumb_url
-      } else {
-        return "" // disable poster
-      }
+      const mediaProxyAvailable = this.$store.state.instance.mediaProxyAvailable
+      return mediaProxyAvailable ? this.attachment.large_thumb_url : ""
     }
   },
   methods: {

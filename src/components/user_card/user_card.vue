@@ -92,32 +92,6 @@
               class="dailyAvg"
             >{{ dailyAvg }} {{ $t('user_card.per_day') }}</span>
           </div>
-          <div
-            v-if="!mergedConfig.hideUserStats && switcher"
-            class="user-counts"
-          >
-            <div
-              class="user-count"
-              @click.prevent="setProfileView('statuses')"
-            >
-              <h5>{{ $t('user_card.statuses') }}</h5>
-              <span>{{ user.statuses_count }} <br></span>
-            </div>
-            <div
-              class="user-count"
-              @click.prevent="setProfileView('friends')"
-            >
-              <h5>{{ $t('user_card.followees') }}</h5>
-              <span>{{ hideFollowsCount ? $t('user_card.hidden') : user.friends_count }}</span>
-            </div>
-            <div
-              class="user-count"
-              @click.prevent="setProfileView('followers')"
-            >
-              <h5>{{ $t('user_card.followers') }}</h5>
-              <span>{{ hideFollowersCount ? $t('user_card.hidden') : user.followers_count }}</span>
-            </div>
-          </div>
           <div class="user-buttons">
             <button
               v-if="!isOtherUser && user.is_local"
@@ -313,6 +287,33 @@
           class="user-interactions"
         >
           <RemoteFollow :user="user" />
+        </div>
+        <!-- moved here so that the nickname isn't cut off -->
+        <div
+          v-if="!mergedConfig.hideUserStats && switcher"
+          class="user-counts"
+        >
+          <div
+            class="user-count"
+            @click.prevent="setProfileView('statuses')"
+          >
+            <h5>{{ $t('user_card.statuses') }}</h5>
+            <span>{{ user.statuses_count }} <br></span>
+          </div>
+          <div
+            class="user-count"
+            @click.prevent="setProfileView('friends')"
+          >
+            <h5>{{ $t('user_card.followees') }}</h5>
+            <span>{{ hideFollowsCount ? $t('user_card.hidden') : user.friends_count }}</span>
+          </div>
+          <div
+            class="user-count"
+            @click.prevent="setProfileView('followers')"
+          >
+            <h5>{{ $t('user_card.followers') }}</h5>
+            <span>{{ hideFollowersCount ? $t('user_card.hidden') : user.followers_count }}</span>
+          </div>
         </div>
       </div>
     </div>

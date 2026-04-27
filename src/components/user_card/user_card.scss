@@ -51,7 +51,8 @@
     // Autoprefixer seem to ignore this one, and also syntax is different
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    background-size: cover;
+    background-size: contain; // prevent overflow -- why was this ever set to cover?
+    background-repeat: no-repeat; // only needed after these changes
     mask-size: 100% 60%;
     border-top-left-radius: calc(var(--panelRadius) - 1px);
     border-top-right-radius: calc(var(--panelRadius) - 1px);
@@ -60,6 +61,8 @@
 
     &.hide-bio {
       mask-size: 100% 40px;
+      background-size: cover !important; // !important might not be needed
+      // this fixes the banner from displaying wrong in the post box
     }
   }
 

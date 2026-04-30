@@ -47,22 +47,21 @@
     right: 0;
     bottom: 0;
     mask: linear-gradient(to top, white, transparent) bottom no-repeat,
-          linear-gradient(to top, white, white);
+          linear-gradient(to top, white, white),linear-gradient(to top, var(--profileBg) 50%,transparent 70%);
     // Autoprefixer seem to ignore this one, and also syntax is different
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    background-size: contain; // prevent overflow -- why was this ever set to cover?
-    background-repeat: no-repeat; // only needed after these changes
+    background-size: 100% auto; // prevent overflow but truncate height when required
+    background-repeat: no-repeat; // causes repeating banner without due to above
     mask-size: 100% 60%;
     border-top-left-radius: calc(var(--panelRadius) - 1px);
     border-top-right-radius: calc(var(--panelRadius) - 1px);
     background-color: var(--profileBg);
     z-index: -2;
-
     &.hide-bio {
       mask-size: 100% 40px;
-      background-size: cover !important; // !important might not be needed
-      // this fixes the banner from displaying wrong in the post box
+      background-size: cover;
+      mask: linear-gradient(to bottom, white 60%, transparent 100%) bottom no-repeat, 100% 40px;
     }
   }
 

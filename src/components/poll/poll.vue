@@ -53,24 +53,6 @@
         </label>
       </div>
     </div>
-    <div class="poll-hint">
-      <div
-        v-if="poll.akkoma?.anonymous === true"
-        class="alert success"
-      >
-        <FAIcon icon="check-circle" />
-        &nbsp;
-        {{ $t('polls.indicate_anonymous') }}
-      </div>
-      <div
-        v-else-if="poll.akkoma?.anonymous === false"
-        class="alert warning"
-      >
-        <FAIcon icon="triangle-exclamation" />
-        &nbsp;
-        {{ $t('polls.indicate_disclosure') }}
-      </div>
-    </div>
     <div class="footer faint">
       <button
         v-if="!showResults"
@@ -100,6 +82,12 @@
             :now-threshold="0"
           />
         </i18n-t>
+      </span>
+      <span
+        v-if="!poll.akkoma?.anonymous"
+      >
+        &nbsp;·
+        {{ $t('polls.user_vote_visible') }}
       </span>
     </div>
   </div>

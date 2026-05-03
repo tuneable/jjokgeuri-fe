@@ -637,7 +637,7 @@
         "mascot": "Mastodon FE Mascot",
         "max_depth_in_thread": "Maximum number of levels in thread to display by default",
         "max_thumbnails": "Maximum amount of thumbnails per post (empty = no limit)",
-        "profile_media_descriptions": "Profile media description",
+        "profile_media_description": "Profile media description",
         "media_alt_avatar": "Avatar description",
         "media_alt_background": "Background description",
         "media_alt_banner": "Banner description",

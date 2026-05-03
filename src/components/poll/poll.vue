@@ -84,7 +84,7 @@
         </i18n-t>
       </span>
       <span
-        v-if="!poll.akkoma?.anonymous"
+        v-if="poll.akkoma?.anonymous === false"
       >
         &nbsp;·
         {{ $t('polls.user_vote_visible') }}

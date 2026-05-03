@@ -15,9 +15,11 @@
       >
         <div class="container">
           <a
-            v-if="allowZoomingAvatar"
+            v-if="allowZoomingAvatar && hasProfileMedia"
             class="user-info-avatar-link"
-            @click="zoomAvatar"
+            :title="$i18n.t('user_card.show_profile_media')"
+            :aria-label="$i18n.t('user_card.show_profile_media')"
+            @click="showProfileMedia"
           >
             <UserAvatar
               :better-shadow="betterShadow"
@@ -217,23 +219,6 @@
                 {{ $t('user_card.highlight.side') }}
               </option>
             </Select>
-          </div>
-          <div
-            class="user-profile-media-button"
-            v-if="showMediaButton"
-          >
-            <button
-              class="btn button-default"
-              :title="$i18n.t('user_card.show_profile_media')"
-              :aria-label="$i18n.t('user_card.show_profile_media')"
-              :disabled="!hasProfileMedia"
-              @click="showProfileMedia"
-            >
-              <FAIcon
-                icon="images"
-                class="fa-scale-110 fa-old-padding"
-              />
-            </button>
           </div>
         </div>
         <div

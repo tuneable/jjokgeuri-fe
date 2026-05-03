@@ -120,21 +120,29 @@
           :set-language="val => emailLanguage = val"
         />
       </p>
-      <h3>{{ $t('settings.media_alt_avatar') }}</h3>
-      <textarea
-        v-model="avatar_description"
-        class="media-alt resize-height"
-      />
-      <h3>{{ $t('settings.media_alt_banner') }}</h3>
-      <textarea
-        v-model="header_description"
-        class="media-alt resize-height"
-      />
-      <h3>{{ $t('settings.media_alt_background') }}</h3>
-      <textarea
-        v-model="pleroma_background_image_description"
-        class="media-alt resize-height"
-      />
+      <p>
+        <details>
+          <summary>{{ $t('settings.profile_media_description')  }}</summary>
+          <p>{{ $t('settings.media_alt_avatar') }}</p>
+          <textarea
+            v-model="avatar_description"
+            class="media-alt resize-height"
+            :placeholder="$t('settings.media_alt_avatar_example')"
+          />
+          <p>{{ $t('settings.media_alt_banner') }}</p>
+          <textarea
+            v-model="header_description"
+            class="media-alt resize-height"
+            :placeholder="$t('settings.media_alt_banner_example')"
+          />
+          <p>{{ $t('settings.media_alt_background') }}</p>
+          <textarea
+            v-model="pleroma_background_image_description"
+            class="media-alt resize-height"
+            :placeholder="$t('settings.media_alt_background_example')"
+          />
+        </details>
+      </p>
       <button
         :disabled="newName && newName.length === 0"
         class="btn button-default"

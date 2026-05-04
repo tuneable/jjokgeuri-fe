@@ -59,7 +59,6 @@
 
     &.hide-bio {
       mask-size: 100% 40px;
-      background-size: cover;
       mask: linear-gradient(to bottom, white 60%, transparent 100%) bottom no-repeat, 100% 40px;
     }
   }

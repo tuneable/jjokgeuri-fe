@@ -126,7 +126,7 @@ export default {
     },
     hasProfileMedia() {
       const user = this.user
-      return (user && (user.profile_image_url_original || user.cover_photo_original || user.background_image))
+      return (user && (user.profile_image_url_original || user.cover_photo || user.background_image))
     },
     ...mapGetters(['mergedConfig'])
   },
@@ -225,8 +225,8 @@ export default {
         if (!startMedia) startMedia = avatar
       }
 
-      if (user.cover_photo_original) {
-        const header = this.makeMediaObject(user.cover_photo_original, user.header_description)
+      if (user.cover_photo) {
+        const header = this.makeMediaObject(user.cover_photo, user.header_description)
         media.push(header)
         if (!startMedia) startMedia = header
       }

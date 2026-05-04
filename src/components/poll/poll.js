@@ -8,7 +8,7 @@ import {
 
 export default {
   name: 'Poll',
-  props: ['basePoll', 'emoji'],
+  props: ['basePoll', 'emoji', 'is_local'],
   components: {
     Timeago,
     RichContent
@@ -58,8 +58,18 @@ export default {
       // Due to a backend bug, we might not have any voter count info for remote polls
       // in this case, fall back to count of votes even for multiple cjoice polls
       // to be able to at least display _something_
-      const total_base = this.poll.multiple ? this.poll.voters_count : this.poll.votes_count
-      return total_base > 0 ? total_base : this.poll.votes_count
+
+      // there is indeed no external voters being included if this poll is from external server.
+      // hence leaving us with voters_count only counting on local votes, especially on akkoma-be.
+      //
+      // however, local polling has a guaranteed voters_count, and so,
+      // the following is just a duct tape solution, and might be removed when fixed.
+      if (this.is_local) {
+        const total_base = this.poll.multiple ? this.poll.voters_count : this.poll.votes_count
+        return total_base > 0 ? total_base : this.poll.votes_count
+      } else {
+        return this.poll.votes_count
+      }
     },
     containerClass () {
       return {

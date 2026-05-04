@@ -20,6 +20,7 @@
         <Poll
           :base-poll="status.poll"
           :emoji="status.emojis"
+          :is_local="status.is_local"
         />
       </div>
 

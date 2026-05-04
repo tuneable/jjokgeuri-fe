@@ -8,22 +8,34 @@ export const defaultState = {
 export const mutations = {
   setLists (state, value) {
     state.allLists = value
+
+    // Stub out fields for newly fetched lists
+    for (const list of state.allLists) {
+      if (!list.accountIds) list.accountIds = []
+    }
   },
-  setList (state, { id, title }) {
+  setList (state, { id, title, exclusive }) {
     if (!state.allListsObject[id]) {
       state.allListsObject[id] = {}
     }
-    state.allListsObject[id].title = title
 
-    if (!find(state.allLists, { id })) {
-      state.allLists.push({ id, title })
+    const list = state.allListsObject[id]
+    list.title = title
+    list.exclusive = exclusive
+    // newly created list
+    if (!list.accountIds) list.accountIds = []
+
+    const listEntry = find(state.allLists, { id })
+    if (!listEntry) {
+      state.allLists.push({ id, ...list })
     } else {
-      find(state.allLists, { id }).title = title
+      Object.assign(listEntry, list)
     }
   },
   setListAccounts (state, { id, accountIds }) {
+    // XXX: this shouldn’t happen in the first place...
     if (!state.allListsObject[id]) {
-      state.allListsObject[id] = {}
+      state.allListsObject[id] = { title: "", exclusive: false }
     }
     state.allListsObject[id].accountIds = accountIds
   },
@@ -37,24 +49,27 @@ const actions = {
   setLists ({ commit }, value) {
     commit('setLists', value)
   },
-  createList ({ rootState, commit }, { title }) {
-    return rootState.api.backendInteractor.createList({ title })
+  createList ({ rootState, commit }, { title, exclusive }) {
+    return rootState.api.backendInteractor.createList({ title, exclusive })
       .then((list) => {
-        commit('setList', { id: list.id, title })
+        commit('setList', list)
         return list
       })
   },
   fetchList ({ rootState, commit }, { id }) {
     return rootState.api.backendInteractor.getList({ id })
-      .then((list) => commit('setList', { id: list.id, title: list.title }))
+      .then((list) => {
+        commit('setList', list)
+        return list
+      })
   },
   fetchListAccounts ({ rootState, commit }, { id }) {
     return rootState.api.backendInteractor.getListAccounts({ id })
       .then((accountIds) => commit('setListAccounts', { id, accountIds }))
   },
-  setList ({ rootState, commit }, { id, title }) {
-    rootState.api.backendInteractor.updateList({ id, title })
-    commit('setList', { id, title })
+  setList ({ rootState, commit }, { id, title, exclusive }) {
+    rootState.api.backendInteractor.updateList({ id, title, exclusive })
+    .then((list) => commit('setList', list))
   },
   setListAccounts ({ rootState, commit }, { id, accountIds }) {
     const saved = rootState.lists.allListsObject[id].accountIds

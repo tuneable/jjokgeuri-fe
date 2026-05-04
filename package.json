@@ -1,6 +1,6 @@
 {
   "name": "pleroma_fe",
-  "version": "3.12.0",
+  "version": "3.19.0",
   "description": "A frontend for Akkoma instances",
   "author": "Roger Braun <roger@rogerbraun.net>",
   "private": true,
@@ -31,6 +31,7 @@
     "click-outside-vue3": "^4.0.1",
     "cropperjs": "^1.6.2",
     "diff": "^5.2.0",
+    "dompurify": "^3.3.3",
     "escape-html": "^1.0.3",
     "iso-639-1": "^2.1.15",
     "js-cookie": "^3.0.1",

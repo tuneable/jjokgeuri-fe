@@ -70,7 +70,7 @@ describe('RichContent', () => {
         html: html_ok
       }
     })
-    const html_nok1 = '<span class="mfm-spin" data-mfm-speed="<">brrr</span>'
+    const html_nok1 = '<span class="mfm-spin" data-mfm-speed="2s; width: 999%">brrr</span>'
     const wrapper_nok1 = shallowMount(RichContent, {
       global,
       props: {
@@ -81,7 +81,7 @@ describe('RichContent', () => {
         html: html_nok1
       }
     })
-    const html_nok2 = '<span class="mfm-spin" data-mfm-speed="\\">brrr</span>'
+    const html_nok2 = '<span class="mfm-spin" data-mfm-speed="2s&quot; id=\'5\'">brrr</span>'
     const wrapper_nok2 = shallowMount(RichContent, {
       global,
       props: {
@@ -214,11 +214,11 @@ describe('RichContent', () => {
     const html = [
       '&gt;preordering videogames',
       '&gt;any year'
-    ].join('\n')
+    ].join('<br>')
     const expected = [
       '<span class="greentext">&gt;preordering videogames</span>',
       '<span class="greentext">&gt;any year</span>'
-    ].join('\n')
+    ].join('<br>')
 
     const wrapper = shallowMount(RichContent, {
       global,
@@ -258,7 +258,7 @@ describe('RichContent', () => {
     const html = p('Ebin :DDDD :spurdo:')
     const expected = p(
       'Ebin :DDDD ',
-      '<anonymous-stub src="about:blank" alt=":spurdo:" class="emoji img" title=":spurdo:"></anonymous-stub>'
+      '<anonymous-stub src="about:blank" title=":spurdo:" alt=":spurdo:" class="emoji img"></anonymous-stub>'
     )
 
     const wrapper = shallowMount(RichContent, {
@@ -298,13 +298,13 @@ describe('RichContent', () => {
       makeMention('lol'),
       '&gt;quote',
       '&gt;quote'
-    ].join('\n')
+    ].join('<br>')
     const expected = [
       '<span class="greentext">&gt;quote</span>',
       mentionsLine(1),
       '<span class="greentext">&gt;quote</span>',
       '<span class="greentext">&gt;quote</span>'
-    ].join('\n')
+    ].join('<br>')
 
     const wrapper = shallowMount(RichContent, {
       global,
@@ -317,7 +317,7 @@ describe('RichContent', () => {
       }
     })
 
-    expect(wrapper.html()).to.eql(compwrap(expected))
+    expect(wrapper.html().replace(/\n/g, '')).to.eql(compwrap(expected))
   })
 
   it('One buggy example', () => {
@@ -499,9 +499,67 @@ describe('RichContent', () => {
       '</span>',
       '<!--v-if-->', // v-if placeholder, mentionsline's extra mentions and stuff
       '</span>',
-      ' ',
       '</span>',
+      ' ',
       'Testing'
+    ].join('')
+
+    const wrapper = mount(RichContent, {
+      global,
+      props: {
+        attentions,
+        handleLinks: true,
+        greentext: true,
+        emoji: [],
+        html
+      }
+    })
+
+    expect(wrapper.html().replace(/\n/g, '')).to.eql(compwrap(expected))
+  })
+
+  it.skip('does not add back whitespace twice or too late', () => {
+    // This test is skipped due to what appears to be a bug in Vue’s test-utils
+    // refer to https://akkoma.dev/AkkomaGang/akkoma-fe/pulls/503 for details
+    // (if upgrading Vue/test-utils ideally check if the test now works and enable if if it does)
+    const html_mention = [
+      '<span class="h-card">',
+      '<a class="u-url mention" href="https://example.org/users/user" rel="ugc">',
+      '@<span>user</span>',
+      '</a>',
+      '</span>'
+    ].join('')
+
+    const html = [
+      '<p>',
+      html_mention,
+      ' ',
+      html_mention,
+      '   ',
+      '</p>',
+      '<blockquote><p>aa<br/>bb</p></blockquote>'
+    ].join('')
+
+    const expected_mentionlink = [
+      '<span class="MentionLink mention-link">',
+      '<!-- eslint-disable vue/no-v-html -->',
+      '<a href="https://example.org/users/user" class="original" target="_blank">',
+      '@<span>user</span>',
+      '</a>',
+      '<!-- eslint-enable vue/no-v-html --><!--v-if-->',
+      '</span>'
+    ].join('')
+
+    const expected = [
+      '<p>',
+      '<span class="MentionsLine">',
+      expected_mentionlink,
+      expected_mentionlink,
+      '<!--v-if-->',
+      '</span>',
+      '</p>',
+      '   ',
+      '<blockquote><p>aa<br>bb</p></blockquote>'
     ].join('')
 
     const wrapper = mount(RichContent, {

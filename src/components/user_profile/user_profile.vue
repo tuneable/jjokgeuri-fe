@@ -9,6 +9,7 @@
         :switcher="true"
         :selected="timeline.viewing"
         :allow-zooming-avatar="true"
+        :show-media-button="true"
         rounded="top"
       />
       <div
@@ -255,7 +256,6 @@
       .user-profile-field-name, .user-profile-field-value {
         line-height: 1.3;
         text-overflow: ellipsis;
-        white-space: nowrap;
         overflow: hidden;
         padding: 0.5em 1.5em;
         box-sizing: border-box;

@@ -3,7 +3,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## Unreleased (3.18)
+## 2026.05 (3.19)
+### Added
+- lists UI can now read and set the "exclusive" parameter, allowing members to be removed from the home timeline
+- user profiles now have a small gallery for profile media
+- alt text of user profile media is now exposed and can be edited in profile settings
+- if known, polls now show what promise wrt to vote anonymity was made
+
+### Fixed
+- fix error on list creation preventing initial accounts from being actually added
+- fix notifications on mobile
+- fix attachment display for remotes not federating any MIME type indicators if they still indicate a generic type.
+    This applies to e.g. bridgy
+- fixed some spacing issues after mentions
+- MFM statuses now use the same emoji base size as *keys for better compatability
+
+### Changed
+- reworked rich content (anything with custom emoji or not pure plaintext) parsing;
+    there _should_ be no visible changes except fixing obviously broken edgecases
+    and perhaps more reliable green- and cyantext styling
+- the frontend now also applies its own HTML sanitisation instead of relying solely on the backend’s sanitisation;
+    this shouldn't cause any visible changes but further hardens against potential future bugs
+- various minor visual styling enhancements
+
+## 2026.03 (3.18.0) - 2026-03-14
 ### REMOVED
 - dropped obsolete and buggy dm timeline
 

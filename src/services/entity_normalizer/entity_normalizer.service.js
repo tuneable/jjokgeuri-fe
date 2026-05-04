@@ -1,6 +1,7 @@
 import escape from 'escape-html'
 import parseLinkHeader from 'parse-link-header'
 import { isStatusNotification } from '../notification_utils/notification_utils.js'
+import { toPlainText } from 'src/services/html_converter/parser.service.js'
 import punycode from 'punycode.js'
 
 /** NOTICE! **
@@ -74,8 +75,8 @@ export const parseUser = (data) => {
     })
     output.fields_text = data.fields.map(field => {
       return {
-        name: unescape(field.name.replace(/<[^>]*>/g, '')),
-        value: unescape(field.value.replace(/<[^>]*>/g, '')),
+        name: toPlainText(field.name),
+        value: toPlainText(field.value),
         verified_at: field.verified_at
       }
     })
@@ -83,9 +84,11 @@ export const parseUser = (data) => {
     // Utilize avatar_static for gif avatars?
     output.profile_image_url = data.avatar
     output.profile_image_url_original = data.avatar
+    output.avatar_description = data.avatar_description
 
     // Same, utilize header_static?
     output.cover_photo = data.header
+    output.header_description = data.header_description
 
     output.friends_count = data.following_count
 
@@ -104,6 +107,8 @@ export const parseUser = (data) => {
       const relationship = data.pleroma.relationship
 
       output.background_image = data.pleroma.background_image
+      output.pleroma.background_image_description = data.pleroma.background_image_description
+
       output.favicon = data.pleroma.favicon
 
       output.pleroma.unread_conversation_count = data.pleroma.unread_conversation_count
@@ -243,8 +248,10 @@ export const parseAttachment = (data) => {
     output.mimetype = data.pleroma ? data.pleroma.mime_type : data.type
     output.meta = data.meta
     output.id = data.id
+    output.type = data.type
   } else {
     output.mimetype = data.mimetype
+    output.type = 'unknown'
     // output.meta = ??? missing
   }
 
@@ -306,6 +313,8 @@ export const parseStatus = (data) => {
 
     if (data.akkoma) {
       const { akkoma } = data
+      output.akkoma = akkoma
+
       if (akkoma && akkoma.source) {
         output.media_type = akkoma.source.mediaType
       }

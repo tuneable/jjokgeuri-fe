@@ -191,7 +191,7 @@ const updateNotificationSettings = ({ credentials, settings }) => {
   }).then((data) => data.json())
 }
 
-const updateProfileImages = ({ credentials, avatar = null, avatarName = null, banner = null, background = null }) => {
+const updateProfileImages = ({ credentials, avatar = null, avatarName = null, banner = null, background = null, ...extra }) => {
   const form = new FormData()
   if (avatar !== null) {
     if (avatarName !== null) {
@@ -202,6 +202,10 @@ const updateProfileImages = ({ credentials, avatar = null, avatarName = null, ba
   }
   if (banner !== null) form.append('header', banner)
   if (background !== null) form.append('pleroma_background_image', background)
+
+  for (const ekey in extra)
+    form.append(ekey, extra[ekey])
+
   return fetch(MASTODON_PROFILE_UPDATE_URL, {
     headers: authHeaders(credentials),
     method: 'PATCH',
@@ -426,7 +430,7 @@ const fetchLists = ({ credentials }) => {
     .then((data) => data.json())
 }
 
-const createList = ({ title, credentials }) => {
+const createList = ({ title, exclusive, credentials }) => {
   const url = MASTODON_LISTS_URL
   const headers = authHeaders(credentials)
   headers['Content-Type'] = 'application/json'
@@ -434,7 +438,7 @@ const createList = ({ title, credentials }) => {
   return fetch(url, {
     method: 'POST',
     headers: headers,
-    body: JSON.stringify({ title })
+    body: JSON.stringify({ title, exclusive })
   }).then((data) => data.json())
 }
 
@@ -444,7 +448,7 @@ const getList = ({ id, credentials }) => {
     .then((data) => data.json())
 }
 
-const updateList = ({ id, title, credentials }) => {
+const updateList = ({ id, title, exclusive, credentials }) => {
   const url = MASTODON_LIST_URL(id)
   const headers = authHeaders(credentials)
   headers['Content-Type'] = 'application/json'
@@ -452,8 +456,8 @@ const updateList = ({ id, title, credentials }) => {
   return fetch(url, {
     method: 'PUT',
     headers: headers,
-    body: JSON.stringify({ title })
-  })
+    body: JSON.stringify({ title, exclusive })
+  }).then((data) => data.json())
 }
 
 const getListAccounts = ({ id, credentials }) => {
@@ -1461,12 +1465,12 @@ const reportUser = ({ credentials, userId, statusIds, comment, forward }) => {
   })
 }
 
-const searchUsers = ({ credentials, query }) => {
+const searchUsers = ({ credentials, query, resolve }) => {
   return promisedRequest({
     url: MASTODON_USER_SEARCH_URL,
     params: {
       q: query,
-      resolve: true
+      resolve: resolve == undefined ? true : resolve
     },
     credentials
   })

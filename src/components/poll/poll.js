@@ -55,11 +55,17 @@ export default {
       return this.poll.votes_count
     },
     totalFractionBase () {
-      // Due to a backend bug, we might not have any voter count info for remote polls
-      // in this case, fall back to count of votes even for multiple cjoice polls
-      // to be able to at least display _something_
-      const total_base = this.poll.multiple ? this.poll.voters_count : this.poll.votes_count
-      return total_base > 0 ? total_base : this.poll.votes_count
+      const votersCount = this.poll.voters_count
+      const votesCount = this.poll.votes_count
+      const optionsCount = this.poll.options.length
+
+      if (!this.poll.multiple) { // single-answer poll.
+        return votesCount > 0 ? votesCount : 0
+      }
+
+      // votersCount could not be guaranteed as different softwares may or may not federate votersCount properly.
+      const votersLooksSane = votesCount >= votersCount && votesCount <= votersCount * optionsCount
+      return votersLooksSane ? votersCount : votesCount
     },
     containerClass () {
       return {

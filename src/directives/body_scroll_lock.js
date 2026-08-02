@@ -3,13 +3,12 @@ import * as bodyScrollLock from 'body-scroll-lock'
 let previousNavPaddingRight
 let previousAppBgWrapperRight
 const lockerEls = new Set([])
-const allowedScrollableClasses = ['emoji-tabs-item', 'emoji-item']
 
 const disableBodyScroll = (el) => {
   const scrollBarGap = window.innerWidth - document.documentElement.clientWidth
   bodyScrollLock.disableBodyScroll(el, {
     reserveScrollBarGap: true,
-    allowTouchMove: el => allowedScrollableClasses.includes(el.parentElement.className),
+    allowTouchMove: el => Boolean(el.closest?.('.emoji-tabs, .emoji-grid')),
   })
   lockerEls.add(el)
   setTimeout(() => {

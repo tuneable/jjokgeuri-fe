@@ -90,7 +90,11 @@
         "recent": "Recently used"
     },
     "errors": {
-        "storage_unavailable": "Pleroma could not access browser storage. Your login or your local settings won't be saved and you might encounter unexpected issues. Try enabling cookies."
+        "storage_unavailable": "Pleroma could not access browser storage. Your login or your local settings won't be saved and you might encounter unexpected issues. Try enabling cookies.",
+        "favorite": "Favoriting failed: {0}",
+        "favorite_undo": "Unfavoriting failed: {0}",
+        "repeat": "Repeating failed: {0}",
+        "repeat_undo": "Unrepeating failed: {0}"
     },
     "exporter": {
         "export": "Export",
@@ -383,12 +387,16 @@
         "expired": "Poll ended {0} ago",
         "expires_in": "Poll ends in {0}",
         "expiry": "Poll age",
+        "hide_results": "Hide results",
         "indicate_disclosure": "Source instance will publish voter indentity and their votes",
         "indicate_anonymous": "Source instance pledged to keep voter identity anonymous",
         "multiple_choices": "Multiple choices",
         "not_enough_options": "Too few unique options in poll",
         "option": "Option",
         "people_voted_count": "{count} person voted | {count} people voted",
+        "show_full": "Show full poll",
+        "show_less": "Collapse Poll details",
+        "show_results": "Show results",
         "single_choice": "Single choice",
         "type": "Poll type",
         "vote": "Vote",
@@ -472,11 +480,35 @@
         "searching_for": "Searching for"
     },
     "search": {
+        "form": {
+            "author_limit_label": "Limit post author",
+            "author_limit_placeholder": "nick or id",
+            "error_user_not_found": "Could not find user for nick or id: {nick}",
+            "following_limit_label": "Only followed users",
+            "resolve_setting_label": "Fetch new remote resource",
+            "type_accounts": "users",
+            "type_all": "any",
+            "type_filter_label": "Type",
+            "type_hashtags": "hashtags",
+            "type_statuses": "posts"
+        },
         "hashtags": "Hashtags",
+        "no_more_results": "No further results",
         "no_results": "No results",
+        "pagination_load_more": "Load more",
+        "pagination_not_allowed_without_type": "Load more only allowed when searching a single type",
         "people": "People",
         "people_talking": "{count} people talking",
-        "person_talking": "{count} person talking"
+        "person_talking": "{count} person talking",
+        "search_hint_general": "Only public and unlisted posts are searchable usually.",
+        "syntax_hint_db_name": "Database Search (built-in)",
+        "syntax_hint_db_text": "Unquoted, each word is matched individually.\nQuote to match group as a whole: \"apple pie\".\nExclude words by prefixing a minus: -honey.\nThe unquoted word “or” acts as an operator.",
+        "syntax_hint_elastic_name": "OpenSearch / ElasticSearch",
+        "syntax_hint_elastic_text": "Unquoted, each word is matched individually.\nQuote to match group as a whole: \"apple pie\".\nFilter with instance:akko.example\nor with user:author_nick\nor with hashtag:cat.",
+        "syntax_hint_header": "Post Search Syntax",
+        "syntax_hint_title": "Toggle search syntax hint",
+        "syntax_hint_meili_name": "Meilisearch",
+        "syntax_hint_meili_text": "Processing is up to Meilisearch’s default matching strategy.\nConsult Meilisearch documentation."
     },
     "selectable_list": {
         "select_all": "Select all"

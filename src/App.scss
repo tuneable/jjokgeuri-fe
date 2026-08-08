@@ -29,6 +29,14 @@ body {
   }
 }
 
+// With some block/filter extensions, noscript elements are replaced
+// with custom div elements. Thus use class and subelement isntead of tag
+.noscript {
+  font-size: 500%;
+  font-weight: bold;
+  color: initial;
+}
+
 // ## Custom scrollbars
 // Only show custom scrollbars on devices which
 // have a cursor/pointer to operate them

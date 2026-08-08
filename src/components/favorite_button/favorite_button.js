@@ -19,15 +19,31 @@ const FavoriteButton = {
   },
   methods: {
     favorite () {
-      if (!this.status.favorited) {
-        this.$store.dispatch('favorite', { id: this.status.id })
+      const undoing = this.status.favorited
+      let action
+      if (!undoing) {
+        action = this.$store.dispatch('favorite', { id: this.status.id })
       } else {
-        this.$store.dispatch('unfavorite', { id: this.status.id })
+        action = this.$store.dispatch('unfavorite', { id: this.status.id })
       }
+
       this.animated = true
-      setTimeout(() => {
+
+      action.then(() => {
         this.animated = false
-      }, 500)
+        this.$store.dispatch('fetchFavs', this.status.id)
+      })
+      .catch((error) => {
+        this.$store.dispatch('pushGlobalNotice', {
+          level: 'error',
+          messageKey: undoing ? 'errors.favorite_undo' : 'errors.favorite',
+          messageArgs: [error.message ?? error ?? 'unknown'],
+          timeout: 5000
+        })
+      })
+      .finally(() => {
+        this.animated = false
+      })
     }
   },
   computed: {

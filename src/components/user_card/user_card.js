@@ -56,14 +56,6 @@ export default {
         'user-card-bordered': this.bordered === true // set border for all sides
       }]
     },
-    style () {
-      return {
-        backgroundImage: [
-          `linear-gradient(to bottom, var(--profileTint), var(--profileTint))`,
-          `url(${this.user.cover_photo})`
-        ].join(', ')
-      }
-    },
     isOtherUser () {
       return this.user.id !== this.$store.state.users.currentUser.id
     },
@@ -71,6 +63,9 @@ export default {
        
       const serverUrl = new URL(this.user.statusnet_profile_url)
       return `${serverUrl.protocol}//${serverUrl.host}/main/ostatus`
+    },
+    feedUrl () {
+      return (this.user.akkoma?.web_feed || (this.user.statusnet_profile_url + '.rss'))
     },
     loggedIn () {
       return this.$store.state.users.currentUser

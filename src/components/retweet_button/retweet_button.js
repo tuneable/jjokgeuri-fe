@@ -30,16 +30,31 @@ const RetweetButton = {
       }
     },
     doRetweet () {
-      if (!this.status.repeated) {
-        this.$store.dispatch('retweet', { id: this.status.id, visibility: this.retweetVisibility })
+      const undoing = this.status.repeated
+      let action
+      if (!undoing) {
+        action = this.$store.dispatch('retweet', { id: this.status.id, visibility: this.retweetVisibility })
       } else {
-        this.$store.dispatch('unretweet', { id: this.status.id })
+        action = this.$store.dispatch('unretweet', { id: this.status.id })
       }
       this.animated = true
-      setTimeout(() => {
-        this.animated = false
-      }, 500)
       this.hideConfirmDialog()
+
+      action.then(() => {
+        this.animated = false
+        this.$store.dispatch('fetchRepeats', this.status.id)
+      })
+      .catch((error) => {
+        this.$store.dispatch('pushGlobalNotice', {
+          level: 'error',
+          messageKey: undoing ? 'errors.repeat_undo' : 'errors.repeat',
+          messageArgs: [error.message ?? error ?? 'unknown'],
+          timeout: 5000
+        })
+      })
+      .finally(() => {
+        this.animated = false
+      })
     },
     showConfirmDialog () {
       this.showingConfirmDialog = true

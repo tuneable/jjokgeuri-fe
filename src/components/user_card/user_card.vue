@@ -4,10 +4,18 @@
     :class="classes"
   >
     <div
-      :class="{ 'hide-bio': hideBio }"
-      :style="style"
       class="background-image"
-    />
+      :class="{ 'hide-bio': hideBio }"
+    >
+      <div
+        class="image-tint"
+      />
+      <img
+        class="image-banner"
+        width="100%"
+        :src="user.cover_photo"
+      />
+    </div>
     <div class="panel-heading -flexible-height">
       <div
         class="user-info"
@@ -144,7 +152,7 @@
             </a>
             <a
               v-if="isOtherUser"
-              :href="user.statusnet_profile_url + '.rss'"
+              :href="feedUrl"
               target="_blank"
               class="button-unstyled external-link-button"
             >
@@ -219,8 +227,8 @@
             </Select>
           </div>
           <div
-            class="user-profile-media-button"
             v-if="showMediaButton"
+            class="user-profile-media-button"
           >
             <button
               class="btn button-default"

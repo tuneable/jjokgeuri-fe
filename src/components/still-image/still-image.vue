@@ -24,6 +24,7 @@
       :title="titleText"
       :src="src"
       :referrerpolicy="referrerpolicy"
+      loading="lazy"
       @load="onLoad"
       @error="onError"
     >

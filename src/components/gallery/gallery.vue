@@ -2,7 +2,10 @@
   <div
     ref="galleryContainer"
     class="Gallery"
-    :class="{ '-long': tooManyAttachments && hidingLong }"
+    :class="{
+      '-long': tooManyAttachments && hidingLong,
+      '-editable': editable
+    }"
   >
     <div class="gallery-rows">
       <div
@@ -114,6 +117,12 @@
         // Increase spacing to better separate text blocks.
         margin-top: 1.5em;
       }
+    }
+  }
+
+  &.-editable {
+    .gallery-row {
+      max-height: none;
     }
   }
 

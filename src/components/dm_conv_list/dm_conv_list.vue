@@ -29,7 +29,7 @@
     margin: 0 1em;
 
     .dm-conv-card {
-      margin: 2.5em 0;
+      margin: 0.5em 0;
     }
   }
 

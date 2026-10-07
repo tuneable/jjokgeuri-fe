@@ -31,6 +31,21 @@
               &nbsp;
             </div>
             <h4>{{ $t('dm_conv.default_name', {id: conversation.id}) }}</h4>
+            <div class="members">
+              <UserAvatar
+                v-for="user in membersTruncated.users"
+                :key="user.id"
+                :user="user"
+                :compact="compact"
+                class="member-avatar"
+              />
+              <div
+                v-if="membersTruncated.truncated"
+                class="ellipsis"
+              >
+                ...
+              </div>
+            </div>
           </div>
           <div class="title-bar-right">
             <button
@@ -44,20 +59,6 @@
               />
             </button>
           </div>
-        </div>
-      </div>
-      <div class="members">
-        <UserAvatar
-          v-for="user in membersTruncated.users"
-          :key="user.id"
-          :user="user"
-          :compact="compact"
-        />
-        <div
-          v-if="membersTruncated.truncated"
-          class="ellipsis"
-        >
-          ...
         </div>
       </div>
     </router-link>
@@ -111,6 +112,7 @@
     display: flex;
     flex-wrap: nowrap;
     overflow-x: hidden;
+    align-items: center;
   }
 
   .title-bar {
@@ -123,7 +125,13 @@
   }
 
   .members {
-    padding: 6px 0;
+    padding: 0.4em 0.5em;
+    .member-avatar {
+      object-fit: contain;
+      height: 1.5em;
+      width: 1.5em;
+      padding: 0 0.15em;
+    }
   }
 
   .last-message-title {

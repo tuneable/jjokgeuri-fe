@@ -4,8 +4,6 @@
       <div class="title">
         {{ $t('nav.dm_conv_list') }}
       </div>
-    </div>
-    <div class="panel-controls">
       <button
         class="btn button-default mark-all-read-button"
         @click="markAllRead()"
@@ -35,13 +33,5 @@
     }
   }
 
-  .panel-controls {
-    margin-top: 0.5em;
-    text-align: center;
-  }
-
-  .mark-all-read-button {
-    display: inline-block;
-  }
 }
 </style>

@@ -628,6 +628,7 @@
     right: 0;
     padding: 0;
     margin: 0 0.5em;
+    pointer-events: none;
 
     &.error {
       color: $fallback--cRed;

@@ -117,7 +117,10 @@ const SearchForm = {
       this.focusQueryInput()
       this.$emit('searched')
     }
-  }
+  },
+  mounted () {
+    this.$refs.searchInput.focus()
+  },
 }
 
 export default SearchForm

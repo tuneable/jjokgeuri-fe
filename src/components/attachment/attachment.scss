@@ -37,7 +37,6 @@
     display: flex;
     padding-top: 0.5em;
     z-index: 1;
-    max-height: 50%;
 
     p {
       flex: 1;
@@ -53,12 +52,17 @@
 
     &.-static {
       position: absolute;
+      max-height: 50%;
       left: 0;
       right: 0;
       bottom: 0;
       padding-top: 0;
       background: var(--popover);
       box-shadow: var(--popupShadow);
+
+      &>.description-field {
+        overflow-y: auto;
+      }
     }
   }
 
@@ -73,11 +77,8 @@
     padding-bottom: var(--_padding);
     height: calc(var(--post-line-height) * 1em);
     min-height: calc(var(--post-line-height) * 1em);
+    max-height: calc(100% - var(--_padding) * 2);
     resize: none;
-
-    &.scrollable-form {
-      overflow-y: auto;
-    }
   }
 
   & .placeholder-container,

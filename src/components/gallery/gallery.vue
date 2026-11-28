@@ -98,7 +98,7 @@
     position: relative;
     width: 100%;
     flex-grow: 1;
-    .Status & {
+    .Status &:not(.-grid) {
       max-height: 30em;
     }
 

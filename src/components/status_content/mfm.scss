@@ -133,6 +133,10 @@
     transform: scale(var(--mfm-x, 1), var(--mfm-y, 1));
   }
 
+  .mfm-sparkle::before, .mfm-sparkle::after {
+    content: '✦';
+  }
+
   .mfm-unixtime {
     display: inline-block;
     border: solid 1.5px var(--border, #222);
@@ -190,6 +194,47 @@
     .mfm-shake {
       display: inline-block;
       animation: mfm-shake var(--mfm-speed, 0.5s) var(--mfm-delay, 0s) ease var(--mfm-loop, infinite);
+    }
+
+    .mfm-sparkle {
+      display: inline-block;
+      position: relative;
+      animation: mfm-sparkle-text-glow 23s ease infinite;
+      color-interpolation: linearRGB;
+    }
+
+    .mfm-sparkle::before, .mfm-sparkle::after {
+      animation:
+        mfm-sparkle-particle-position 19s ease infinite,
+        mfm-sparkle-particle-dynamic 19s ease infinite;
+      text-shadow: 0px 0px 0px;
+      position: absolute;
+      display: inline-block;
+      width: 100%;
+      min-width: 1em;
+      /* set to 100% for relative positioning, but must be at least as large as the star character itself,
+         else the rotation origin is no longer centred and looks quite atrocious */
+      height: 100%;
+      min-height: 1em;
+      text-align: center;
+      vertical-position: center;
+      z-index: 1;
+      color: pink;
+      top: 0;
+      left: 0;
+    }
+
+    .mfm-sparkle::after {
+      // change length and offset to emulate "chaotic"ness of pseudo-random Misskey original
+      animation-delay: -9s, -9s;
+      animation-duration: 23s, 23s;
+      // shift slightly to avoid exact overlap if animation positions coincide
+      // (animation uses stand-alone translate property, thus this is additive)
+      --mfm-internal-offset-x: 0.3em;
+      --mfm-internal-offset-y: -0.2em;
+      transform: translate(var(--mfm-internal-offset-x), var(--mfm-internal-offset-y));
+      transform-origin: calc(50% + var(--mfm-internal-offset-x)) calc(50% + var(--mfm-internal-offset-y));
+      color: cyan;
     }
 
     .mfm-spin {
@@ -290,6 +335,125 @@
     90% { transform: translate(1px, 0) rotate(3deg); }
     95% { transform: translate(-2px, 0) rotate(-3deg); }
     100% { transform: translate(2px, 1px) rotate(2deg); }
+  }
+
+  @keyframes mfm-sparkle-text-glow {
+      0.00% { text-shadow: 0px 0px 0.75px #fff8e7; }
+     16.66% { text-shadow: 0px 0px 1.50px #fff433; }
+     38.88% { text-shadow: 0px 0px 1.50px #fff433; }
+     50.00% { text-shadow: 0px 0px 0.75px #fff8e7; }
+     66.66% { text-shadow: 0px 0px 1.50px #9b59d0; }
+     88.88% { text-shadow: 0px 0px 1.50px #9b59d0; }
+    100.00% { text-shadow: 0px 0px 0.75px #fff8e7; }
+  }
+
+  /*
+     Let's just repeat each colour thrice for 12 segments
+     Durations (in %) with 1% gap inbetween
+     6 6 10 6   6 10 6 10    6 10 6 6
+  */
+  @keyframes mfm-sparkle-particle-position {
+    0%, 6% {
+      translate: max(-50%, -50% - 2 * var(--mfm-internal-offset-x, 0%)) 20%;
+    }
+    7%, 13% {
+      translate: 22% 0%;
+    }
+    14%, 24% {
+      translate: -12% 12%;
+    }
+    25%, 31% {
+      translate: 37% 13%;
+    }
+    32%, 38% {
+      translate: min(50%, 50% - 2 * var(--mfm-internal-offset-x, 0%)) -10%;
+    }
+    39%, 49% {
+      translate: 33% -2%;
+    }
+    50%, 56% {
+      translate: 28% 5%;
+    }
+    57%, 67% {
+      translate: -15% 12%;
+    }
+    68%, 74% {
+      translate: 6% -13%;
+    }
+    75%, 85% {
+      translate: -25% -17%;
+    }
+    86%, 92% {
+      translate: -13% 3%;
+    }
+    93%, 99% {
+      translate: 25% 14%;
+    }
+  }
+
+  @keyframes mfm-sparkle-particle-dynamic {
+    /* largest size at midpoint of visibility;
+       keep keypoints in sync with translate+rotate animation.
+       Not all particles live for same duration in Misskey or reach same size.
+
+       Colors:
+       * blue    #5bcefa
+       * pink    #f5a9b8
+       * yellow  #f9facd
+       * green   #afdeb3
+    */
+    0% { scale: 0%; rotate: 0deg; color: #5bcefa; }
+    3% { scale: 200%; }
+    6% { scale: 0%; rotate: 360deg; color: #5bcefa; }
+
+    7% { scale: 0%; rotate: 0deg; color: #f5a9b8; }
+    10% { scale: 150%; }
+    13% { scale: 0%; rotate: 360deg; color: #f5a9b8; }
+
+    14% { scale: 0%; rotate: 0deg; color: #afdeb3; }
+    19% { scale: 225%; }
+    24% { scale: 0%; rotate: 360deg; color: #afdeb3; }
+
+    25% { scale: 0%; rotate: 0deg; color: #f9facd; }
+    28% { scale: 150%; }
+    31% { scale: 0%; rotate: 360deg; color: #f9facd; }
+
+
+    32% { scale: 0%; rotate: 0deg; color: #afdeb3; }
+    35% { scale: 150%; }
+    38% { scale: 0%; rotate: 360deg; color: #afdeb3; }
+
+    39% { scale: 0%; rotate: 0deg; color: #f5a9b8; }
+    44% { scale: 200%; }
+    49% { scale: 0%; rotate: 360deg; color: #f5a9b8; }
+
+    50% { scale: 0%; rotate: 0deg; color: #f9facd; }
+    53% { scale: 225%; }
+    56% { scale: 0%; rotate: 360deg; color: #f9facd; }
+
+    57% { scale: 0%; rotate: 0deg; color: #5bcefa; }
+    62% { scale: 150%; }
+    67% { scale: 0%; rotate: 360deg; color: #5bcefa; }
+
+
+    68% { scale: 0%; rotate: 0deg; color: #f5a9b8; }
+    71% { scale: 225%; }
+    74% { scale: 0%; rotate: 360deg; color: #f5a9b8; }
+
+    75% { scale: 0%; rotate: 0deg; color: #f9facd; }
+    80% { scale: 150%; }
+    85% { scale: 0%; rotate: 360deg; color: #f9facd; }
+
+    86% { scale: 0%; rotate: 0deg; color: #5bcefa; }
+    89% { scale: 225%; }
+    92% { scale: 0%; rotate: 360deg; color: #5bcefa; }
+
+    93% { scale: 0%; rotate: 0deg; color: #afdeb3; }
+    96% { scale: 200%; }
+    99% { scale: 0%; rotate: 360deg; color: #afdeb3; }
+
+    // loop transition gets iffy otherwise
+    100% { scale: 0%; }
   }
 
   @keyframes mfm-spin {

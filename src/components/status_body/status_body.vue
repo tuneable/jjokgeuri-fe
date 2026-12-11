@@ -13,6 +13,7 @@
           class="media-body summary"
           :html="status.summary_raw_html"
           :emoji="status.emojis"
+          :lang="status.language"
         />
         <button
           v-show="longSubject && showingLongSubject"
@@ -54,6 +55,7 @@
             :mfm="renderMisskeyMarkdown && (status.media_type === 'text/x.misskeymarkdown')"
             :greentext="mergedConfig.greentext"
             :attentions="status.attentions"
+            :lang="status.language"
             @parse-ready="onParseReady"
           />
           <div

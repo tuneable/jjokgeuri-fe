@@ -16,13 +16,13 @@ const fetchAndUpdate = ({ store, credentials, older = false, since }) => {
 
   args['timeline'] = 'notifications'
   if (older) {
-    if (timelineData.minId !== Number.POSITIVE_INFINITY) {
+    if (timelineData.minId != null) {
       args['until'] = timelineData.minId
     }
     return fetchNotifications({ store, args, older })
   } else {
     // fetch new notifications
-    if (since === undefined && timelineData.maxId !== Number.POSITIVE_INFINITY) {
+    if (since === undefined && timelineData.maxId != null) {
       args['since'] = timelineData.maxId
     } else if (since !== null) {
       args['since'] = since
@@ -38,7 +38,7 @@ const fetchAndUpdate = ({ store, credentials, older = false, since }) => {
     const readNotifsIds = notifications.filter(n => n.seen).map(n => n.id)
     const numUnseenNotifs = notifications.length - readNotifsIds.length
     if (numUnseenNotifs > 0 && readNotifsIds.length > 0) {
-      args['since'] = Math.max(...readNotifsIds)
+      args['since'] = readNotifsIds.reduce((a, b) => a > b ? a : b)
       fetchNotifications({ store, args, older })
     }
 

@@ -4,6 +4,7 @@ import oauthApi from '../services/new_api/oauth.js'
 import { compact, map, each, mergeWith, last, concat, uniq, isArray } from 'lodash'
 import { registerPushNotifications, unregisterPushNotifications } from '../services/push/push.js'
 import { getClientToken } from '../services/new_api/oauth.js'
+import { isStatusNotification } from '../services/notification_utils/notification_utils.js'
 
 const mergeOrAddNewUser = ({ users, usersObject, localNicksToId }, user) => {
   if (!user) return
@@ -274,7 +275,7 @@ export const mutations = {
     status.user = state.usersObject[status.user.id]
   },
   setUserForNotification (state, notification) {
-    if (notification.type !== 'follow') {
+    if (isStatusNotification(notification.type)) {
       notification.action.user = state.usersObject[notification.action.user.id]
     }
     notification.from_profile = state.usersObject[notification.from_profile.id]

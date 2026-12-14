@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - MFM now displays the sparkle effect.
     Since it is impossible to match Misskey exactly without JS, the exact rendering differs a bit.
+- image gallery now has higher quality zoom (in some browsers)
 
 ### Fixed
 - the search dialogue now automatically focuses the input box whenever brought up

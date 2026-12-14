@@ -16,9 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - the mobile layout’s side drawer now also reliably shows the count of pending follow requests
 - emoji picker touch scrolling again works in WebKit
 - status headers properly space non-suqare emoji
+- attachment edit menus no longer spill out of their container over other elements and buttons
 
 ### Changed
 - multiple-choice polls with missing voter count now show hint about skewed results instead of silently misleading via the fallback scaling base
+- you can now click thorugh the remaining character counter when composing a new post
 
 ## 2026.08 (3.20) - 2026-08-08
 ### REMOVED

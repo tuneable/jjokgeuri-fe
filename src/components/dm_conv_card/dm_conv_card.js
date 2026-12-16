@@ -29,7 +29,8 @@ const DMConvCard = {
   emits: ['deleted'],
   data () {
     return {
-      showingDeleteConfirmDialogue: false
+      showingDeleteConfirmDialogue: false,
+      width: 0
     }
   },
   computed: {
@@ -37,20 +38,24 @@ const DMConvCard = {
       return this.$store.getters.mergedConfig.modalOnDeleteDMConversation;
     },
     membersTruncated() {
-      // XXX: this should ideally adapt to panel width
-      const maxLen = 11
+      // XXX: share this between the SCSS and JS if possible
+      const avatarMargin = 5 // measured in px
+      const maxLen = Math.floor(0.8 * this.width / (32 + (2 * avatarMargin)))
       const full = this.conversation.accounts
       const truncated = full.length > maxLen
       const truncList = truncated ? full.slice(0, maxLen) : full
 
       return {
-        truncated: truncated,
+        truncated,
         users: truncList
       }
     },
     last_status_text() {
       return this.conversation.last_status?.content
     }
+  },
+  mounted () {
+    this.width = this.$refs.card.offsetWidth
   },
   methods: {
     markRead() {

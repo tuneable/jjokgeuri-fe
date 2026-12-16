@@ -1,67 +1,71 @@
 <template>
-  <div class="dm-conv-card">
-    <router-link
-      :to="{ name: 'dm_conversation', params: {id: conversation.id }}"
-    >
-      <div class="heading">
-        <div class="title-bar">
-          <div class="title-bar-left">
-            <div
-              v-if="conversation.unread"
-              class="unread"
+  <div
+    ref="card"
+    class="dm-conv-card"
+  >
+    <div class="heading">
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <div
+            v-if="conversation.unread"
+            class="unread"
+          >
+            <span
+              class="badge badge-notification"
+              role="figure"
+              :title="$t('dm_conv.unread_msg')"
+              :alt="$t('dm_conv.unread_msg')"
             >
-              <span
-                class="badge badge-notification"
-                role="figure"
-                :title="$t('dm_conv.unread_msg')"
-                :alt="$t('dm_conv.unread_msg')"
-              >
-                !
-              </span>
-              <button
-                class="button-unstyled"
-                :title="$t('dm_conv.mark_single_read_tooltip')"
-                @click.stop.prevent="markRead()"
-              >
-                <FAIcon
-                  icon="check"
-                  class="fa-scale-110 fa-old-padding dm-conv-mark-read"
-                />
-              </button>
-              &nbsp;
-            </div>
-            <h4>{{ $t('dm_conv.default_name', {id: conversation.id}) }}</h4>
-            <div class="members">
-              <UserAvatar
-                v-for="user in membersTruncated.users"
-                :key="user.id"
-                :user="user"
-                :compact="compact"
-                class="member-avatar"
-              />
-              <div
-                v-if="membersTruncated.truncated"
-                class="ellipsis"
-              >
-                ...
-              </div>
-            </div>
-          </div>
-          <div class="title-bar-right">
+              !
+            </span>
             <button
-              class="button-unstyled button-delete"
-              :title="$t('dm_conv.delete_tooltip')"
-              @click.stop.prevent="deleteConversation()"
+              class="button-unstyled"
+              :title="$t('dm_conv.mark_single_read_tooltip')"
+              @click.stop.prevent="markRead()"
             >
               <FAIcon
-                icon="trash-alt"
-                class="fa-scale-110 fa-old-padding dm-conv-delete"
+                icon="check"
+                class="fa-scale-110 fa-old-padding dm-conv-mark-read"
               />
             </button>
+            &nbsp;
           </div>
+          <router-link
+            :to="{ name: 'dm_conversation', params: {id: conversation.id }}"
+            class="dm-conv-card-link"
+          >
+            <h4>{{ $t('dm_conv.default_name', {id: conversation.id}) }}</h4>
+          </router-link>
+        </div>
+        <div class="title-bar-right">
+          <button
+            class="button-unstyled button-delete"
+            :title="$t('dm_conv.delete_tooltip')"
+            @click.stop.prevent="deleteConversation()"
+          >
+            <FAIcon
+              icon="trash-alt"
+              class="fa-scale-110 fa-old-padding dm-conv-delete"
+            />
+          </button>
         </div>
       </div>
-    </router-link>
+    </div>
+    <div class="members">
+      <UserAvatar
+        v-for="user in membersTruncated.users"
+        :key="user.id"
+        :user="user"
+        :compact="compact"
+        class="member-avatar"
+      />
+      <div
+        v-if="membersTruncated.truncated"
+        class="ellipsis"
+      >
+        ...
+      </div>
+    </div>
     <div
       v-if="showLastStatus"
       class="last-message"
@@ -108,6 +112,7 @@
 @import '../../_variables.scss';
 
 .dm-conv-card {
+  position: relative;
   .heading, .title-bar, .title-bar-left, .members {
     display: flex;
     flex-wrap: nowrap;
@@ -125,12 +130,13 @@
   }
 
   .members {
-    padding: 0.4em 0.5em;
+    $avatar-margin: 5px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-left: -$avatar-margin;
     .member-avatar {
       object-fit: contain;
-      height: 1.5em;
-      width: 1.5em;
-      padding: 0 0.15em;
+      margin: 0 $avatar-margin;
     }
   }
 
@@ -138,5 +144,12 @@
     font-style: italic;
     color: var(--faint);
   }
+}
+
+// Make the whole dm card clickable
+.dm-conv-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 </style>

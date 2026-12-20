@@ -99,11 +99,11 @@ const mergeOrAdd = (arr, obj, item) => {
   }
 }
 
-const sortById = (a, b) => a.id > b.id ? -1 : 1
+const sortByIdDesc = (a, b) => a.id > b.id ? -1 : 1
 
 const sortTimeline = (timeline) => {
-  timeline.visibleStatuses = timeline.visibleStatuses.sort(sortById)
-  timeline.statuses = timeline.statuses.sort(sortById)
+  timeline.visibleStatuses = timeline.visibleStatuses.sort(sortByIdDesc)
+  timeline.statuses = timeline.statuses.sort(sortByIdDesc)
   timeline.minVisibleId = (last(timeline.visibleStatuses) || {}).id
   return timeline
 }

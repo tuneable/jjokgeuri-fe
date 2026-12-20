@@ -26,8 +26,8 @@ const emptyTl = (userId = 0) => ({
   visibleStatuses: [],
   visibleStatusesObject: {},
   newStatusCount: 0,
-  maxId: 0,
-  minId: 0,
+  maxId: undefined,
+  minId: undefined,
   minVisibleId: 0,
   loading: false,
   followers: [],
@@ -38,8 +38,8 @@ const emptyTl = (userId = 0) => ({
 
 const emptyNotifications = () => ({
   desktopNotificationSilence: true,
-  maxId: 0,
-  minId: Number.POSITIVE_INFINITY,
+  maxId: undefined,
+  minId: undefined,
   data: [],
   idStore: {},
   loading: false
@@ -49,7 +49,7 @@ export const defaultState = () => ({
   allStatuses: [],
   allStatusesObject: {},
   conversationsObject: {},
-  maxId: 0,
+  maxId: undefined,
   notifications: emptyNotifications(),
   favorites: new Set(),
   timelines: {
@@ -99,25 +99,11 @@ const mergeOrAdd = (arr, obj, item) => {
   }
 }
 
-const sortById = (a, b) => {
-  const seqA = Number(a.id)
-  const seqB = Number(b.id)
-  const isSeqA = !Number.isNaN(seqA)
-  const isSeqB = !Number.isNaN(seqB)
-  if (isSeqA && isSeqB) {
-    return seqA > seqB ? -1 : 1
-  } else if (isSeqA && !isSeqB) {
-    return 1
-  } else if (!isSeqA && isSeqB) {
-    return -1
-  } else {
-    return a.id > b.id ? -1 : 1
-  }
-}
+const sortByIdDesc = (a, b) => a.id == b.id ? 0 : (a.id > b.id ? -1 : 1)
 
 const sortTimeline = (timeline) => {
-  timeline.visibleStatuses = timeline.visibleStatuses.sort(sortById)
-  timeline.statuses = timeline.statuses.sort(sortById)
+  timeline.visibleStatuses = timeline.visibleStatuses.sort(sortByIdDesc)
+  timeline.statuses = timeline.statuses.sort(sortByIdDesc)
   timeline.minVisibleId = (last(timeline.visibleStatuses) || {}).id
   return timeline
 }
@@ -171,8 +157,8 @@ const addNewStatuses = (state, { statuses, showImmediately = false, timeline, us
   const minNew = pagination.maxId || (statuses.length > 0 ? minBy(statuses, 'id').id : 0)
   const maxNew = pagination.minId || (statuses.length > 0 ? maxBy(statuses, 'id').id : 0)
 
-  const newer = timeline && (maxNew > timelineObject.maxId || timelineObject.maxId === 0) && statuses.length > 0
-  const older = timeline && (minNew < timelineObject.minId || timelineObject.minId === 0) && statuses.length > 0
+  const newer = timeline && (timelineObject.maxId == null || maxNew > timelineObject.maxId) && statuses.length > 0
+  const older = timeline && (timelineObject.minId == null || minNew < timelineObject.minId) && statuses.length > 0
 
   if (!noIdUpdate && newer) {
     timelineObject.maxId = maxNew
@@ -312,10 +298,10 @@ const addNewStatuses = (state, { statuses, showImmediately = false, timeline, us
 }
 
 const updateNotificationsMinMaxId = (state, notification) => {
-  state.notifications.maxId = notification.id > state.notifications.maxId
+  state.notifications.maxId = state.notifications.maxId == null || notification.id > state.notifications.maxId
     ? notification.id
     : state.notifications.maxId
-  state.notifications.minId = notification.id < state.notifications.minId
+  state.notifications.minId = state.notifications.minId == null || notification.id < state.notifications.minId
     ? notification.id
     : state.notifications.minId
 }
@@ -357,8 +343,8 @@ const removeStatus = (state, { timeline, userId }) => {
   if (userId) {
     remove(timelineObject.statuses, { user: { id: userId } })
     remove(timelineObject.visibleStatuses, { user: { id: userId } })
-    timelineObject.minVisibleId = timelineObject.visibleStatuses.length > 0 ? last(timelineObject.visibleStatuses).id : 0
-    timelineObject.maxId = timelineObject.statuses.length > 0 ? first(timelineObject.statuses).id : 0
+    timelineObject.minVisibleId = timelineObject.visibleStatuses.length > 0 ? last(timelineObject.visibleStatuses).id : undefined
+    timelineObject.maxId = timelineObject.statuses.length > 0 ? first(timelineObject.statuses).id : undefined
   }
 }
 
@@ -479,7 +465,7 @@ export const mutations = {
   },
   queueFlushAll (state) {
     Object.keys(state.timelines).forEach((timeline) => {
-      state.timelines[timeline].flushMarker = state.timelines[timeline].maxId
+      state.timelines[timeline].flushMarker = state.timelines[timeline].maxId ?? 0
     })
   },
   addRepeats (state, { id, rebloggedByUsers, currentUser }) {

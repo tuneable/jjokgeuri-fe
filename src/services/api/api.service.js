@@ -554,9 +554,7 @@ const fetchDMConversationList = ({ credentials, pagination: savedPagination }) =
 
   return fetch(url, { headers: authHeaders(credentials) })
     .then((response) => {
-      pagination = parseLinkHeaderPagination(response.headers.get('Link'), {
-        flakeId: true
-      })
+      pagination = parseLinkHeaderPagination(response.headers.get('Link'))
 
       return getJsonIfSuccess(response, url, {})
     })
@@ -876,9 +874,7 @@ const fetchTimeline = ({
     .then((data) => {
       status = data.status
       statusText = data.statusText
-      pagination = parseLinkHeaderPagination(data.headers.get('Link'), {
-        flakeId: timeline !== 'bookmarks' && timeline !== 'notifications'
-      })
+      pagination = parseLinkHeaderPagination(data.headers.get('Link'))
       return data
     })
     .then((data) => {
@@ -1711,9 +1707,7 @@ const getFollowedHashtags = ({ credentials, pagination: savedPagination }) => {
   return fetch(url, {
     headers: authHeaders(credentials),
   }).then((data) => {
-    pagination = parseLinkHeaderPagination(data.headers.get('Link'), {
-      flakeId: false
-    });
+    pagination = parseLinkHeaderPagination(data.headers.get('Link'));
     return data.json()
   }).then((data) => {
     return {
@@ -1733,7 +1727,7 @@ const getFollowRequests = ({ credentials, pagination: savedPagination }) => {
   return fetch(url, {
     headers: authHeaders(credentials),
   }).then((data) => {
-    pagination = parseLinkHeaderPagination(data.headers.get('Link'), { flakeId: true });
+    pagination = parseLinkHeaderPagination(data.headers.get('Link'));
     return data.json()
   }).then((data) => {
     return {

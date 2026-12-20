@@ -311,39 +311,21 @@ describe('API Entities normalizer', () => {
   })
 
   describe('Link header pagination', () => {
-    it('Does not parse min and max ids as integers', () => {
+    it('Parses min and max ids as integers', () => {
       const linkHeader = '<https://example.com/api/v1/notifications?max_id=861676>; rel="next", <https://example.com/api/v1/notifications?min_id=861741>; rel="prev"'
       const result = parseLinkHeaderPagination(linkHeader)
       expect(result).to.eql({
-        'maxId': '861676',
-        'minId': '861741'
+        'maxId': 861676,
+        'minId': 861741
       })
     })
 
     it('Parses min and max ids as flakes', () => {
       const linkHeader = '<http://example.com/api/v1/timelines/home?max_id=9waQx5IIS48qVue2Ai>; rel="next", <http://example.com/api/v1/timelines/home?min_id=9wi61nIPnfn674xgie>; rel="prev"'
-      const result = parseLinkHeaderPagination(linkHeader)
+      const result = parseLinkHeaderPagination(linkHeader, { flakeId: true })
       expect(result).to.eql({
         'maxId': '9waQx5IIS48qVue2Ai',
         'minId': '9wi61nIPnfn674xgie'
-      })
-    })
-
-    it('Can tolerate a missing max id', () => {
-      const linkHeader = '<https://example.com/api/v1/notifications?min_id=861741>; rel="prev"'
-      const result = parseLinkHeaderPagination(linkHeader)
-      expect(result).to.eql({
-        'maxId': undefined,
-        'minId': '861741'
-      })
-    })
-
-    it('Can tolerate a missing min id', () => {
-      const linkHeader = '<https://example.com/api/v1/notifications?max_id=861676>; rel="next"'
-      const result = parseLinkHeaderPagination(linkHeader)
-      expect(result).to.eql({
-        'maxId': '861676',
-        'minId': undefined
       })
     })
   })

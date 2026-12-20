@@ -455,7 +455,7 @@ export const parseNotification = (data) => {
   }
 
   output.created_at = new Date(data.created_at)
-  output.id = data.id
+  output.id = parseInt(data.id)
 
   return output
 }
@@ -489,11 +489,15 @@ const isNsfw = (status) => {
   return (status.tags || []).includes('nsfw') || !!(status.text || '').match(nsfwRegex)
 }
 
-export const parseLinkHeaderPagination = (linkHeader) => {
+export const parseLinkHeaderPagination = (linkHeader, opts = {}) => {
+  const flakeId = opts.flakeId
   const parsedLinkHeader = parseLinkHeader(linkHeader)
   if (!parsedLinkHeader) return
-  const maxId = parsedLinkHeader.next?.max_id
-  const minId = parsedLinkHeader.prev?.min_id
+  const maxId = parsedLinkHeader.next.max_id
+  const minId = parsedLinkHeader.prev.min_id
 
-  return { maxId, minId }
+  return {
+    maxId: flakeId ? maxId : parseInt(maxId, 10),
+    minId: flakeId ? minId : parseInt(minId, 10)
+  }
 }

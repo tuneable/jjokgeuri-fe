@@ -99,7 +99,7 @@ const mergeOrAdd = (arr, obj, item) => {
   }
 }
 
-const sortByIdDesc = (a, b) => a.id > b.id ? -1 : 1
+const sortByIdDesc = (a, b) => a.id == b.id ? 0 : (a.id > b.id ? -1 : 1)
 
 const sortTimeline = (timeline) => {
   timeline.visibleStatuses = timeline.visibleStatuses.sort(sortByIdDesc)

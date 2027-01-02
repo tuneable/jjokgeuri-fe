@@ -1,3 +1,7 @@
+> **쪽글이 프런트엔드** — 이 저장소는 [Akkoma-FE](https://akkoma.dev/akkoma/akkoma-fe)의 포크입니다.
+> Mangane용 쪽글이 패치는 `jjokgeuri/mangane-patches/` 아래에 보관합니다.
+> 원본의 저작권 표시와 AGPL-3.0 라이선스를 그대로 유지합니다.
+
 # Akkoma-FE
 
 ![English OK](https://img.shields.io/badge/English-OK-blueviolet) ![日本語OK](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-OK-blueviolet)
